@@ -21,7 +21,8 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.forge/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
-- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `SLICE-XX` / `REVIEW-N`), exact command, exit code, outcome, and concise output snippet.
+- If a command in `.forge/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
+- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `SLICE-XX` / `REVIEW-N` / `POST-SYNC`), exact command, exit code, outcome, and concise output snippet.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
@@ -30,7 +31,7 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
 - **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, STOP, update `state.yaml`, summarize what was tried and the exact error, and escalate to the user.
-- **Review -> Fix iterations**: Maximum `limits.max_review_iterations` (default **2**). If issues persist after the max iteration, STOP and escalate to the user.
+- **Review -> Fix iterations**: Maximum `limits.max_review_iterations` (default **2**, i.e. 1 initial review pass + 1 fix-and-re-review pass; set to `3` in `.forge/config.yaml` for 2 fix cycles). If issues persist at the limit, STOP and escalate to the user.
 
 ## 7. Git Guardrails
 - Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, or `migration` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)

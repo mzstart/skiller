@@ -21,18 +21,19 @@ Verify implementation quality, requirement traceability, and spec alignment.
 
 ### 0. Resolve Active Change
 Resolve `<slug>` using `../forge/references/forge-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 active changes) and read `.forge/changes/<slug>/state.yaml`.
+If `review_iteration >= limits.max_review_iterations` on entry because the user explicitly requested a re-review after an escalation (e.g., after manual fixes), reset `review_iteration: 0` first.
 Increment `review_iteration` at the start of each pass so the first pass is `REVIEW-1` (`review_iteration: 1`), the second is `REVIEW-2`, etc.
 
 ### 1. Run Read-Only Dual-Axis Review
 Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). **Reviewers MUST NOT edit any files** — only the coordinator applies fixes in Step 3 to avoid concurrent edit conflicts.
 
 - **Reviewer A — Spec & Traceability Compliance (Read-Only)**:
-  - Read `.forge/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>..HEAD`.
+  - Read `.forge/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>...HEAD`.
   - Build a traceability matrix: every `REQ-*` and `Given/When/Then` scenario -> corresponding test(s) (or justified escape hatch) -> passing entry in `evidence.md`.
   - Flag any missing requirement, untested scenario, or unverified claim.
 
 - **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
-  - Read `AGENTS.md`, `GLOSSARY.md`, `design.md`, and `git diff <base_branch>..HEAD`.
+  - Read `AGENTS.md`, `GLOSSARY.md`, `design.md` (if present), and `git diff <base_branch>...HEAD`.
   - Check: adherence to `design.md` contracts, `GLOSSARY.md` naming, minimal diff (no dead code, unrelated edits, or speculative abstractions), error handling, types, and security/edge cases.
 
 ### 2. Full Verification Run (`Prove It Works`)
@@ -50,6 +51,9 @@ The coordinator runs the repository's configured suite from `.forge/config.yaml`
     - If `auto: true`: update `state.yaml` (`phase: archive`, `updated_at`), and read and execute [../forge-archive/SKILL.md](../forge-archive/SKILL.md).
     - Otherwise (`auto: false`): update `state.yaml` (`phase: gate2`, `gates.gate2_approved: false`, `updated_at`) and **STOP at Gate 2** for human approval.
   - **Upon user approval of Gate 2**: immediately update `state.yaml` (`gates.gate2_approved: true`, `phase: archive`, `updated_at`), then read and execute [../forge-archive/SKILL.md](../forge-archive/SKILL.md).
+  - **Upon user rejection / refinement request at Gate 2**:
+    - If requirements or scope changed: update `state.yaml` (`phase: spec`, `gates.gate1_approved: false`, `review_iteration: 0`) and return to `../forge-spec/SKILL.md` to update specs/slices and re-approve Gate 1.
+    - If implementation tweaks only (within existing `REQ-*`): add/re-open the affected slice in `tasks.md` (if needed), set `state.yaml` (`phase: build`, `review_iteration: 0`), and return to `../forge-build/SKILL.md`.
 
 ---
 

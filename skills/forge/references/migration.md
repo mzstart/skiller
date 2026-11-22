@@ -4,10 +4,10 @@ Use for replacing legacy code/modules with modern implementations or executing m
 
 ## Phases
 
-1. **Audit, Parity Contract & Grill (`/forge-spec`)**:
+1. **Audit, Parity Contract & Grill (`../forge-spec/SKILL.md`)**:
    - Explore legacy module, all callers/dependents (`trace`), and target stack/constraints.
    - Grill (capped to key contract decisions): clarify what **must stay 100% identical** (outputs, error codes, side effects, performance bounds) vs what is **intentionally changing or deprecated**.
-2. **Propose, Parity Specs & Strangler Slices (`/forge-spec`)**:
+2. **Propose, Parity Specs & Strangler Slices (`../forge-spec/SKILL.md`)**:
    - Choose a clean kebab-case `<slug>` (without `migrate-` prefix, so the folder is `.forge/changes/<slug>/` and branch is `migrate/<slug>`):
      - `state.yaml` (`playbook: migration`, `phase: gate1`)
      - `proposal.md` (Legacy scope, Target state, Parity invariants, Rollback strategy)
@@ -16,7 +16,7 @@ Use for replacing legacy code/modules with modern implementations or executing m
      - `tasks.md` structured into **safe migration slices**:
        - `SLICE-01`: **Characterization / Golden Parity Tests** against the legacy behavior (must pass on legacy before touching prod logic!)
        - `SLICE-02..N-1`: Incremental modern slices + parity tests passing on new implementation
-       - `SLICE-N`: Cutover + dead legacy code removal + full verification
+       - `SLICE-N`: Redirect characterization/parity tests to the new implementation, cut over callers, remove dead legacy code, and run full verification
      - `evidence.md`
 3. **🛑 Gate 1 — Human Approval**:
    - Validate parity contract, cutover strategy, and slices.

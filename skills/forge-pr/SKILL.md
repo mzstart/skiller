@@ -14,14 +14,14 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 ## Preconditions & Change Resolution
 1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`).
 2. Check if `.forge/changes/<slug>/` is still active (unarchived):
-   - If 1 active change exists (and is not a `quickfix`), warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
+   - If 1 active change exists, warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
    - If >1 active changes exist, ask which `<slug>` to target.
-   - If 0 active changes exist, locate the matching archived folder in `.forge/archive/*-<slug>/` for the current branch (or fall back to `git diff <base_branch>..HEAD`).
+   - If 0 active changes exist, locate the matching archived folder in `.forge/archive/*-<slug>/` for the current branch (or fall back to `git diff <base_branch>...HEAD`).
 
 ## Steps
 
 1. **Gather Context**:
-   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices), `evidence.md` (real verification commands & results), and `git diff --stat <base_branch>..HEAD`.
+   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices), `evidence.md` (real verification commands & results), and `git diff --stat <base_branch>...HEAD`.
 
 2. **Generate PR Title & Body**:
    Keep it scannable:

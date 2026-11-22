@@ -20,7 +20,7 @@ Implement `.forge/changes/<slug>/tasks.md` slice by slice under strict verificat
 
 ## Execution Loop (Sequential Vertical Slices)
 
-Read `.forge/config.yaml`, `GLOSSARY.md`, `design.md`, `specs/*.md`, and `tasks.md`.
+Read `.forge/config.yaml`, `GLOSSARY.md`, `design.md` (if present — optional for trivial `bugfix`), `specs/*.md` (if present), and `tasks.md`.
 
 For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
 
@@ -48,6 +48,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
      - If `slice_attempts < max`: diagnose root cause and retry (do not repeat the exact same failing edit).
 
 4. **Commit Validated Slice**:
+   - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`) and the **coordinator-observed** Green verification output to `.forge/changes/<slug>/evidence.md` (if not already logged in Step 3).
    - Mark `- [x] **SLICE-XX**` in `tasks.md` and update `state.yaml` (`updated_at`).
    - Stage **explicitly** only the slice's scoped files plus `.forge/changes/<slug>/{tasks.md,evidence.md,state.yaml}` (never `git add -A`) and create **1 Git commit** using the slice's commit message.
 

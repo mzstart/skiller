@@ -6,7 +6,7 @@ The router can misclassify initial scope. Reclassify immediately when any trigge
 
 | Current Playbook | Trigger Condition | Promote To | Required Action |
 | :--- | :--- | :--- | :--- |
-| `quickfix` | `> limits.quickfix_max_files` (default 3) files need edits, OR public API/schema/contract changes, OR fix exposes deeper design issue | `bugfix` or `feature` | Stop coding, stash/keep diff on a new branch, run `/forge-spec` to create `.forge/changes/<slug>/` (`state.yaml` with `promoted_from: quickfix`). |
+| `quickfix` | `> limits.quickfix_max_files` (default 3) files need edits, OR public API/schema/contract changes, OR fix exposes deeper design issue | `bugfix` or `feature` | Stop coding, keep your uncommitted diff, run `git checkout -b fix/<slug>` (or `feat/<slug>`) if on `base_branch`, and run `../forge-spec/SKILL.md` to create `.forge/changes/<slug>/` (`state.yaml` with `promoted_from: quickfix`). |
 | `bugfix` | Root cause requires changing specified behavior, adding a new capability, or modifying > 1 module's contract | `feature` | Pause build, add delta `specs/` (`REQ-*`) and `design.md` via `/forge-spec`, record `promoted_from: bugfix` in `state.yaml`, get Gate 1 approval. |
 | `bugfix` | Root cause shows legacy module cannot be patched cleanly and needs replacement | `migration` | Stop patching, record `promoted_from: bugfix`, switch to `migration` playbook (parity contract + characterization tests first). |
 | `feature` | Discovery reveals an unexpected blocking legacy dependency that must be replaced first | Split: `migration` prereq + `feature` | Ask user whether to extract a prerequisite `migration` change or expand current change with characterization slices. |

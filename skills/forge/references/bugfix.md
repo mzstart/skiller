@@ -4,14 +4,15 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
 
 ## Phases
 
-1. **Reproduce & Trace (`/forge-spec` light)**:
+1. **Reproduce & Trace (`../forge-spec/SKILL.md` light)**:
    - Inspect failing behavior, logs, and Git history (`git log -S` / `git blame` / `why`) read-only.
    - **Cap Grill**: Ask **0 to 2 questions max**, only if expected behavior or reproduction steps are ambiguous.
    - Reproduce the failure first (command, test, or exact repro script).
-2. **Diagnostic & Mini-Spec (`/forge-spec` light)**:
+2. **Diagnostic & Mini-Spec (`../forge-spec/SKILL.md` light)**:
    - Choose a clean kebab-case `<slug>` (without `fix-` prefix, so the folder is `.forge/changes/<slug>/` and branch is `fix/<slug>`):
      - `state.yaml` (`playbook: bugfix`, `phase: gate1`)
      - `proposal.md` (Symptom, Root Cause, Minimal Fix Strategy, Out-of-scope)
+     - `design.md` *(optional for trivial bugs; required if interfaces or test seams need documentation)*
      - `tasks.md` (usually `SLICE-01`: failing regression test + minimal fix + verification)
      - `specs/<domain>.md` **only** if existing living spec needs an explicit clarification or `REQ-*` fix (otherwise note "No contract change").
      - `evidence.md` (write the captured initial reproduction failure!)

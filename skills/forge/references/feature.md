@@ -4,10 +4,10 @@ Use for new capabilities, multi-slice work, API/schema/UI additions, or ambiguou
 
 ## Phases
 
-1. **Explore & Grill (`/forge-spec`)**:
+1. **Explore & Grill (`../forge-spec/SKILL.md`)**:
    - Perform read-only exploration (`trace` affected modules, `GLOSSARY.md`, existing `.forge/specs/`, relevant `docs/adr/`).
    - Run a **decision-tree grill** (one question at a time, with recommended answer) until scope, edge cases, and non-goals are clear.
-2. **Propose & Slice (`/forge-spec`)**:
+2. **Propose & Slice (`../forge-spec/SKILL.md`)**:
    - Create `.forge/changes/<slug>/`:
      - `state.yaml` (`playbook: feature`, `phase: gate1`)
      - `proposal.md` (Why, Scope, Out-of-scope, Risks)

@@ -28,12 +28,15 @@ Parse the user's invocation:
   1. Scan `.forge/changes/*/state.yaml` (excluding `.forge/archive/`).
   2. If **0** active changes exist, ask the user what they want to build, fix, or migrate.
   3. If **1** active change exists, read its `state.yaml` and `tasks.md`, summarize current status (`slug`, `playbook`, `phase`, `current_slice`, `gates`, `auto`), and resume according to `phase`:
+     - First, for `build`, `review`, `gate2`, or `archive`: if `state.yaml.branch` is set and current Git branch != `state.yaml.branch`, check `git status --porcelain`; if clean, run `git checkout <state.yaml.branch>`, otherwise **STOP** and ask the user how to handle dirty changes before switching branches.
      - `spec` or `gate1` (with `gate1_approved: false`) -> load `../forge-spec/SKILL.md` to complete/approve Gate 1.
      - `build` -> load `../forge-build/SKILL.md` (preserving `slice_attempts` if resuming the same `current_slice`).
      - `review` -> load `../forge-review/SKILL.md`.
      - `gate2`:
        - If `gates.gate2_approved == true` or `auto == true` -> set `phase: archive` and load `../forge-archive/SKILL.md`.
-       - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` and ask for Gate 2 approval; on approval, set `gates.gate2_approved: true`, `phase: archive`, and load `../forge-archive/SKILL.md`.
+       - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` and ask for Gate 2 approval:
+         - On approval: set `gates.gate2_approved: true`, `phase: archive`, and load `../forge-archive/SKILL.md`.
+         - On rejection / refinement request: if scope/requirements change -> set `phase: spec`, `gates.gate1_approved: false`, and load `../forge-spec/SKILL.md`; if implementation tweaks only -> set `phase: build`, `review_iteration: 0`, and load `../forge-build/SKILL.md`.
      - `archive` -> load `../forge-archive/SKILL.md`.
   4. If **multiple** active changes exist, list them with `slug`, `playbook`, `phase`, and `updated_at`, and ask the user which one to resume.
 - **Explicit playbook override (`/forge <playbook> [--auto] <task>`)**:
