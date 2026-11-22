@@ -26,7 +26,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
 
 1. **Prepare Slice Brief & Preserve Retry State**:
    - Check `state.yaml`:
-     - If `current_slice != <SLICE-XX>`: set `phase: build`, `current_slice: <SLICE-XX>`, `slice_attempts: 0`, `review_iteration: 0`, `updated_at`.
+     - If `current_slice != <SLICE-XX>`: set `phase: build`, `current_slice: <SLICE-XX>`, `slice_attempts: 0`, `updated_at`.
      - If resuming the **same** `current_slice`: **preserve** existing `slice_attempts` (only reset to `0` if the user explicitly asked to retry after an escalation).
    - If `slice_attempts >= limits.max_slice_attempts` (default `3`), **STOP** and ask the user how to proceed before retrying.
    - Construct the slice brief using [slice-brief.md.tmpl](./resources/slice-brief.md.tmpl) containing **only** what the fresh worker needs (slice goal, covered `REQ-*` + `Given/When/Then` scenarios, `design.md` interfaces, `Allowed Files`, `config.yaml` commands, TDD mode / escape hatch, Laziness Protocol).

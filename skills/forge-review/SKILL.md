@@ -40,10 +40,10 @@ The coordinator runs the repository's configured suite from `.forge/config.yaml`
 
 ### 3. Bounded Fix Loop & Gate 2 Transition
 - **If blockers exist**:
-  1. Increment `review_iteration` in `state.yaml`.
-  2. If `review_iteration > limits.max_review_iterations` (default `2`):
-     - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  3. Otherwise, **the coordinator** fixes the blockers sequentially, commits fixes (`fix(<slug>): address review findings (iter N)`), and re-runs Steps 1–2.
+  1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
+     - If `review_iteration >= limits.max_review_iterations` (default `2`):
+       - **STOP and escalate to the user** with the remaining findings and traceability gaps.
+  2. Otherwise, **the coordinator** fixes the blockers sequentially, commits fixes (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` for the next pass).
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary.
   - Check `state.yaml.auto`:

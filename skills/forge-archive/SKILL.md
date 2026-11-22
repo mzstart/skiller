@@ -23,7 +23,8 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate/<
 
 1. **Sync with Latest `base_branch` Before Spec Merge**:
    - Check if `base_branch` (or `origin/<base_branch>`) has advanced since the branch was created.
-   - If `base_branch` is ahead, run `git rebase <base_branch>` (or `git merge <base_branch>`) and resolve any conflicts first so `.forge/specs/` reflects the latest merged requirements.
+   - If `base_branch` is ahead, run `git merge <base_branch>` by default (never `git rebase` unless the user explicitly asks, to avoid rewriting history) and resolve any conflicts.
+   - **Post-sync verification**: If `git merge <base_branch>` brought in new commits, re-run the full verification suite (`test`, `lint`, `typecheck`, `build` from `.forge/config.yaml`) and append a `POST-SYNC` entry to `evidence.md` before archiving. If verification fails, **STOP** and fix/escalate before archiving.
 
 2. **Sync Delta Specs into `.forge/specs/` (with Collision Check)**:
    - For each `.forge/changes/<slug>/specs/<domain>.md`:
