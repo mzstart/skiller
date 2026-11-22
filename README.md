@@ -1,0 +1,54 @@
+# Forge Skills
+
+**Forge** is a multi-tool, spec-driven agent engineering workflow combining the strongest ideas from:
+- **pstack (`poteto`)**: single smart router (`/forge`), task-specific playbooks, *Laziness Protocol*, *Prove It Works* evidence gate, `trace`/`why` exploration, and `architect` contracts before coding.
+- **OpenSpec**: repo-first living specs (`.forge/specs/`), isolated change folders (`.forge/changes/<slug>/`), `REQ-*` + `Given/When/Then` traceability, session state recovery (`state.yaml`), and `sync`/`archive` lifecycle.
+- **Matt Pocock**: human intent lock-in (`/forge-spec` interview + Gate 1), vertical end-to-end slices, strict TDD (Red-Green-Refactor), dual-axis parallel review (*Spec Compliance* vs *Code Standards*), `GLOSSARY.md` + `docs/adr/`, and concise PRs (`/forge-pr`).
+
+## V1 Scope
+
+### 4 Playbooks
+1. `feature`: Full spec-driven pipeline (Explore → Capped Grill → Propose/Delta Specs/Design/Vertical Slices → Gate 1 → Branch → TDD Slice Subagents + Evidence → Dual Review → Gate 2 → Archive → PR).
+2. `bugfix`: Reproduce & trace root cause first → minimal regression plan → failing test → minimal fix + evidence → fast review → archive.
+3. `quickfix`: Lightweight fast-track for trivial, isolated fixes or minor/patch dependency bumps (max 3 files, no public contract change, still requires *Prove It Works* verification).
+4. `migration`: Legacy-to-modern or breaking major dependency upgrades (Audit & Parity contract → Characterization/Golden tests → Incremental Strangler slices → Cleanup → Dual Review → Archive).
+
+### 7 Skills
+- `/forge` — Smart router, session resume (`state.yaml`), playbook loader, and reclassification handler.
+- `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`).
+- `/forge-spec` — Read-only exploration, capped grill, and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`.
+- `/forge-build` — Sequential vertical-slice executor (fresh subagent per slice or sequential fallback), TDD + Laziness Protocol, `evidence.md`, and 1 commit per slice.
+- `/forge-review` — Parallel dual-axis review (*Spec Compliance* vs *Code Standards*), bounded fix loop, plus `--drift` mode.
+- `/forge-archive` — Merges delta specs into `.forge/specs/`, moves change folder to `.forge/archive/`, updates `GLOSSARY.md` / `docs/adr/`, commits on the change branch **before** `/forge-pr`.
+- `/forge-pr` — Generates a scannable PR description from `proposal.md`, slices, and `evidence.md`.
+
+## Installation
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+This symlinks all `forge*` skills into `~/.agents/skills/`, `~/.claude/skills/`, and `~/.gemini/config/skills/` (and `~/.gemini/skills/` if `--gemini-cli` is passed).
+
+## Project Layout Created by `/forge-init`
+
+```text
+<project>/
+├── AGENTS.md
+├── GLOSSARY.md
+├── docs/
+│   └── adr/
+└── .forge/
+    ├── config.yaml
+    ├── specs/
+    ├── changes/
+    │   └── <slug>/
+    │       ├── state.yaml
+    │       ├── proposal.md
+    │       ├── specs/
+    │       ├── design.md
+    │       ├── tasks.md
+    │       └── evidence.md
+    └── archive/
+```

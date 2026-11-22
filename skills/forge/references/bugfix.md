@@ -1,0 +1,27 @@
+# Playbook: `bugfix`
+
+Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **reproduce and find root cause BEFORE touching application code**.
+
+## Phases
+
+1. **Reproduce & Trace (`/forge-spec` light)**:
+   - Inspect failing behavior, logs, and Git history (`git log -S` / `git blame` / `why`) read-only.
+   - **Cap Grill**: Ask **0 to 2 questions max**, only if expected behavior or reproduction steps are ambiguous.
+   - Reproduce the failure first (command, test, or exact repro script).
+2. **Diagnostic & Mini-Spec (`/forge-spec` light)**:
+   - Create `.forge/changes/fix-<slug>/`:
+     - `state.yaml` (`playbook: bugfix`, `phase: gate1`)
+     - `proposal.md` (Symptom, Root Cause, Minimal Fix Strategy, Out-of-scope)
+     - `tasks.md` (usually `SLICE-01`: failing regression test + minimal fix + verification)
+     - `specs/<domain>.md` **only** if existing living spec needs an explicit clarification or `REQ-*` fix (otherwise note "No contract change").
+     - `evidence.md` (log initial reproduction failure!)
+   - **Promotion Check**: If root cause exposes a missing architectural design or requires changing public contracts across modules -> promote to `feature` or `migration` (see `reclassification.md`).
+3. **🛑 Gate 1 — Diagnostic Confirmation**:
+   - Show root cause + proposed minimal fix. Wait for user confirmation (fast approval).
+   - Create branch `fix/<slug>` and set `gates.gate1_approved: true`.
+4. **TDD Fix (`/forge-build`)**:
+   - Write/run the failing regression test first (Red) -> apply minimal fix under Laziness Protocol (Green) -> run regression + impacted suite (*Prove It Works*, log in `evidence.md`) -> 1 commit.
+5. **Fast Review (`/forge-review`)**:
+   - Verify regression test covers root cause, diff is minimal, and no unintended side effects exist (max 2 iterations).
+6. **🛑 Gate 2 *(skipped if `--auto`)* -> `/forge-archive` -> `/forge-pr`**:
+   - Archive `fix-<slug>/` (and sync delta spec if any) on `fix/<slug>`, then run `/forge-pr`.

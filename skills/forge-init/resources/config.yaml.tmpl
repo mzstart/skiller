@@ -1,0 +1,25 @@
+# Forge Project Configuration
+version: 1
+project: "{{PROJECT_NAME}}"
+base_branch: "{{BASE_BRANCH}}"
+
+# Dialogue & spec language (code & symbols always remain in English)
+user_language: "{{USER_LANGUAGE}}"
+
+# Verification commands used by Prove It Works and forge-review
+commands:
+  test: "{{TEST_CMD}}"
+  lint: "{{LINT_CMD}}"
+  typecheck: "{{TYPECHECK_CMD}}"
+  build: "{{BUILD_CMD}}"
+
+# Bounded loop limits (anti-infinite-loop guardrails)
+limits:
+  max_slice_attempts: 3
+  max_review_iterations: 2
+  quickfix_max_files: 3
+
+# Optional GitHub integration (used by /forge-pr or optional issue sync)
+github:
+  enabled: {{GH_ENABLED}}
+  repo: "{{GH_REPO}}"

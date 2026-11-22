@@ -1,0 +1,31 @@
+# Playbook: `migration`
+
+Use for replacing legacy code/modules with modern implementations or executing major breaking dependency upgrades. Core rule: **prove parity before switching, migrate incrementally via Strangler slices, clean up legacy only after parity is proven**.
+
+## Phases
+
+1. **Audit, Parity Contract & Grill (`/forge-spec`)**:
+   - Explore legacy module, all callers/dependents (`trace`), and target stack/constraints.
+   - Grill (capped to key contract decisions): clarify what **must stay 100% identical** (outputs, error codes, side effects, performance bounds) vs what is **intentionally changing or deprecated**.
+2. **Propose, Parity Specs & Strangler Slices (`/forge-spec`)**:
+   - Create `.forge/changes/migrate-<slug>/`:
+     - `state.yaml` (`playbook: migration`, `phase: gate1`)
+     - `proposal.md` (Legacy scope, Target state, Parity invariants, Rollback strategy)
+     - `specs/<domain>.md` (Delta specs with `REQ-<domain>-<NNN>` capturing **parity contracts** and intentional behavioral changes via `Given/When/Then`)
+     - `design.md` (Adapter/Strangler boundary, types/interfaces, feature flag or cutover plan, test seams)
+     - `tasks.md` structured into **safe migration slices**:
+       - `SLICE-01`: **Characterization / Golden Parity Tests** against the legacy behavior (must pass on legacy before touching prod logic!)
+       - `SLICE-02..N-1`: Incremental modern slices + parity tests passing on new implementation
+       - `SLICE-N`: Cutover + dead legacy code removal + full verification
+     - `evidence.md`
+3. **🛑 Gate 1 — Human Approval**:
+   - Validate parity contract, cutover strategy, and slices.
+   - Set `gates.gate1_approved: true` and create branch `migrate/<slug>`.
+4. **Incremental Migration (`/forge-build`)**:
+   - Run `SLICE-01` first to lock down characterization tests.
+   - Execute each migration slice via fresh subagent (or sequential fallback) with parity verification + `evidence.md` + 1 commit per slice (easy rollback!).
+   - Max 3 attempts per slice.
+5. **Dual Review & Full Parity Verify (`/forge-review`)**:
+   - Verify every parity `REQ-*` has green characterization/parity evidence and no orphaned legacy references remain (max 2 iterations).
+6. **🛑 Gate 2 *(skipped if `--auto`)* -> `/forge-archive` -> `/forge-pr`**:
+   - Archive `migrate-<slug>/` and sync delta specs on `migrate/<slug>`, then run `/forge-pr`.

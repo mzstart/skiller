@@ -1,0 +1,20 @@
+# Tasks (Vertical Slices): {{TITLE}}
+
+> Each slice MUST deliver a complete, testable end-to-end increment and explicitly reference the `REQ-*` IDs it satisfies.
+> Execute slices sequentially unless explicitly approved otherwise.
+
+- [ ] **SLICE-01**: {{SLICE_TITLE}}
+  - **Covers**: `REQ-{{DOMAIN_UPPER}}-001` (Scenarios: {{SCENARIO_NAMES}})
+  - **Depends on**: None
+  - **Files**: `path/to/files`
+  - **TDD Mode**: `strict` | `escape-hatch (see design.md)`
+  - **Verification**: `{{VERIFY_CMD}}`
+  - **Commit**: `feat({{SLUG}}): {{SHORT_COMMIT_MSG}}`
+
+- [ ] **SLICE-02**: {{SLICE_TITLE}}
+  - **Covers**: `REQ-{{DOMAIN_UPPER}}-002`
+  - **Depends on**: `SLICE-01`
+  - **Files**: `path/to/files`
+  - **TDD Mode**: `strict`
+  - **Verification**: `{{VERIFY_CMD}}`
+  - **Commit**: `feat({{SLUG}}): {{SHORT_COMMIT_MSG}}`

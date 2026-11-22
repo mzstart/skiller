@@ -1,0 +1,36 @@
+# Slice Brief: {{SLICE_ID}} — {{SLICE_TITLE}}
+
+You are executing a single vertical slice of `.forge/changes/{{SLUG}}/`. Work **only** within this slice's scope.
+
+## 1. Objective & Covered Requirements
+- **Slice**: `{{SLICE_ID}}`
+- **Requirements Covered**: {{REQ_IDS}}
+- **Scenarios to Satisfy**:
+{{GIVEN_WHEN_THEN_SCENARIOS}}
+
+## 2. Architecture & Naming Constraints
+- **Relevant Interfaces / Contracts** (from `design.md`):
+{{DESIGN_CONTRACTS}}
+- **Glossary Terms** (from `GLOSSARY.md`):
+{{GLOSSARY_ENTRIES}}
+- **Allowed Files to Modify/Create**:
+{{ALLOWED_FILES}}
+
+## 3. Discipline Rules (Mandatory)
+- **TDD Mode**: `{{TDD_MODE}}`
+  - If `strict`: Write/run a failing test for each scenario **first** (Red), implement minimal code to pass (Green), refactor cleanly. Mock only external boundaries.
+  - If `escape-hatch`: Follow the alternative verification justified in `design.md`.
+- **Laziness Protocol**: Make the minimal diff required. Do NOT refactor unrelated code, touch files outside scope, or add unrequested abstractions.
+- **Git**: Do NOT run `git commit` or `git push` inside this subagent (the coordinator commits after verifying evidence).
+
+## 4. Verification Commands (`Prove It Works`)
+Run and report exact commands, exit codes, and concise output snippets:
+- Slice check: `{{SLICE_VERIFY_CMD}}`
+- Typecheck / Lint (if configured): `{{LINT_TYPECHECK_CMDS}}`
+
+## 5. Required Return Format
+Return:
+1. Files created/modified
+2. TDD steps observed (Red test failure -> Green pass, or escape-hatch proof)
+3. Exact verification commands, exit codes, and output snippets for `evidence.md`
+4. Any blockers or reclassification signals encountered

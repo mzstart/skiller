@@ -1,0 +1,17 @@
+# Playbook Reclassification & Promotion Rules
+
+The router can misclassify initial scope. Reclassify immediately when any trigger fires instead of forcing a mismatched playbook.
+
+## Promotion Triggers
+
+| Current Playbook | Trigger Condition | Promote To | Required Action |
+| :--- | :--- | :--- | :--- |
+| `quickfix` | > 3 files need edits, OR public API/schema/contract changes, OR fix exposes deeper design issue | `bugfix` or `feature` | Stop coding, stash/keep diff on a new branch, run `/forge-spec` to create `.forge/changes/<slug>/` (`state.yaml` with `promoted_from: quickfix`). |
+| `bugfix` | Root cause requires changing specified behavior, adding a new capability, or modifying > 1 module's contract | `feature` | Pause build, add delta `specs/` (`REQ-*`) and `design.md` via `/forge-spec`, record `promoted_from: bugfix` in `state.yaml`, get Gate 1 approval. |
+| `bugfix` | Root cause shows legacy module cannot be patched cleanly and needs replacement | `migration` | Stop patching, record `promoted_from: bugfix`, switch to `migration` playbook (parity contract + characterization tests first). |
+| `feature` | Discovery reveals an unexpected blocking legacy dependency that must be replaced first | Split: `migration` prereq + `feature` | Ask user whether to extract a prerequisite `migration` change or expand current change with characterization slices. |
+
+## State Update on Promotion
+1. Update `state.yaml`: set `playbook` to the new playbook, set `promoted_from` to the previous playbook, and reset `phase: spec` if Gate 1 is now required.
+2. Log the reclassification reason in `proposal.md` under `## Reclassification History`.
+3. Announce the promotion and why it triggered clearly to the user.
