@@ -20,12 +20,12 @@ Use for replacing legacy code/modules with modern implementations or executing m
      - `evidence.md`
 3. **🛑 Gate 1 — Human Approval**:
    - Validate parity contract, cutover strategy, and slices.
-   - Set `gates.gate1_approved: true` and create branch `migrate/<slug>`.
-4. **Incremental Migration (`/forge-build`)**:
+   - Set `gates.gate1_approved: true`, create branch `migrate/<slug>`, and commit `.forge/changes/migrate-<slug>/` (`docs(forge): spec migrate-<slug>`).
+4. **Incremental Migration (`../forge-build/SKILL.md`)**:
    - Run `SLICE-01` first to lock down characterization tests.
-   - Execute each migration slice via fresh subagent (or sequential fallback) with parity verification + `evidence.md` + 1 commit per slice (easy rollback!).
+   - Execute each migration slice via fresh subagent (or sequential fallback) with **coordinator-verified** parity checks + `evidence.md` + 1 commit per slice (easy rollback!).
    - Max 3 attempts per slice.
-5. **Dual Review & Full Parity Verify (`/forge-review`)**:
-   - Verify every parity `REQ-*` has green characterization/parity evidence and no orphaned legacy references remain (max 2 iterations).
-6. **🛑 Gate 2 *(skipped if `--auto`)* -> `/forge-archive` -> `/forge-pr`**:
-   - Archive `migrate-<slug>/` and sync delta specs on `migrate/<slug>`, then run `/forge-pr`.
+5. **Dual Review & Full Parity Verify (`../forge-review/SKILL.md`)**:
+   - Read-only dual review checking that every parity `REQ-*` has green characterization/parity evidence and no orphaned legacy references remain (max 2 iterations).
+6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../forge-archive/SKILL.md` -> `../forge-pr/SKILL.md`**:
+   - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `migrate-<slug>/` and sync delta specs on `migrate/<slug>`, then run `forge-pr`.

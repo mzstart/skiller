@@ -18,10 +18,10 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
    - **Promotion Check**: If root cause exposes a missing architectural design or requires changing public contracts across modules -> promote to `feature` or `migration` (see `reclassification.md`).
 3. **🛑 Gate 1 — Diagnostic Confirmation**:
    - Show root cause + proposed minimal fix. Wait for user confirmation (fast approval).
-   - Create branch `fix/<slug>` and set `gates.gate1_approved: true`.
-4. **TDD Fix (`/forge-build`)**:
-   - Write/run the failing regression test first (Red) -> apply minimal fix under Laziness Protocol (Green) -> run regression + impacted suite (*Prove It Works*, log in `evidence.md`) -> 1 commit.
-5. **Fast Review (`/forge-review`)**:
-   - Verify regression test covers root cause, diff is minimal, and no unintended side effects exist (max 2 iterations).
-6. **🛑 Gate 2 *(skipped if `--auto`)* -> `/forge-archive` -> `/forge-pr`**:
-   - Archive `fix-<slug>/` (and sync delta spec if any) on `fix/<slug>`, then run `/forge-pr`.
+   - Create branch `fix/<slug>`, set `gates.gate1_approved: true`, and commit `.forge/changes/fix-<slug>/` (`docs(forge): spec fix-<slug>`).
+4. **TDD Fix (`../forge-build/SKILL.md`)**:
+   - Write/run the failing regression test first (Red) -> apply minimal fix under Laziness Protocol (Green) -> coordinator re-runs regression + impacted suite (*Prove It Works*, log in `evidence.md`) -> 1 commit.
+5. **Fast Review (`../forge-review/SKILL.md`)**:
+   - Read-only review checking that regression test covers root cause, diff is minimal, and no unintended side effects exist (max 2 iterations).
+6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../forge-archive/SKILL.md` -> `../forge-pr/SKILL.md`**:
+   - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `fix-<slug>/` (and sync delta spec if any) on `fix/<slug>` and run `forge-pr`.

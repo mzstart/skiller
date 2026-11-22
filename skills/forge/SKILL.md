@@ -12,10 +12,12 @@ You are the **Forge** workflow coordinator. Keep this entry point lightweight: c
 
 Always follow the core rules in [forge-core.md](./references/forge-core.md).
 
+> **Sibling Skill Orchestration Rule**: Phase sub-skills (`forge-init`, `forge-spec`, `forge-build`, `forge-review`, `forge-archive`, `forge-pr`) may restrict auto-invocation (`disable-model-invocation: true`). When orchestrating a phase under `/forge`, **read and execute the sibling `SKILL.md` directly** (e.g., `../forge-spec/SKILL.md`), resolving any `./resources/` links relative to that sibling skill's directory.
+
 ## Step 1: Check Project Setup
 
 1. Check if `.forge/config.yaml` exists at the repository root.
-   - If missing and the user wants to use Forge in this project, invoke `forge-init` first (or ask the user to confirm running `/forge-init`).
+   - If missing and the user wants to use Forge in this project, read and execute [../forge-init/SKILL.md](../forge-init/SKILL.md) first (or ask the user to confirm initialization).
 2. Read `.forge/config.yaml` and `AGENTS.md` (and `GLOSSARY.md` if present).
 
 ## Step 2: Handle Input Mode
@@ -25,13 +27,20 @@ Parse the user's invocation:
 - **No arguments (`/forge`) — Session Resume**:
   1. Scan `.forge/changes/*/state.yaml` (excluding `.forge/archive/`).
   2. If **0** active changes exist, ask the user what they want to build, fix, or migrate.
-  3. If **1** active change exists, read its `state.yaml` and `tasks.md`, summarize current status (`slug`, `playbook`, `phase`, `current_slice`, `gates`), and resume at the exact next step of its playbook.
+  3. If **1** active change exists, read its `state.yaml` and `tasks.md`, summarize current status (`slug`, `playbook`, `phase`, `current_slice`, `gates`, `auto`), and resume according to `phase`:
+     - `spec` or `gate1` (with `gate1_approved: false`) -> load `../forge-spec/SKILL.md` to complete/approve Gate 1.
+     - `build` -> load `../forge-build/SKILL.md` (preserving `slice_attempts` if resuming the same `current_slice`).
+     - `review` -> load `../forge-review/SKILL.md`.
+     - `gate2`:
+       - If `gates.gate2_approved == true` or `auto == true` -> set `phase: archive` and load `../forge-archive/SKILL.md`.
+       - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` and ask for Gate 2 approval; on approval, set `gates.gate2_approved: true`, `phase: archive`, and load `../forge-archive/SKILL.md`.
+     - `archive` -> load `../forge-archive/SKILL.md`.
   4. If **multiple** active changes exist, list them with `slug`, `playbook`, `phase`, and `updated_at`, and ask the user which one to resume.
 - **Explicit playbook override (`/forge <playbook> [--auto] <task>`)**:
   - Supported playbooks: `feature`, `bugfix`, `quickfix`, `migration`.
-  - Honor the user's explicit playbook choice. Note `--auto` if passed (skips Gate 2 human pause after Review/Verify passes, unless a bound/failure escalates).
+  - Honor the user's explicit playbook choice. Record `auto_mode = true` if `--auto` was passed and pass it forward to `../forge-spec/SKILL.md`.
 - **Natural task description (`/forge [--auto] <task>`)**:
-  - Classify into exactly one of the 4 playbooks using the rules below.
+  - Classify into exactly one of the 4 playbooks using the rules below. Record `auto_mode = true` if `--auto` was passed.
 
 ## Step 3: Classify & Announce
 

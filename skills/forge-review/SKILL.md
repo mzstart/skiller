@@ -19,32 +19,33 @@ Verify implementation quality, requirement traceability, and spec alignment.
 
 ## Standard Change Review Mode
 
-### 1. Run Dual-Axis Review
-Execute **2 independent review lenses** (in parallel subagents if available; sequentially in degraded mode):
+### 1. Run Read-Only Dual-Axis Review
+Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). **Reviewers MUST NOT edit any files** — only the coordinator applies fixes in Step 3 to avoid concurrent edit conflicts.
 
-- **Reviewer A — Spec & Traceability Compliance**:
+- **Reviewer A — Spec & Traceability Compliance (Read-Only)**:
   - Read `.forge/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>..HEAD`.
   - Build a traceability matrix: every `REQ-*` and `Given/When/Then` scenario -> corresponding test(s) (or justified escape hatch) -> passing entry in `evidence.md`.
   - Flag any missing requirement, untested scenario, or unverified claim.
 
-- **Reviewer B — Code Standards & Laziness Audit**:
+- **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
   - Read `AGENTS.md`, `GLOSSARY.md`, `design.md`, and `git diff <base_branch>..HEAD`.
   - Check: adherence to `design.md` contracts, `GLOSSARY.md` naming, minimal diff (no dead code, unrelated edits, or speculative abstractions), error handling, types, and security/edge cases.
 
 ### 2. Full Verification Run (`Prove It Works`)
-Run the repository's configured suite from `.forge/config.yaml` (`test`, `lint`, `typecheck`, `build`) and append results to `.forge/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
+The coordinator runs the repository's configured suite from `.forge/config.yaml` (`test`, `lint`, `typecheck`, `build`) directly and appends results to `.forge/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
 
-### 3. Bounded Fix Loop
+### 3. Bounded Fix Loop & Gate 2 Transition
 - **If blockers exist**:
   1. Increment `review_iteration` in `state.yaml`.
   2. If `review_iteration > limits.max_review_iterations` (default `2`):
      - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  3. Otherwise, fix the blockers cleanly, commit fixes (`fix(<slug>): address review findings (iter N)`), and re-run Steps 1–2.
+  3. Otherwise, **the coordinator** fixes the blockers sequentially, commits fixes (`fix(<slug>): address review findings (iter N)`), and re-runs Steps 1–2.
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary.
-  - Check `state.yaml`:
-    - If `auto: true`: proceed directly to `/forge-archive`.
-    - Otherwise: set `phase: gate2` in `state.yaml` and **STOP at Gate 2** for human approval before `/forge-archive`.
+  - Check `state.yaml.auto`:
+    - If `auto: true`: update `state.yaml` (`phase: archive`, `updated_at`), and read and execute [../forge-archive/SKILL.md](../forge-archive/SKILL.md).
+    - Otherwise (`auto: false`): update `state.yaml` (`phase: gate2`, `gates.gate2_approved: false`, `updated_at`) and **STOP at Gate 2** for human approval.
+  - **Upon user approval of Gate 2**: immediately update `state.yaml` (`gates.gate2_approved: true`, `phase: archive`, `updated_at`), then read and execute [../forge-archive/SKILL.md](../forge-archive/SKILL.md).
 
 ---
 

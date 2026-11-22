@@ -13,14 +13,14 @@ description: >-
 Create or refine `.forge/changes/<slug>/` and lock down intent before any production code is written (**Gate 1**).
 
 ## Inputs
-- Playbook (`feature`, `bugfix`, or `migration`) and user goal (or existing `<slug>` to refine).
+- Playbook (`feature`, `bugfix`, or `migration`), `auto_mode` (`true` if `--auto` was passed to `/forge`, else `false`), and user goal (or existing `<slug>` to refine).
 - `.forge/config.yaml`, `AGENTS.md`, `GLOSSARY.md`, `.forge/specs/*`, `docs/adr/*`.
 
 ## Steps
 
 ### 1. Read-Only Exploration (`trace` & `why`)
 - Inspect relevant modules, existing `.forge/specs/`, `GLOSSARY.md`, and recent Git history (`git log` / `git blame`) for the affected area.
-- For `bugfix`: reproduce the bug **first** and record the failing reproduction in `evidence.md`.
+- For `bugfix`: reproduce the bug **first** and capture the failing command, exit code, and output snippet in context so you can write it into `evidence.md` as soon as `.forge/changes/<slug>/` is created in Step 3.
 - For `migration`: map all callers of the legacy module and identify parity invariants.
 - **Do not edit production code in this phase.**
 
@@ -34,18 +34,18 @@ Ask **one question at a time** with a recommended default, capped by playbook:
 Choose a concise kebab-case `<slug>` (`fix-<slug>` for `bugfix`, `migrate-<slug>` for `migration`, `<slug>` for `feature`).
 
 Write the required files from `./resources/`:
-- `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`.
+- `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`, and **set `auto: true` if `--auto` was passed to `/forge` (otherwise `false`)**.
 - `proposal.md` ([proposal.md.tmpl](./resources/proposal.md.tmpl)) — Why, Scope, Out-of-scope, Risks (or Symptom & Root Cause for `bugfix`).
-- `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. *(Optional for `bugfix` only if no documented contract changes.)*
+- `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.forge/specs/<domain>.md` and active `.forge/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` only if no documented contract changes.)*
 - `design.md` ([design.md.tmpl](./resources/design.md.tmpl)) — Types, interfaces, data flow (`architect` sketch), touched files, **Test Seams**, and explicit **TDD Escape Hatch** justification if any slice has no reasonable unit/integration seam. *(Minimal for trivial `bugfix`.)*
 - `tasks.md` ([tasks.md.tmpl](./resources/tasks.md.tmpl)) — Ordered **vertical end-to-end slices** (`SLICE-01..NN`), each listing `Covers: REQ-...`, dependencies, and exact verification command. For `migration`, `SLICE-01` MUST be legacy characterization/parity tests.
-- `evidence.md` — Initialize with header (and initial bug reproduction output if `bugfix`).
+- `evidence.md` — Initialize with header (and write the captured initial bug reproduction output if `bugfix`).
 
-Check `reclassification.md` if exploration reveals the task belongs in a different playbook.
+Check `../forge/references/reclassification.md` if exploration reveals the task belongs in a different playbook.
 
-### 4. 🛑 Gate 1 — Human Approval & Branch Creation
+### 4. 🛑 Gate 1 — Human Approval, Branch Creation & Initial Spec Commit
 1. Present a concise summary of:
-   - Chosen playbook & `<slug>`
+   - Chosen playbook, `auto` mode, & `<slug>`
    - Key `REQ-*` requirements & out-of-scope boundaries
    - `design.md` contracts & any TDD escape hatches
    - Vertical slices in `tasks.md`
@@ -53,4 +53,6 @@ Check `reclassification.md` if exploration reveals the task belongs in a differe
 3. Once approved:
    - Create and checkout dedicated branch from `base_branch`: `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>`.
    - Update `state.yaml`: `gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at: <ISO-8601>`.
-   - Proceed to `/forge-build`.
+   - Commit the initial specification folder on the new branch so it is tracked by Git across sessions/machines:
+     `git add .forge/changes/<slug>/ && git commit -m "docs(forge): spec <slug>"`
+   - Read and execute [../forge-build/SKILL.md](../forge-build/SKILL.md).

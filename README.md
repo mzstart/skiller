@@ -29,7 +29,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-This symlinks all `forge*` skills into `~/.agents/skills/`, `~/.claude/skills/`, and `~/.gemini/config/skills/` (and `~/.gemini/skills/` if `--gemini-cli` is passed).
+This symlinks all `forge*` skills into `~/.agents/skills/` (cross-tool standard), `~/.claude/skills/` (Claude Code), and `~/.gemini/config/skills/` (Antigravity global discovery, verified in Antigravity docs). Pass `--gemini-cli` to also link into `~/.gemini/skills/` for Gemini CLI.
 
 ## Project Layout Created by `/forge-init`
 
