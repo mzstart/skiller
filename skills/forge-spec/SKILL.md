@@ -38,7 +38,7 @@ Write the required files from `./resources/` (keeping structural keywords `ADDED
 - `proposal.md` ([proposal.md.tmpl](./resources/proposal.md.tmpl)) — Why, Scope, Out-of-scope, Risks (or Symptom & Root Cause for `bugfix`).
 - `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.forge/specs/<domain>.md` and active `.forge/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` only if no documented contract changes.)*
 - `design.md` ([design.md.tmpl](./resources/design.md.tmpl)) — Types, interfaces, data flow (`architect` sketch), touched files, **Test Seams**, and explicit **TDD Escape Hatch** justification if any slice has no reasonable unit/integration seam. *(Minimal for trivial `bugfix`.)*
-- `tasks.md` ([tasks.md.tmpl](./resources/tasks.md.tmpl)) — Ordered **vertical end-to-end slices** (`SLICE-01..NN`), each listing `Covers: REQ-...`, dependencies, and exact verification command. For `migration`, `SLICE-01` MUST be legacy characterization/parity tests.
+- `tasks.md` ([tasks.md.tmpl](./resources/tasks.md.tmpl)) — Ordered **vertical end-to-end slices** (`SLICE-01..NN`), each listing `Covers: REQ-...`, dependencies, exact verification command, and `{{COMMIT_TYPE}}` (`feature` -> `feat`, `bugfix` -> `fix`, `migration` -> `refactor`). For `migration`, `SLICE-01` MUST be legacy characterization/parity tests.
 - `evidence.md` — Initialize with header (and write the captured initial bug reproduction output if `bugfix`).
 
 Check `../forge/references/reclassification.md` if exploration reveals the task belongs in a different playbook.
@@ -51,9 +51,7 @@ Check `../forge/references/reclassification.md` if exploration reveals the task 
    - Vertical slices in `tasks.md`
 2. **STOP and wait for explicit human approval** (or refinement feedback) before touching application code.
 3. Once approved:
-   - **Clean working tree check**: Run `git status --porcelain` and verify no unrelated modified or untracked files exist (outside `.forge/changes/<slug>/`). If unrelated dirty files exist, **STOP and ask the user** whether to stash, commit, or discard them before branching.
-   - Create and checkout dedicated branch from `base_branch`: `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>`.
-   - Update `state.yaml`: `gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at: <ISO-8601>`.
-   - Commit the initial specification folder on the new branch so it is tracked by Git across sessions/machines:
-     `git add .forge/changes/<slug>/ && git commit -m "docs(forge): spec <slug>"`
+   - **Check if a change branch already exists** (`state.yaml.branch` is already set, or current branch is already `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>` — e.g. promoted `quickfix`, promoted `bugfix`, or Gate 2 scope refinement):
+     - **If yes**: stay on that existing branch (never recreate it from `base_branch`). Allow any promoted uncommitted diff when `promoted_from` is set, update `state.yaml` (`gates.gate1_approved: true`, `branch: <existing_branch>`, `phase: build`, `current_slice` if unset, `updated_at`), and commit **only** `.forge/changes/<slug>/` (`git add .forge/changes/<slug>/ && git commit -m "docs(forge): update spec <slug>"`).
+     - **If no (fresh change)**: run `git status --porcelain` and verify no unrelated modified or untracked files exist (outside `.forge/changes/<slug>/`); if dirty, **STOP and ask the user** whether to stash, commit, or discard them before branching. Then create and checkout `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>` from `base_branch`, update `state.yaml` (`gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at`), and commit `.forge/changes/<slug>/` (`git add .forge/changes/<slug>/ && git commit -m "docs(forge): spec <slug>"`).
    - Read and execute [../forge-build/SKILL.md](../forge-build/SKILL.md).

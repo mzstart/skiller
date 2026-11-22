@@ -25,7 +25,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 
 2. **Generate PR Title & Body**:
    Keep it scannable:
-   - **Title**: Conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `migrate(<scope>): ...`).
+   - **Title**: Conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`).
    - **Summary (Why & What)**: 2–4 bullet points max.
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).
    - **Verification (`Prove It Works`)**: Exact commands run + outcomes from `evidence.md` (no fabricated checks).
