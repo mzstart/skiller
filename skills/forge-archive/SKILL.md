@@ -2,7 +2,7 @@
 name: forge-archive
 disable-model-invocation: true
 description: >-
-  Rebase/sync with base_branch, resolve REQ ID collisions, merge delta specs
+  Merge/sync with base_branch, resolve REQ ID collisions, merge delta specs
   into living .forge/specs/, update GLOSSARY.md / docs/adr/ if needed, and
   archive the change folder via git mv on the change branch before /forge-pr.
   Explicitly invoked by /forge or /forge-archive only.

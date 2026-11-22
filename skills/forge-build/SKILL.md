@@ -45,7 +45,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
      - Increment `slice_attempts` in `state.yaml` and update `updated_at`.
      - If `slice_attempts >= limits.max_slice_attempts` (default `3`):
        - **STOP immediately**. Summarize what failed across the attempts with exact observed error output (now audited in `evidence.md`), and ask the user how to proceed.
-     - If `slice_attempts < max`: diagnose root cause and retry (do not repeat the exact same failing edit).
+     - If `slice_attempts < max`: diagnose root cause from the observed failure output and retry via Step 2 with a fresh slice subagent (or sequential fallback) passing the exact failure context in the brief (do not repeat the exact same failing edit).
 
 4. **Commit Validated Slice**:
    - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`) and the **coordinator-observed** Green verification output to `.forge/changes/<slug>/evidence.md` (if not already logged in Step 3).

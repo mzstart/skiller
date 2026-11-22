@@ -35,7 +35,7 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 
 ## 7. Git Guardrails
 - Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, or `migration` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)
-- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>`) right after Gate 1 approval (only after checking the working tree is clean).
+- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>) right after Gate 1 approval after checking the working tree is clean (or stay on the existing change branch if promoted or refining Gate 2).
 - Create **one commit per validated slice** during `forge-build`, staging only scoped files + change artifacts.
 - **Archive before PR**: Run `forge-archive` (using `git mv`) on the change branch *before* `forge-pr`, so living spec updates and archival travel in the same PR as the code.
 - Never `git push`, `git reset --hard`, or rewrite history without explicit user request.

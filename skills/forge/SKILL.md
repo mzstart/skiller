@@ -36,7 +36,7 @@ Parse the user's invocation:
        - If `gates.gate2_approved == true` or `auto == true` -> set `phase: archive` and load `../forge-archive/SKILL.md`.
        - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` and ask for Gate 2 approval:
          - On approval: set `gates.gate2_approved: true`, `phase: archive`, and load `../forge-archive/SKILL.md`.
-         - On rejection / refinement request: if scope/requirements change -> set `phase: spec`, `gates.gate1_approved: false`, and load `../forge-spec/SKILL.md`; if implementation tweaks only -> set `phase: build`, `review_iteration: 0`, and load `../forge-build/SKILL.md`.
+         - On rejection / refinement request: if scope/requirements change -> set `phase: spec`, `gates.gate1_approved: false`, and load `../forge-spec/SKILL.md`; if implementation tweaks only -> re-open an affected slice (`[ ]`) or add a new slice in `tasks.md`, set `phase: build`, `review_iteration: 0`, and load `../forge-build/SKILL.md`.
      - `archive` -> load `../forge-archive/SKILL.md`.
   4. If **multiple** active changes exist, list them with `slug`, `playbook`, `phase`, and `updated_at`, and ask the user which one to resume.
 - **Explicit playbook override (`/forge <playbook> [--auto] <task>`)**:

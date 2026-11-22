@@ -4,6 +4,8 @@ description: >-
   Run Forge dual-axis review (Spec & Traceability Compliance vs Code Standards
   & Laziness) with bounded fix iterations and full verification, or run
   --drift to detect divergence between .forge/specs/ and the current codebase.
+  Use only in repositories configured with .forge/ when asked for a Forge
+  review, /forge-review, or --drift check.
 ---
 
 # Forge Review
@@ -44,7 +46,7 @@ The coordinator runs the repository's configured suite from `.forge/config.yaml`
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
      - If `review_iteration >= limits.max_review_iterations` (default `2`):
        - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  2. Otherwise, **the coordinator** fixes the blockers sequentially, commits fixes (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` for the next pass).
+  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary.
   - Check `state.yaml.auto`:
