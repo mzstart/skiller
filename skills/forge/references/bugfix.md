@@ -9,19 +9,19 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
    - **Cap Grill**: Ask **0 to 2 questions max**, only if expected behavior or reproduction steps are ambiguous.
    - Reproduce the failure first (command, test, or exact repro script).
 2. **Diagnostic & Mini-Spec (`/forge-spec` light)**:
-   - Create `.forge/changes/fix-<slug>/`:
+   - Choose a clean kebab-case `<slug>` (without `fix-` prefix, so the folder is `.forge/changes/<slug>/` and branch is `fix/<slug>`):
      - `state.yaml` (`playbook: bugfix`, `phase: gate1`)
      - `proposal.md` (Symptom, Root Cause, Minimal Fix Strategy, Out-of-scope)
      - `tasks.md` (usually `SLICE-01`: failing regression test + minimal fix + verification)
      - `specs/<domain>.md` **only** if existing living spec needs an explicit clarification or `REQ-*` fix (otherwise note "No contract change").
-     - `evidence.md` (log initial reproduction failure!)
+     - `evidence.md` (write the captured initial reproduction failure!)
    - **Promotion Check**: If root cause exposes a missing architectural design or requires changing public contracts across modules -> promote to `feature` or `migration` (see `reclassification.md`).
 3. **🛑 Gate 1 — Diagnostic Confirmation**:
    - Show root cause + proposed minimal fix. Wait for user confirmation (fast approval).
-   - Create branch `fix/<slug>`, set `gates.gate1_approved: true`, and commit `.forge/changes/fix-<slug>/` (`docs(forge): spec fix-<slug>`).
+   - Verify working tree is clean (aside from `.forge/changes/<slug>/`), create branch `fix/<slug>`, set `gates.gate1_approved: true`, and commit `.forge/changes/<slug>/` (`docs(forge): spec <slug>`).
 4. **TDD Fix (`../forge-build/SKILL.md`)**:
    - Write/run the failing regression test first (Red) -> apply minimal fix under Laziness Protocol (Green) -> coordinator re-runs regression + impacted suite (*Prove It Works*, log in `evidence.md`) -> 1 commit.
 5. **Fast Review (`../forge-review/SKILL.md`)**:
    - Read-only review checking that regression test covers root cause, diff is minimal, and no unintended side effects exist (max 2 iterations).
 6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../forge-archive/SKILL.md` -> `../forge-pr/SKILL.md`**:
-   - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `fix-<slug>/` (and sync delta spec if any) on `fix/<slug>` and run `forge-pr`.
+   - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `<slug>/` via `git mv` (and sync delta spec if any) on `fix/<slug>` and run `forge-pr`.

@@ -30,7 +30,7 @@ Run and report exact commands, exit codes, and concise output snippets:
 
 ## 5. Required Return Format
 Return:
-1. Files created/modified
-2. TDD steps observed (Red test failure -> Green pass, or escape-hatch proof)
-3. Exact verification commands, exit codes, and output snippets for `evidence.md`
+1. Files created/modified (strictly within `Allowed Files`)
+2. TDD proof: exact failing **Red** test command + failing error line (or `escape-hatch` proof from `design.md`), followed by **Green** pass
+3. Exact verification commands, exit codes, and output snippets for coordinator re-verification
 4. Any blockers or reclassification signals encountered

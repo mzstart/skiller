@@ -11,10 +11,12 @@ description: >-
 
 Produce a concise, high-signal Pull Request summary designed for human review in under 60 seconds.
 
-## Preconditions
-1. Check if `.forge/changes/<slug>/` is still active (unarchived).
-   - If active and not a `quickfix`, warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
-2. Locate the archived folder `.forge/archive/*-<slug>/` (or active change / `git diff <base_branch>..HEAD`).
+## Preconditions & Change Resolution
+1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`).
+2. Check if `.forge/changes/<slug>/` is still active (unarchived):
+   - If 1 active change exists (and is not a `quickfix`), warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
+   - If >1 active changes exist, ask which `<slug>` to target.
+   - If 0 active changes exist, locate the matching archived folder in `.forge/archive/*-<slug>/` for the current branch (or fall back to `git diff <base_branch>..HEAD`).
 
 ## Steps
 
@@ -31,4 +33,5 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 
 3. **Optional GitHub PR Creation**:
    - **Never** push or run `gh pr create` automatically unless the user explicitly asks to push/open the PR.
-   - Present the PR title & body ready to copy, and offer to run `git push -u origin <branch> && gh pr create ...` if requested.
+   - Present the PR title & body ready to copy.
+   - If `github.enabled == true` in `.forge/config.yaml`, offer to run `git push -u origin <branch> && gh pr create --repo <github.repo>` if requested; if `github.enabled == false`, output the markdown summary only.

@@ -31,9 +31,9 @@ Ask **one question at a time** with a recommended default, capped by playbook:
 - **`feature`**: Walk the decision tree until scope, edge cases, non-goals, and acceptance criteria are unambiguous.
 
 ### 3. Generate `.forge/changes/<slug>/`
-Choose a concise kebab-case `<slug>` (`fix-<slug>` for `bugfix`, `migrate-<slug>` for `migration`, `<slug>` for `feature`).
+Choose a concise kebab-case `<slug>` **without** playbook prefixes (`fix-` / `migrate-`), so branches are cleanly `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>`.
 
-Write the required files from `./resources/`:
+Write the required files from `./resources/` (keeping structural keywords `ADDED`/`MODIFIED`/`REMOVED`, `REQ-*`, `SHALL`/`MUST`, `Given`/`When`/`Then` in English and all prose in `user_language` from `.forge/config.yaml`):
 - `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`, and **set `auto: true` if `--auto` was passed to `/forge` (otherwise `false`)**.
 - `proposal.md` ([proposal.md.tmpl](./resources/proposal.md.tmpl)) — Why, Scope, Out-of-scope, Risks (or Symptom & Root Cause for `bugfix`).
 - `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.forge/specs/<domain>.md` and active `.forge/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` only if no documented contract changes.)*
@@ -43,7 +43,7 @@ Write the required files from `./resources/`:
 
 Check `../forge/references/reclassification.md` if exploration reveals the task belongs in a different playbook.
 
-### 4. 🛑 Gate 1 — Human Approval, Branch Creation & Initial Spec Commit
+### 4. 🛑 Gate 1 — Human Approval, Clean-Tree Check, Branch Creation & Spec Commit
 1. Present a concise summary of:
    - Chosen playbook, `auto` mode, & `<slug>`
    - Key `REQ-*` requirements & out-of-scope boundaries
@@ -51,6 +51,7 @@ Check `../forge/references/reclassification.md` if exploration reveals the task 
    - Vertical slices in `tasks.md`
 2. **STOP and wait for explicit human approval** (or refinement feedback) before touching application code.
 3. Once approved:
+   - **Clean working tree check**: Run `git status --porcelain` and verify no unrelated modified or untracked files exist (outside `.forge/changes/<slug>/`). If unrelated dirty files exist, **STOP and ask the user** whether to stash, commit, or discard them before branching.
    - Create and checkout dedicated branch from `base_branch`: `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>`.
    - Update `state.yaml`: `gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at: <ISO-8601>`.
    - Commit the initial specification folder on the new branch so it is tracked by Git across sessions/machines:

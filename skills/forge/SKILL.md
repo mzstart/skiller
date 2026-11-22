@@ -46,7 +46,7 @@ Parse the user's invocation:
 
 | Playbook | When to select |
 | :--- | :--- |
-| `quickfix` | Isolated, unambiguous, <= 3 files, no public contract/schema/API change, or minor/patch dependency bump with no breaking changes. |
+| `quickfix` | Isolated, unambiguous, `<= limits.quickfix_max_files` (default 3) files, no public contract/schema/API change, or minor/patch dependency bump with no breaking changes. |
 | `bugfix` | Unexpected behavior, crash, regression, wrong output, or failing test requiring reproduction and root-cause analysis. |
 | `migration` | Moving legacy code/module to a modern implementation/pattern, or upgrading a major dependency with breaking changes. |
 | `feature` | New capability, behavior change, multi-slice work, API/schema/UI addition, or ambiguous scope needing specification. |

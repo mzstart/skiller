@@ -1,10 +1,10 @@
 # Playbook: `quickfix`
 
-Use **only** for trivial, isolated, unambiguous changes (<= 3 files, no public contract/API/schema change, or minor/patch dependency bumps with zero breaking changes).
+Use **only** for trivial, isolated, unambiguous changes (`<= limits.quickfix_max_files` from `.forge/config.yaml`, default `3`; no public contract/API/schema change; or minor/patch dependency bumps with zero breaking changes).
 
 ## Guardrails (Mandatory Promotion Triggers)
 STOP immediately and promote (see `reclassification.md`) if ANY of these occurs:
-- More than **3 files** need modification.
+- More than `limits.quickfix_max_files` (default `3`) files need modification.
 - A public API, database schema, CLI flag, or `.forge/specs/` requirement changes.
 - A test fails unexpectedly and reveals a deeper root cause.
 
@@ -12,12 +12,13 @@ STOP immediately and promote (see `reclassification.md`) if ANY of these occurs:
 
 1. **Scope Check (No Heavy Spec)**:
    - Do **not** create `.forge/changes/<slug>/` unless promoted.
-   - Confirm in 1-2 lines which <= 3 files will change and what check will prove it works.
-   - Create a branch (`fix/<slug>` or `chore/<slug>`) if currently on `base_branch` and the repo uses PRs (or ask if user wants a branch vs working tree for a 1-line fix).
+   - Confirm in 1-2 lines which files will change (`<= limits.quickfix_max_files`) and what check will prove it works.
+   - If currently on `base_branch`, ask whether to create a short branch (`fix/<slug>` or `chore/<slug>`) or apply directly on `base_branch`.
 2. **Minimal Implementation (Laziness Protocol)**:
    - Apply the minimal change directly (write/update test if a behavioral tweak has a test seam).
 3. **Prove It Works (Mandatory)**:
    - Run the relevant lint, typecheck, build, or targeted tests from `.forge/config.yaml`.
    - Never skip verification even for a "trivial" fix.
-4. **Concise Report**:
-   - Summarize: files changed, exact verification command(s) run, exit code, and output snippet.
+4. **Commit & Concise Report**:
+   - If working on a dedicated branch (or if the user confirms committing on `base_branch`), stage only the changed files and create 1 concise commit (`fix: ...` or `chore: ...`).
+   - Summarize: files changed, exact verification command(s) run, exit code, output snippet, and commit hash (if committed).

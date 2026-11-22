@@ -19,6 +19,10 @@ Verify implementation quality, requirement traceability, and spec alignment.
 
 ## Standard Change Review Mode
 
+### 0. Resolve Active Change
+Resolve `<slug>` using `../forge/references/forge-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 active changes) and read `.forge/changes/<slug>/state.yaml`.
+Increment `review_iteration` at the start of each pass so the first pass is `REVIEW-1` (`review_iteration: 1`), the second is `REVIEW-2`, etc.
+
 ### 1. Run Read-Only Dual-Axis Review
 Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). **Reviewers MUST NOT edit any files** — only the coordinator applies fixes in Step 3 to avoid concurrent edit conflicts.
 

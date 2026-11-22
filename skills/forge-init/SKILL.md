@@ -9,7 +9,7 @@ description: >-
 
 # Forge Init
 
-Bootstrap `.forge/`, `AGENTS.md`, `GLOSSARY.md`, and `docs/adr/` in the current repository.
+Bootstrap `.forge/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSSARY.md`, and `docs/adr/` in the current repository.
 
 ## Brownfield Rule (Critical)
 - **Never** attempt to write full living specs for the entire existing codebase during `/forge-init`.
@@ -19,19 +19,22 @@ Bootstrap `.forge/`, `AGENTS.md`, `GLOSSARY.md`, and `docs/adr/` in the current 
 
 1. **Inspect Repository (Read-Only)**:
    - Detect project name, primary language(s)/framework(s), package manager, and Git default branch (`git symbolic-ref refs/remotes/origin/HEAD` or `git branch --show-current`).
+   - Detect `user_language` from the user's prompt and existing repository docs (e.g., `fr`, `en`).
    - Detect real verification commands (test, lint, typecheck, build) from `package.json`, `Cargo.toml`, `pyproject.toml`, `Makefile`, `docker-compose.yml`, etc.
    - Check existing files: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `GLOSSARY.md`, `docs/adr/`, `docs/`, `.forge/`.
-   - Check if `gh` CLI remote exists (for optional GitHub PR/issue integration).
+   - Check if `gh` CLI remote exists (`gh_enabled: true/false`, `gh_repo`).
 
 2. **Confirm Detected Configuration**:
-   - Present detected `base_branch` and verification commands (`test`, `lint`, `typecheck`, `build`) and ask the user to confirm or adjust any missing/wrong command.
+   - Present detected `base_branch`, `user_language`, `github` settings, and verification commands (`test`, `lint`, `typecheck`, `build`) and ask the user to confirm or adjust any missing/wrong value.
 
 3. **Scaffold Forge Structure (Non-Destructive)**:
    - Create directories: `.forge/specs/`, `.forge/changes/`, `.forge/archive/`, `docs/adr/`.
-   - Create `.forge/config.yaml` using [config.yaml.tmpl](./resources/config.yaml.tmpl).
+   - Create `.forge/config.yaml` using [config.yaml.tmpl](./resources/config.yaml.tmpl) (populating `user_language`, `github.enabled`, `github.repo`, and commands).
    - If `GLOSSARY.md` does not exist, create it using [GLOSSARY.md.tmpl](./resources/GLOSSARY.md.tmpl).
-   - If `docs/adr/` has no template/index yet, leave `docs/adr/` ready (reference [adr.md.tmpl](./resources/adr.md.tmpl) when creating ADRs).
-   - If `AGENTS.md` does not exist, create it from [AGENTS.md.tmpl](./resources/AGENTS.md.tmpl). If `AGENTS.md` or `CLAUDE.md` already exists, **do not overwrite** — append or propose a short `## Forge Workflow` pointer section linking to `.forge/config.yaml`, `GLOSSARY.md`, and `docs/adr/`.
+   - Leave `docs/adr/` ready (reference [adr.md.tmpl](./resources/adr.md.tmpl) when creating ADRs).
+   - **Agent Entry Files**:
+     - If `AGENTS.md` does not exist, create it from [AGENTS.md.tmpl](./resources/AGENTS.md.tmpl). If `AGENTS.md` already exists, **do not overwrite** — append or propose a short `## Forge Workflow` pointer section.
+     - **Claude Code compatibility**: If `CLAUDE.md` does not exist, create `CLAUDE.md` containing `@AGENTS.md` so Claude Code loads project & Forge rules automatically. If `CLAUDE.md` already exists and does not reference `AGENTS.md` or `.forge/`, propose adding `@AGENTS.md` (or a `## Forge Workflow` pointer).
    - Keep `.forge/specs/.gitkeep` and `.forge/archive/.gitkeep` if empty so Git tracks the layout.
 
 4. **Verify Setup**:
