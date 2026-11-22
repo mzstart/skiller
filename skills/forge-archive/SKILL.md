@@ -47,4 +47,5 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate/<
 5. **Commit on Change Branch**:
    - Stage `.forge/specs/`, `.forge/archive/YYYY-MM-DD-<slug>/`, and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
      `chore(forge): archive <slug> and sync living specs`
+   - Check `git stash list` for `forge-pre-migration-<slug>`; if present, remind the user that the pre-migration stash still exists (`git stash drop` or inspect if no longer needed).
    - Inform the user that the branch is ready for `/forge-pr` (or read and execute [../forge-pr/SKILL.md](../forge-pr/SKILL.md) if running under `/forge`).
