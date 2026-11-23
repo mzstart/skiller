@@ -25,11 +25,11 @@ Bootstrap `.forge/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSSAR
    - Check if `gh` CLI remote exists (`gh_enabled: true/false`, `gh_repo`).
 
 2. **Confirm Detected Configuration**:
-   - Present detected `base_branch`, `user_language`, `github` settings, and verification commands (`test`, `lint`, `typecheck`, `build`) and ask the user to confirm or adjust any missing/wrong value.
+   - Present detected `base_branch`, `user_language`, `github` settings (including whether to sync each change to a GitHub issue), and verification commands (`test`, `lint`, `typecheck`, `build`) and ask the user to confirm or adjust any missing/wrong value.
 
 3. **Scaffold Forge Structure (Non-Destructive)**:
    - Create directories: `.forge/specs/`, `.forge/changes/`, `.forge/archive/`, `docs/adr/`.
-   - Create `.forge/config.yaml` using [config.yaml.tmpl](./resources/config.yaml.tmpl) (populating `user_language`, `github.enabled`, `github.repo`, and commands).
+   - Create `.forge/config.yaml` using [config.yaml.tmpl](./resources/config.yaml.tmpl) (populating `user_language`, `github.enabled`, `github.repo`, `github.issues` (default: same as `github.enabled`), and commands).
    - If `GLOSSARY.md` does not exist, create it using [GLOSSARY.md.tmpl](./resources/GLOSSARY.md.tmpl).
    - Leave `docs/adr/` ready (reference [adr.md.tmpl](./resources/adr.md.tmpl) when creating ADRs).
    - **Agent Entry Files**:

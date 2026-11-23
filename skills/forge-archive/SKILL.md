@@ -40,7 +40,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate/<
    - Check if significant architectural trade-offs were made in `design.md` -> suggest or create `docs/adr/ADR-NNN-<slug>.md` (if not already created).
 
 4. **Archive Change Folder (`git mv`)**:
-   - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>`. **Do NOT force `gates.gate2_approved: true` if `auto: true` and a human did not explicitly approve Gate 2** — keep `gates.gate2_approved` accurate for the audit trail.
+   - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>` (keep `issue` unchanged so `/forge-pr` can link it). **Do NOT force `gates.gate2_approved: true` if `auto: true` and a human did not explicitly approve Gate 2** — keep `gates.gate2_approved` accurate for the audit trail.
    - Move the change folder with Git history preserved:
      `git mv .forge/changes/<slug> .forge/archive/YYYY-MM-DD-<slug>`
 

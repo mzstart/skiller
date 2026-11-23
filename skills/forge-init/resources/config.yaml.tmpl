@@ -19,7 +19,10 @@ limits:
   max_review_iterations: 2
   quickfix_max_files: 3
 
-# Optional GitHub integration (used by /forge-pr or optional issue sync)
+# Optional GitHub integration
 github:
   enabled: {{GH_ENABLED}}
   repo: "{{GH_REPO}}"
+  # Issue sync: /forge-spec opens (or updates) one GitHub issue per change at Gate 1,
+  # /forge-pr links it with "Closes #N". Defaults to `enabled` when omitted.
+  issues: {{GH_ISSUES}}

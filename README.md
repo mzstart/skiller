@@ -16,11 +16,11 @@
 ### 7 Skills
 - `/forge` — Smart router, session resume (`state.yaml`), playbook loader, and reclassification handler.
 - `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`).
-- `/forge-spec` — Read-only exploration, capped grill, and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`.
+- `/forge-spec` — Read-only exploration, capped grill, and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`. At Gate 1, opens (or updates) a GitHub issue for the change when `github.issues` is enabled.
 - `/forge-build` — Sequential vertical-slice executor (fresh subagent per slice or sequential fallback), TDD + Laziness Protocol, `evidence.md`, and 1 commit per slice.
 - `/forge-review` — Parallel dual-axis review (*Spec Compliance* vs *Code Standards*), bounded fix loop, plus `--drift` mode.
 - `/forge-archive` — Merges delta specs into `.forge/specs/`, moves change folder to `.forge/archive/`, updates `GLOSSARY.md` / `docs/adr/`, commits on the change branch **before** `/forge-pr`.
-- `/forge-pr` — Generates a scannable PR description from `proposal.md`, slices, and `evidence.md`.
+- `/forge-pr` — Generates a scannable PR description from `proposal.md`, slices, and `evidence.md`, linking the change's issue with `Closes #N`.
 
 ## Installation
 

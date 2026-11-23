@@ -12,7 +12,7 @@ description: >-
 Produce a concise, high-signal Pull Request summary designed for human review in under 60 seconds.
 
 ## Preconditions & Change Resolution
-1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`).
+1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`, `github.issues`).
 2. Check if `.forge/changes/<slug>/` is still active (unarchived):
    - If 1 active change exists, warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
    - If >1 active changes exist, ask which `<slug>` to target.
@@ -21,7 +21,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 ## Steps
 
 1. **Gather Context**:
-   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices), `evidence.md` (real verification commands & results), and `git diff --stat <base_branch>...HEAD`.
+   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices), `evidence.md` (real verification commands & results), `state.yaml.issue` (active or archived folder), and `git diff --stat <base_branch>...HEAD`.
 
 2. **Generate PR Title & Body**:
    Keep it scannable:
@@ -30,8 +30,10 @@ Produce a concise, high-signal Pull Request summary designed for human review in
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).
    - **Verification (`Prove It Works`)**: Exact commands run + outcomes from `evidence.md` (no fabricated checks).
    - **Review Focus / Risks**: 1–2 pointers telling the reviewer where to look first.
+   - **Linked Issue**: if `state.yaml.issue` is set, end the body with `Closes #<issue>` (GitHub only auto-closes it when the PR targets the repo's default branch; if `base_branch` is not the default branch, tell the user the issue must be closed manually after merge).
 
 3. **Optional GitHub PR Creation**:
    - **Never** push or run `gh pr create` automatically unless the user explicitly asks to push/open the PR.
    - Present the PR title & body ready to copy.
    - If `github.enabled == true` in `.forge/config.yaml`, offer to run `git push -u origin <branch> && gh pr create --repo <github.repo>` if requested; if `github.enabled == false`, output the markdown summary only.
+   - After `gh pr create` succeeds and `state.yaml.issue` is set, post the PR URL on the issue: `gh issue comment <issue> --repo <github.repo> --body "PR: <url>"`.
