@@ -22,14 +22,14 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.forge/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
 - If a command in `.forge/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
-- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), exact command, exit code, outcome, and concise output snippet.
+- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), **verbatim runnable command** (never summarize or use placeholders like `<...>`), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
 - Default for every behavioral slice and bugfix: **Red -> Green -> Refactor** (write/run failing test first and capture the failing Red test output, implement minimal code to pass, refactor cleanly).
 - **Characterize Mode (`SLICE-01` of `refactor` and `migration`)**: characterization tests lock existing behavior, so they must be **green on the current code** — no Red step. To prove they are not vacuous, temporarily alter one expected value per new test file, observe the failure, revert, and log both runs in `evidence.md`.
 - **Invariant Mode (`refactor` structural slices)**: no new behavior means no Red step. Instead **Green -> Refactor -> Green**: the coordinator runs the full suite before and after the slice, both must pass, and existing test assertions stay frozen (only mechanical import/rename updates, each listed in `evidence.md`).
-- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD **only if** explicitly justified in `design.md` *and* paired with an alternative concrete proof in `evidence.md` (smoke test, build/lint output, CLI dry-run, or screenshot/DOM check).
+- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD **only if** explicitly justified in `design.md` *and* backed in `evidence.md` by the **verbatim command and observed output for every alternative proof** required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
 - **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, STOP, update `state.yaml`, summarize what was tried and the exact error, and escalate to the user.

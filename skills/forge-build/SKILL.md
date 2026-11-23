@@ -41,8 +41,8 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
 3. **Coordinator Scope Check, Verification & Bounded Retry (`Prove It Works`)**:
    - **Scope Check**: Run `git status --porcelain` and `git diff --name-only` and compare against the slice's `Allowed Files` (plus `tasks.md`, `evidence.md`, `state.yaml`). If out-of-scope files were modified, either revert accidental edits or pause to update `design.md` / reclassify before proceeding.
    - **Assertion freeze (`invariant` slices)**: inspect `git diff` of test files; any modification or deletion of an existing assertion (beyond import paths/renamed symbols) is a `FAIL` — new tests are allowed (the refactor changed behavior or weakened a test) -> revert it, or stop and consult `../forge/references/reclassification.md`.
-   - **Coordinator Verification**: Do **not** trust a subagent's self-reported pass alone. **The coordinator itself MUST re-run the slice's verification command(s)** (plus configured typecheck/lint if applicable) directly in the workspace and observe the real exit code and output.
-   - **Log Every Run**: Append the coordinator-observed verification result (**both `PASS` and `FAIL`**) to `.forge/changes/<slug>/evidence.md` using [evidence.md.tmpl](./resources/evidence.md.tmpl).
+   - **Coordinator Verification**: Do **not** trust a subagent's self-reported pass alone. **The coordinator itself MUST re-run every verification command required by `tasks.md` and `design.md`** (including every alternative proof for `escape-hatch` slices, plus configured typecheck/lint if applicable) directly in the workspace and observe the real exit code and output.
+   - **Log Every Run**: Append the coordinator-observed verification result (**both `PASS` and `FAIL`**) to `.forge/changes/<slug>/evidence.md` using [evidence.md.tmpl](./resources/evidence.md.tmpl), pasting the **verbatim command** (no `<...>` placeholders) and an output snippet covering every check mentioned in the entry.
    - **On `FAIL`**:
      - Increment `slice_attempts` in `state.yaml` and update `updated_at`.
      - If `slice_attempts >= limits.max_slice_attempts` (default `3`):
