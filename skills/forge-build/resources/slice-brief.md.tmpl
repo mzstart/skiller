@@ -19,6 +19,8 @@ You are executing a single vertical slice of `.forge/changes/{{SLUG}}/`. Work **
 ## 3. Discipline Rules (Mandatory)
 - **TDD Mode**: `{{TDD_MODE}}`
   - If `strict`: Write/run a failing test for each scenario **first** (Red), implement minimal code to pass (Green), refactor cleanly. Mock only external boundaries.
+  - If `characterize`: write tests that lock the **current** behavior; they must pass immediately on the existing code (no Red step, do not touch production code). Then temporarily alter one expected value per new test file, confirm it fails, and revert it.
+  - If `invariant` (refactor): no Red step. Confirm the full suite is green **before** editing, make one structural move, confirm it is green **after**. Do NOT modify or delete existing test assertions (mechanical import/rename updates are fine and must be listed in your report); adding new tests for an extracted module is allowed.
   - If `escape-hatch`: Follow the alternative verification justified in `design.md`.
 - **Laziness Protocol**: Make the minimal diff required. Do NOT refactor unrelated code, touch files outside scope, or add unrequested abstractions.
 - **Git**: Do NOT run `git commit` or `git push` inside this subagent (the coordinator commits after verifying evidence).
@@ -31,6 +33,6 @@ Run and report exact commands, exit codes, and concise output snippets:
 ## 5. Required Return Format
 Return:
 1. Files created/modified (strictly within `Allowed Files`)
-2. TDD proof: exact failing **Red** test command + failing error line (or `escape-hatch` proof from `design.md`), followed by **Green** pass
+2. TDD proof: exact failing **Red** test command + failing error line (or green-on-current-code run + vacuity check for `characterize`, or before/after green suite runs for `invariant`, or `escape-hatch` proof from `design.md`), followed by **Green** pass
 3. Exact verification commands, exit codes, and output snippets for coordinator re-verification
 4. Any blockers or reclassification signals encountered

@@ -14,7 +14,7 @@ Use for replacing legacy code/modules with modern implementations or executing m
      - `specs/<domain>.md` (Delta specs with `REQ-<domain>-<NNN>` capturing **parity contracts** and intentional behavioral changes via `Given/When/Then`)
      - `design.md` (Adapter/Strangler boundary, types/interfaces, feature flag or cutover plan, test seams)
      - `tasks.md` structured into **safe migration slices**:
-       - `SLICE-01`: **Characterization / Golden Parity Tests** against the legacy behavior (must pass on legacy before touching prod logic!)
+       - `SLICE-01` (`TDD Mode: characterize`): **Characterization / Golden Parity Tests** against the legacy behavior (must pass on legacy before touching prod logic!)
        - `SLICE-02..N-1`: Incremental modern slices + parity tests passing on new implementation
        - `SLICE-N`: Redirect characterization/parity tests to the new implementation, cut over callers, remove dead legacy code, and run full verification
      - `evidence.md`

@@ -15,6 +15,15 @@
 - **TDD Escape Hatch** *(leave "None" unless strictly needed)*:
   - If a slice has no reasonable automated test seam (e.g. CSS layout, static config, infra), explicitly justify **why** here and specify the exact alternative proof required in `evidence.md`.
 
+## Refactor Notes *(for `refactor` playbook only)*
+- **Before / After Structure**: ...
+- **Public Contracts Kept Identical**: ...
+- **Invariant -> Test**:
+
+| Invariant | Existing test (path::name) | Gap -> characterization test in `SLICE-01` |
+| :--- | :--- | :--- |
+| ... | ... | ... |
+
 ## Migration / Parity Notes *(for `migration` playbook only)*
 - **Parity Invariants**: ...
 - **Cutover & Legacy Removal**: ...

@@ -34,11 +34,13 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
 2. **Execute Slice (Fresh Subagent or Degraded Sequential Fallback)**:
    - **If subagents are available**: invoke a fresh coding subagent with the Slice Brief.
    - **If subagents are unavailable (degraded mode)**: execute the Slice Brief directly in the current session, strictly honoring its file scope and rules.
-   - Require the worker to report the **Red** failing test command + error line (unless `escape-hatch` is documented in `design.md`).
+   - Require the worker to report the **Red** failing test command + error line (unless `escape-hatch` is documented in `design.md`, or the slice is `TDD Mode: characterize` — green on current code + vacuity check instead — or `TDD Mode: invariant`).
+   - **Invariant slices (`refactor`)**: before dispatching, the coordinator runs the full test suite and logs it as `SLICE-XX PRE`; it must be green, otherwise STOP (the previous slice or the baseline is broken).
    - Check **Promotion Triggers** (`quickfix` / `bugfix` outgrowing scope -> pause and consult `../forge/references/reclassification.md`).
 
 3. **Coordinator Scope Check, Verification & Bounded Retry (`Prove It Works`)**:
    - **Scope Check**: Run `git status --porcelain` and `git diff --name-only` and compare against the slice's `Allowed Files` (plus `tasks.md`, `evidence.md`, `state.yaml`). If out-of-scope files were modified, either revert accidental edits or pause to update `design.md` / reclassify before proceeding.
+   - **Assertion freeze (`invariant` slices)**: inspect `git diff` of test files; any modification or deletion of an existing assertion (beyond import paths/renamed symbols) is a `FAIL` — new tests are allowed (the refactor changed behavior or weakened a test) -> revert it, or stop and consult `../forge/references/reclassification.md`.
    - **Coordinator Verification**: Do **not** trust a subagent's self-reported pass alone. **The coordinator itself MUST re-run the slice's verification command(s)** (plus configured typecheck/lint if applicable) directly in the workspace and observe the real exit code and output.
    - **Log Every Run**: Append the coordinator-observed verification result (**both `PASS` and `FAIL`**) to `.forge/changes/<slug>/evidence.md` using [evidence.md.tmpl](./resources/evidence.md.tmpl).
    - **On `FAIL`**:
@@ -48,7 +50,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
      - If `slice_attempts < max`: diagnose root cause from the observed failure output and retry via Step 2 with a fresh slice subagent (or sequential fallback) passing the exact failure context in the brief (do not repeat the exact same failing edit).
 
 4. **Commit Validated Slice**:
-   - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`) and the **coordinator-observed** Green verification output to `.forge/changes/<slug>/evidence.md` (if not already logged in Step 3).
+   - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`; for `characterize` log the green run and the vacuity check; for `invariant` the `PRE` green run takes its place) and the **coordinator-observed** Green verification output to `.forge/changes/<slug>/evidence.md` (if not already logged in Step 3).
    - Mark `- [x] **SLICE-XX**` in `tasks.md` and update `state.yaml` (`updated_at`).
    - Stage **explicitly** only the slice's scoped files plus `.forge/changes/<slug>/{tasks.md,evidence.md,state.yaml}` (never `git add -A`) and create **1 Git commit** using the slice's commit message.
 

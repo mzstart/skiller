@@ -21,11 +21,12 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 ## Steps
 
 1. **Gather Context**:
-   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices), `evidence.md` (real verification commands & results), `state.yaml.issue` (active or archived folder), and `git diff --stat <base_branch>...HEAD`.
+   - Read `proposal.md` (Why / Scope / Non-goals), `tasks.md` (completed slices; for `discovery` read `report.md` instead), `evidence.md` (real verification commands & results), `state.yaml.issue` (active or archived folder), and `git diff --stat <base_branch>...HEAD`.
 
 2. **Generate PR Title & Body**:
    Keep it scannable:
-   - **Title**: Conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`).
+   - **Title**: Conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`, `docs(<scope>): spike ...` for `discovery`).
+   - For `discovery`, summarize from `report.md` (answer, recommendation, ADR/starter spec added) instead of slices; for `refactor`, list the invariants proved instead of `REQ-*`.
    - **Summary (Why & What)**: 2–4 bullet points max.
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).
    - **Verification (`Prove It Works`)**: Exact commands run + outcomes from `evidence.md` (no fabricated checks).
@@ -37,3 +38,5 @@ Produce a concise, high-signal Pull Request summary designed for human review in
    - Present the PR title & body ready to copy.
    - If `github.enabled == true` in `.forge/config.yaml`, offer to run `git push -u origin <branch> && gh pr create --repo <github.repo>` if requested; if `github.enabled == false`, output the markdown summary only.
    - After `gh pr create` succeeds and `state.yaml.issue` is set, post the PR URL on the issue: `gh issue comment <issue> --repo <github.repo> --body "PR: <url>"`.
+
+4. **Retro Offer**: if the change showed friction (a `FAIL` before a slice passed, more than one `REVIEW-N`, `promoted_from` set, or a Gate 2 rejection), end with one line offering `/forge-retro`. Do not run it unasked.

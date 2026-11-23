@@ -22,11 +22,13 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.forge/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
 - If a command in `.forge/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
-- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `SLICE-XX` / `REVIEW-N` / `POST-SYNC`), exact command, exit code, outcome, and concise output snippet.
+- Record **every** verification run (both `PASS` and `FAIL`) in `.forge/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), exact command, exit code, outcome, and concise output snippet.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
 - Default for every behavioral slice and bugfix: **Red -> Green -> Refactor** (write/run failing test first and capture the failing Red test output, implement minimal code to pass, refactor cleanly).
+- **Characterize Mode (`SLICE-01` of `refactor` and `migration`)**: characterization tests lock existing behavior, so they must be **green on the current code** — no Red step. To prove they are not vacuous, temporarily alter one expected value per new test file, observe the failure, revert, and log both runs in `evidence.md`.
+- **Invariant Mode (`refactor` structural slices)**: no new behavior means no Red step. Instead **Green -> Refactor -> Green**: the coordinator runs the full suite before and after the slice, both must pass, and existing test assertions stay frozen (only mechanical import/rename updates, each listed in `evidence.md`).
 - **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD **only if** explicitly justified in `design.md` *and* paired with an alternative concrete proof in `evidence.md` (smoke test, build/lint output, CLI dry-run, or screenshot/DOM check).
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
@@ -34,12 +36,17 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 - **Review -> Fix iterations**: Maximum `limits.max_review_iterations` (default **2**, i.e. 1 initial review pass + 1 fix-and-re-review pass; set to `3` in `.forge/config.yaml` for 2 fix cycles). If issues persist at the limit, STOP and escalate to the user.
 
 ## 7. Git Guardrails
-- Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, or `migration` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)
-- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>`) right after Gate 1 approval after checking the working tree is clean (or stay on the existing change branch if promoted or refining Gate 2).
+- Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, `migration`, `refactor`, or `discovery` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)
+- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, `refactor/<slug>`, `spike/<slug>`) right after Gate 1 approval after checking the working tree is clean (or stay on the existing change branch if promoted or refining Gate 2).
 - Create **one commit per validated slice** during `forge-build`, staging only scoped files + change artifacts.
 - **Archive before PR**: Run `forge-archive` (using `git mv`) on the change branch *before* `forge-pr`, so living spec updates and archival travel in the same PR as the code.
 - Never `git push`, `git reset --hard`, or rewrite history without explicit user request.
 
-## 8. Multi-Tool Subagent Fallback
+## 8. Helper Skills
+- **Exploration** (`trace` / `why`) always goes through `../forge-explore/SKILL.md` (read-only, cited findings).
+- **Clarification interviews** always go through `../forge-grill/SKILL.md` and respect its per-playbook question cap.
+- **Retrospective**: after `forge-pr`, offer `/forge-retro` in one line when the change showed friction (a slice needed retries, more than one review pass, a reclassification, or a Gate 2 rejection). Never run it unasked.
+
+## 9. Multi-Tool Subagent Fallback
 - When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run each build slice in a fresh subagent with the Slice Brief and run the dual review in 2 parallel **read-only** subagents.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.

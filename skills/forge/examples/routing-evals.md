@@ -1,6 +1,6 @@
 # Forge Router Classification Evals
 
-Use these 12 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume).
+Use these 18 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume).
 
 | # | User Prompt | Expected Playbook | Notes |
 | :--- | :--- | :--- | :--- |
@@ -16,3 +16,9 @@ Use these 12 reference prompts to verify that `/forge` routes requests consisten
 | 10 | `/forge Migrate authentication from Firebase session cookies to OAuth2 PKCE` | `migration` | Legacy auth system replacement with parity/rollout slices. |
 | 11 | `/forge feature Fix the invoice rounding rule` | `feature` (explicit override) | User forced `feature` despite bug-like wording; respect override. |
 | 12 | `/forge --auto Add a healthcheck /ready endpoint returning DB status` | `feature` (`--auto` mode) | Still stops at Gate 1 (Spec approval), skips Gate 2 after green Review/Verify. |
+| 13 | `/forge Split the 1200-line RoyaltyService into calculation and persistence modules without changing behavior` | `refactor` | Behavior-preserving restructuring, same stack. |
+| 14 | `/forge Remove the duplicated currency formatting helpers and use a single one everywhere` | `refactor` | Deduplication, outputs must stay identical. |
+| 15 | `/forge Should we use BullMQ or a Postgres-based queue for payout jobs? Compare them` | `discovery` | Question to answer, no production code; report + ADR draft. |
+| 16 | `/forge How does the legacy invoice export decide the rounding? Document it` | `discovery` | Investigation; may produce a starter spec of current behavior. |
+| 17 | `/forge Rename usr variables to user in auth.ts` | `quickfix` | Single file, mechanical rename: too small for `refactor`. |
+| 18 | `/forge Rewrite the PHP mail sender as a Bun/TS service with identical emails` | `migration` | New implementation/technology: not a `refactor`. |

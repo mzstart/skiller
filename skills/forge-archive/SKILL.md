@@ -10,13 +10,14 @@ description: >-
 
 # Forge Archive
 
-Finalize a verified change **on its dedicated change branch (`feat|fix|migrate/<slug>`) before creating a PR**, so living specs and archival travel in the same PR as the code.
+Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|refactor|spike/<slug>`) before creating a PR**, so living specs and archival travel in the same PR as the code.
 
 ## Preconditions
 1. **Resolve active change** using `../forge/references/forge-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
-2. Read `.forge/changes/<slug>/state.yaml`, `tasks.md`, and `evidence.md`.
-3. Verify all slices in `tasks.md` are `[x]`, `evidence.md` has passing review/verification entries, and `(state.yaml.gates.gate2_approved == true || state.yaml.auto == true)`.
+2. Read `.forge/changes/<slug>/state.yaml`, `tasks.md` (absent for `discovery`: read `report.md` instead), and `evidence.md`.
+3. Verify (except `discovery`, see its variant below) all slices in `tasks.md` are `[x]`, `evidence.md` has passing review/verification entries, and `(state.yaml.gates.gate2_approved == true || state.yaml.auto == true)`.
    - If neither `gate2_approved` nor `auto` is `true`, **STOP** and request Gate 2 approval first.
+   - **`discovery` variant**: there are no slices or review passes. Instead verify `report.md` exists with a filled `## Recommendation`, and `git diff --name-only <base_branch>...HEAD` touches only `.forge/changes/<slug>/`, plus `docs/adr/` and `.forge/specs/` files the user approved in the report phase. Skip Step 2's delta merge (an approved starter spec is already written in `.forge/specs/`).
 4. Verify current branch is the change branch (not `base_branch`).
 
 ## Steps
@@ -34,6 +35,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate/<
        - **Collision check**: Before inserting `ADDED` requirements, check if any `REQ-*` ID already exists in `.forge/specs/<domain>.md` (from concurrent changes merged into `base_branch`). If a collision exists, renumber the incoming `REQ-*` ID to the next free number, update references in the change's `tasks.md` / `evidence.md`, and note the renumbering in `proposal.md`.
        - Apply `ADDED` (append new `REQ-*`), `MODIFIED` (replace matching `REQ-*` in place), and `REMOVED` (delete or mark deprecated per spec) sections accurately.
    - For `bugfix` without delta specs: skip spec merge if no contract changed.
+   - For `refactor` and `discovery`: no delta specs, skip spec merge.
 
 3. **Prompt / Apply Long-Term Domain Updates**:
    - Check if new domain concepts were introduced -> suggest or add rows to `GLOSSARY.md` (`Domain Term -> Code Identifier`).

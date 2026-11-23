@@ -13,40 +13,39 @@ description: >-
 Create or refine `.forge/changes/<slug>/` and lock down intent before any production code is written (**Gate 1**).
 
 ## Inputs
-- Playbook (`feature`, `bugfix`, or `migration`), `auto_mode` (`true` if `--auto` was passed to `/forge`, else `false`), and user goal (or existing `<slug>` to refine).
+- Playbook (`feature`, `bugfix`, `migration`, or `refactor`; `discovery` only borrows Step 4's issue sync, see its playbook), `auto_mode` (`true` if `--auto` was passed to `/forge`, else `false`), and user goal (or existing `<slug>` to refine).
 - `.forge/config.yaml`, `AGENTS.md`, `GLOSSARY.md`, `.forge/specs/*`, `docs/adr/*`.
 
 ## Steps
 
 ### 1. Read-Only Exploration (`trace` & `why`)
+- Run [../forge-explore/SKILL.md](../forge-explore/SKILL.md) on the affected area and keep its cited summary for `design.md`.
 - Inspect relevant modules, existing `.forge/specs/`, `GLOSSARY.md`, and recent Git history (`git log` / `git blame`) for the affected area.
 - For `bugfix`: reproduce the bug **first** and capture the failing command, exit code, and output snippet in context so you can write it into `evidence.md` as soon as `.forge/changes/<slug>/` is created in Step 3.
 - For `migration`: map all callers of the legacy module and identify parity invariants.
+- For `refactor`: map public contracts and the tests covering them; run the full test suite once and keep the output as the `BASELINE` entry for `evidence.md`; if it is red, STOP before Gate 1 (see `refactor.md`).
 - **Do not edit production code in this phase.**
 
 ### 2. Capped Clarification Interview (Grill)
-Ask **one question at a time** with a recommended default, capped by playbook:
-- **`bugfix`**: **0 to 2 questions max** — skip entirely if reproduction and expected behavior are already unambiguous.
-- **`migration`**: Focus only on parity invariants (what must stay identical vs intentionally change) and cutover/rollback constraints.
-- **`feature`**: Walk the decision tree until scope, edge cases, non-goals, and acceptance criteria are unambiguous.
+Run [../forge-grill/SKILL.md](../forge-grill/SKILL.md) with the current playbook (it owns the one-question-at-a-time rule and the per-playbook caps: `bugfix` 0-2, `refactor` 3, `migration` 5, `feature` 10). Copy its decision log into `proposal.md` under `## Decisions`.
 
 ### 3. Generate `.forge/changes/<slug>/`
-Choose a concise kebab-case `<slug>` **without** playbook prefixes (`fix-` / `migrate-`), so branches are cleanly `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>`.
+Choose a concise kebab-case `<slug>` **without** playbook prefixes (`fix-` / `migrate-` / `refactor-`), so branches are cleanly `feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, or `refactor/<slug>`.
 
 Write the required files from `./resources/` (keeping structural keywords `ADDED`/`MODIFIED`/`REMOVED`, `REQ-*`, `SHALL`/`MUST`, `Given`/`When`/`Then` in English and all prose in `user_language` from `.forge/config.yaml`):
 - `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`, and **set `auto: true` if `--auto` was passed to `/forge` (otherwise `false`)**.
 - `proposal.md` ([proposal.md.tmpl](./resources/proposal.md.tmpl)) — Why, Scope, Out-of-scope, Risks (or Symptom & Root Cause for `bugfix`).
-- `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.forge/specs/<domain>.md` and active `.forge/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` only if no documented contract changes.)*
+- `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.forge/specs/<domain>.md` and active `.forge/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` only if no documented contract changes. **Never** for `refactor`: requirements do not change; if one must, reclassify.)*
 - `design.md` ([design.md.tmpl](./resources/design.md.tmpl)) — Types, interfaces, data flow (`architect` sketch), touched files, **Test Seams**, and explicit **TDD Escape Hatch** justification if any slice has no reasonable unit/integration seam. *(Minimal for trivial `bugfix`.)*
-- `tasks.md` ([tasks.md.tmpl](./resources/tasks.md.tmpl)) — Ordered **vertical end-to-end slices** (`SLICE-01..NN`), each listing `Covers: REQ-...`, dependencies, exact verification command, and `{{COMMIT_TYPE}}` (`feature` -> `feat`, `bugfix` -> `fix`, `migration` -> `refactor`). When `promoted_from` is set (except promotions into `migration`, where partial code edits are stashed before `SLICE-01` characterization tests), include all files from the existing uncommitted promoted diff in `SLICE-01`'s `Files` (`Allowed Files`) so `forge-build` does not treat them as out-of-scope. For `migration`, `SLICE-01` MUST be legacy characterization/parity tests.
-- `evidence.md` — Initialize with header (and write the captured initial bug reproduction output if `bugfix`).
+- `tasks.md` ([tasks.md.tmpl](./resources/tasks.md.tmpl)) — Ordered **vertical end-to-end slices** (`SLICE-01..NN`), each listing `Covers: REQ-...`, dependencies, exact verification command, and `{{COMMIT_TYPE}}` (`feature` -> `feat`, `bugfix` -> `fix`, `migration` -> `refactor`, `refactor` -> `refactor`, `discovery` -> `docs`). When `promoted_from` is set (except promotions into `migration`, where partial code edits are stashed before `SLICE-01` characterization tests), include all files from the existing uncommitted promoted diff in `SLICE-01`'s `Files` (`Allowed Files`) so `forge-build` does not treat them as out-of-scope. For `migration`, `SLICE-01` MUST be legacy characterization/parity tests (`TDD Mode: characterize`). For `refactor`, `SLICE-01` (`TDD Mode: characterize`) adds characterization tests for uncovered invariants (unless `design.md` proves full coverage) and every later slice is one structural move with `TDD Mode: invariant`; `Covers:` lists invariant names instead of `REQ-*`.
+- `evidence.md` — Initialize with header (and write the captured initial bug reproduction output if `bugfix`, or the `BASELINE` full-suite run if `refactor`).
 
 Check `../forge/references/reclassification.md` if exploration reveals the task belongs in a different playbook.
 
 ### 4. 🛑 Gate 1 — Human Approval, Clean-Tree Check, Branch Creation & Spec Commit
 1. Present a concise summary of:
    - Chosen playbook, `auto` mode, & `<slug>`
-   - Key `REQ-*` requirements & out-of-scope boundaries
+   - Key `REQ-*` requirements (or invariants for `refactor`) & out-of-scope boundaries
    - `design.md` contracts & any TDD escape hatches
    - Vertical slices in `tasks.md`
 2. **STOP and wait for explicit human approval** (or refinement feedback) before touching application code.
@@ -54,12 +53,12 @@ Check `../forge/references/reclassification.md` if exploration reveals the task 
    - **GitHub Issue Sync** (only if `github.enabled == true` and `github.issues != false` in `.forge/config.yaml`; a missing `issues` key counts as enabled). Run this **first**, before branching/committing, so `state.yaml.issue` lands in the spec commit below. Gate 1 approval is the authorization for this step — do not ask again:
      - Build the issue from the approved artifacts, prose in `user_language`:
        - **Title**: `<COMMIT_TYPE>(<domain>): <short goal>` (same convention as the future PR title).
-       - **Body**: Why (2–3 lines from `proposal.md`), Scope / Out-of-scope bullets, the `REQ-*` IDs with their one-line `SHALL` statement, a task list of slices (`- [ ] SLICE-01 — <title>`), the branch name (`state.yaml.branch` if set, else the `feat|fix|migrate/<slug>` about to be created), and the spec path `.forge/changes/<slug>/`. Write it to a temp file (never inline shell-quoted markdown).
+       - **Body**: Why (2–3 lines from `proposal.md`), Scope / Out-of-scope bullets, the `REQ-*` IDs with their one-line `SHALL` statement (the invariants for `refactor`), a task list of slices (`- [ ] SLICE-01 — <title>`), the branch name (`state.yaml.branch` if set, else the `feat|fix|migrate|refactor|spike/<slug>` about to be created), and the spec path `.forge/changes/<slug>/`. Write it to a temp file (never inline shell-quoted markdown).
      - If `state.yaml.issue` is `null`: `gh issue create --repo <github.repo> --title "<title>" --body-file <tmpfile>`, parse the issue number from the returned URL, and set `state.yaml.issue: <number>`.
      - If `state.yaml.issue` is already set (Gate 1 re-approval after refinement): `gh issue edit <issue> --repo <github.repo> --title "<title>" --body-file <tmpfile>` instead of creating a duplicate.
      - **Failure is non-blocking**: if `gh` is missing, unauthenticated, or the call fails, leave `issue: null`, tell the user the exact error, append a `GITHUB-ISSUE: skipped (<reason>)` line to `evidence.md`, and continue.
      - Report the issue URL to the user.
-   - **Check if a change branch already exists** (`state.yaml.branch` is already set, or current branch is already `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>` — e.g. promoted `quickfix`, promoted `bugfix`, or Gate 2 scope refinement):
+   - **Check if a change branch already exists** (`state.yaml.branch` is already set, or current branch is already `feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, or `refactor/<slug>` — e.g. promoted `quickfix`, promoted `bugfix`, or Gate 2 scope refinement):
      - **If yes**: stay on that existing branch (never recreate it from `base_branch`; if `promoted_from` is set and the branch has not been pushed yet, `git branch -m <new_type>/<slug>` may already have renamed it). Allow any promoted uncommitted diff when `promoted_from` is set, update `state.yaml` (`gates.gate1_approved: true`, `branch: <existing_branch>`, `phase: build`, `current_slice` if unset, `updated_at`), and commit **only** `.forge/changes/<slug>/` (`git add .forge/changes/<slug>/ && git commit -m "docs(forge): update spec <slug>"`).
-     - **If no (fresh change)**: run `git status --porcelain` and verify no unrelated modified or untracked files exist (outside `.forge/changes/<slug>/`); if dirty, **STOP and ask the user** whether to stash, commit, or discard them before branching. Then create and checkout `feat/<slug>`, `fix/<slug>`, or `migrate/<slug>` from `base_branch`, update `state.yaml` (`gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at`), and commit `.forge/changes/<slug>/` (`git add .forge/changes/<slug>/ && git commit -m "docs(forge): spec <slug>"`).
+     - **If no (fresh change)**: run `git status --porcelain` and verify no unrelated modified or untracked files exist (outside `.forge/changes/<slug>/`); if dirty, **STOP and ask the user** whether to stash, commit, or discard them before branching. Then create and checkout `feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, or `refactor/<slug>` from `base_branch`, update `state.yaml` (`gates.gate1_approved: true`, `branch: <branch>`, `phase: build`, `current_slice: SLICE-01`, `updated_at`), and commit `.forge/changes/<slug>/` (`git add .forge/changes/<slug>/ && git commit -m "docs(forge): spec <slug>"`).
    - Read and execute [../forge-build/SKILL.md](../forge-build/SKILL.md).

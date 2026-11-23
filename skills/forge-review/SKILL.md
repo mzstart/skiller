@@ -33,9 +33,11 @@ Execute **2 independent read-only review lenses** (in parallel subagents if avai
   - Read `.forge/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>...HEAD`.
   - Build a traceability matrix: every `REQ-*` and `Given/When/Then` scenario -> corresponding test(s) (or justified escape hatch) -> passing entry in `evidence.md`.
   - Flag any missing requirement, untested scenario, or unverified claim.
+  - **`refactor` variant**: replace the `REQ-*` matrix with an **invariant matrix** (invariant from `proposal.md` -> test from `design.md` -> green `evidence.md` entry), confirm public contracts listed in `design.md` are unchanged in the diff, and flag any modified test assertion beyond mechanical import/rename updates.
 
 - **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
   - Read `AGENTS.md`, `GLOSSARY.md`, `design.md` (if present), and `git diff <base_branch>...HEAD`.
+  - For `refactor`: confirm the target structure from `design.md` was reached and no behavior edits are mixed into structural commits.
   - Check: adherence to `design.md` contracts, `GLOSSARY.md` naming, minimal diff (no dead code, unrelated edits, or speculative abstractions), error handling, types, and security/edge cases.
 
 ### 2. Full Verification Run (`Prove It Works`)
