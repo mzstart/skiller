@@ -36,6 +36,14 @@ chmod +x install.sh
 
 This symlinks all `forge*` skills into `~/.agents/skills/` (cross-tool standard), `~/.claude/skills/` (Claude Code), and `~/.gemini/config/skills/` (Antigravity global discovery, verified in Antigravity docs). Pass `--gemini-cli` to also link into `~/.gemini/skills/` for Gemini CLI.
 
+### Windows
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Same targets under `%USERPROFILE%`, using directory junctions (no admin rights or Developer Mode required). Options: `-GeminiCli` (also link into `~\.gemini\skills\`) and `-Uninstall` (remove the links). Keep the repository on a local NTFS drive: junctions don't work with network shares.
+
 ## Project Layout Created by `/forge-init`
 
 ```text
