@@ -25,7 +25,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 
 2. **Generate PR Title & Body**:
    Keep it scannable:
-   - **Title**: Conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`, `docs(<scope>): spike ...` for `discovery`).
+   - **Title**: Follow the repository's existing PR/commit title convention (inspect `git log --oneline -20 <base_branch>` and recent merged PRs). Fall back to conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`, `docs(<scope>): spike ...` for `discovery`) only when the repo has no clear convention.
    - For `discovery`, summarize from `report.md` (answer, recommendation, ADR/starter spec added) instead of slices; for `refactor`, list the invariants proved instead of `REQ-*`.
    - **Summary (Why & What)**: 2–4 bullet points max.
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).

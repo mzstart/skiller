@@ -48,6 +48,8 @@ Write `retro.md` in the archived change folder (prose in `user_language`):
 Rules for proposals:
 - Each proposal is tied to at least one observed signal. No generic advice.
 - Prefer tightening an existing rule over adding a new one; at most 3 proposals per destination.
+- A workflow improvement must hold for any repository (any forge, stack, branching model). If it only matters for this project, it is a project rule for `AGENTS.md`, not a skill change.
+- Never put project names, paths, or internal details in skill text: the skills repository may be public.
 
 ## 5. Apply on Approval Only
 - **Project rules**: show the exact `AGENTS.md` diff. On approval, apply it. Commit `retro.md` + `AGENTS.md` (`docs(forge): retro <slug>`) on the change branch if it is not merged yet; otherwise ask whether to commit on a short `docs/retro-<slug>` branch or leave uncommitted.

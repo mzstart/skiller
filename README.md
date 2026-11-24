@@ -58,3 +58,18 @@ This symlinks all `forge*` skills into `~/.agents/skills/` (cross-tool standard)
     │       └── report.md      # discovery only
     └── archive/
 ```
+
+## Local Mode (try Forge without committing it)
+
+To test Forge in a shared repository without committing its files:
+
+1. Exclude them locally (never versioned; shared by all worktrees of the repo):
+   ```bash
+   printf '/.forge/\n/AGENTS.md\n/CLAUDE.md\n/GLOSSARY.md\n/docs/adr/\n' >> "$(git rev-parse --git-common-dir)/info/exclude"
+   ```
+   Leave out `AGENTS.md` / `CLAUDE.md` if the repository already tracks them.
+2. Run Forge as usual, with these deviations:
+   - Gate 1: skip the `docs(forge): spec <slug>` commit. You may stay on an existing dedicated branch instead of creating `fix/<slug>`.
+   - Build: commit only the slice's code and test files.
+   - Archive: `mv` instead of `git mv`, and no `chore(forge)` commit.
+3. To stop: remove those lines from `info/exclude` and delete the files.
