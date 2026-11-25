@@ -1,6 +1,6 @@
 # Forge Router Classification Evals
 
-Use these 18 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume).
+Use these 21 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume).
 
 | # | User Prompt | Expected Playbook | Notes |
 | :--- | :--- | :--- | :--- |
@@ -22,3 +22,6 @@ Use these 18 reference prompts to verify that `/forge` routes requests consisten
 | 16 | `/forge How does the legacy invoice export decide the rounding? Document it` | `discovery` | Investigation; may produce a starter spec of current behavior. |
 | 17 | `/forge Rename usr variables to user in auth.ts` | `quickfix` | Single file, mechanical rename: too small for `refactor`. |
 | 18 | `/forge Rewrite the PHP mail sender as a Bun/TS service with identical emails` | `migration` | New implementation/technology: not a `refactor`. |
+| 19 | `/forge New project: a booking platform for music studios, we don't know all the features yet` (empty repo, no `.forge/blueprint/`) | `blueprint` | Greenfield, features not all known: map domains before the first `feature`. |
+| 20 | `/forge blueprint Internal tool for royalty statements` | `blueprint` (explicit override) | Respect the override; resumes instead if `.forge/blueprint/state.yaml` has `phase != done`. |
+| 21 | `/forge Add cancellation fees to studio bookings` (`.forge/blueprint/` exists, `booking` domain specced) | `feature` | Blueprint already done: the change attaches to the `booking` domain, not a new blueprint. |
