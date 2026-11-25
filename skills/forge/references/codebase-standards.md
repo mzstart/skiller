@@ -63,8 +63,8 @@ Rules that keep the code produced under Forge easy for humans and agents to read
 ## 2. Types & Explicit Contracts
 
 ### STD-06 [MUST] Explicit types at public boundaries
-- **Rule**: Exported functions, endpoints, events, and shared data structures declare explicit input/output types checked statically.
-- **Check**: every exported symbol added in the diff has an explicit signature, and the configured `commands.typecheck` passes (already part of *Prove It Works*).
+- **Rule**: In typed or type-annotated code, exported functions, endpoints, events, and shared data structures declare explicit input/output types checked statically.
+- **Check**: when the language has static types or `commands.typecheck` is configured, every exported symbol added in the diff has an explicit signature and `commands.typecheck` passes (already part of *Prove It Works*). Untyped code (plain JS, shell, Python without annotations and no typecheck) is out of scope.
 - **Applied at**: review
 
 ### STD-07 [MUST] No silent type escape
@@ -123,12 +123,12 @@ Rules that keep the code produced under Forge easy for humans and agents to read
 
 ### STD-17 [MUST] Isolated, colocated unit tests
 - **Rule**: Each testable module has unit tests next to it that run without heavy infrastructure (database, external network); integration tests are explicitly separated.
-- **Check**: new unit tests in the diff live beside their module and need no external service; tests that do are in a clearly named integration location.
+- **Check**: new unit tests in the diff live beside their module and need no external service; tests that do are in a clearly named integration location. If the repository's established layout is a parallel test tree (`tests/`, `src/test/`, `spec/`), new tests follow that layout instead (STD-12) and are not a finding.
 - **Applied at**: review
 
 ## 5. Repository Hygiene
 
 ### STD-18 [MUST] Keep noise out of search tools
-- **Rule**: Generated code, builds, bundles, heavy snapshots, and exports live in dedicated, clearly named folders (`generated/`, `dist/`, ...) excluded by `.gitignore` and `.ignore` (honored by ripgrep).
-- **Check**: no generated file or build artifact added by the diff is searchable from the repository root.
+- **Rule**: Generated code, builds, bundles, heavy snapshots, and exports live in dedicated, clearly named folders (`generated/`, `dist/`, ...) excluded from search: uncommitted build output by `.gitignore`, committed generated code or snapshots by `.ignore` (honored by ripgrep).
+- **Check**: if the diff adds generated files or build artifacts, read `.gitignore` and `.ignore` and confirm none of them is searchable from the repository root.
 - **Applied at**: review
