@@ -87,6 +87,7 @@ Before every blueprint commit, verify and fix (never commit an inconsistent tree
 - Every table row has a Mermaid vertex and vice versa; 1-10 domains.
 - Every `specced` / `in-progress` / `built` domain has `domains/<domain>/spec.md`, and the table links to it.
 - Every `REQ-*` ID is unique across all domain specs and uses its domain's prefix.
+- Every `REQ-*` has `**Status**: planned` or `implemented`; a `built` domain has only `implemented` requirements (otherwise it is `in-progress`).
 - `state.yaml.order` lists exactly the table's domains in table order; `current_domain` is `null` or a `todo` domain.
 
 ## Resume
