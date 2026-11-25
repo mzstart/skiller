@@ -40,3 +40,5 @@ Bootstrap `.forge/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSSAR
 4. **Verify Setup**:
    - Show the created/updated files, then run **every** non-empty command in `.forge/config.yaml` (`test`, `lint`, `typecheck`, `build`) once and show its output.
    - Reject a vacuous pass: an exit code `0` counts only if the output proves real work (a non-zero test count, or at least one file checked). If a command can examine nothing (e.g. it lists files with `git` inside a container that cannot see `.git`, or diffs against `HEAD` after commit), fix it before finishing init.
+
+5. **Greenfield Handoff**: if the repository has no meaningful application code yet, end with one line suggesting `/forge blueprint <pitch>` to map the project's domains and target specs before the first feature. Never start it unasked.

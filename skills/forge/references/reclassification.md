@@ -14,6 +14,8 @@ The router can misclassify initial scope. Reclassify immediately when any trigge
 | `refactor` | The restructuring turns into replacing the module/technology | `migration` | Stop, record `promoted_from: refactor`, switch to `migration` (parity contract; existing characterization tests from `SLICE-01` are reused as parity tests). |
 | `discovery` | The investigation concludes a change is needed | *(no promotion)* | Finish and archive the report, then start a **new** change with the recommended playbook referencing `report.md`. Never turn a spike branch into an implementation branch. |
 | any | The real question is unknown and cannot be answered by a short grill | `discovery` | Pause, keep any uncommitted diff aside (ask before stashing), and propose a `discovery` change to answer the question first. |
+| `feature` | On a greenfield repo without `.forge/blueprint/`, the grill shows the request is really "the whole product" (several unknown domains, no clear first feature) | `blueprint` | Stop before Gate 1 (nothing to keep: no change folder or branch yet), run `/forge blueprint` with the request as pitch, then restart the original need as a `feature` attached to its domain. |
+| `blueprint` | Meaningful application code turns out to exist (not a greenfield project) | `discovery` | Stop before Gate 1, ask before deleting the draft `.forge/blueprint/`, and propose `/forge discovery` to map the existing code (starter spec of current behavior). |
 | `feature` | Discovery reveals an unexpected blocking legacy dependency that must be replaced first | Split: `migration` prereq + `feature` | Ask user whether to extract a prerequisite `migration` change or expand current change with characterization slices. |
 
 ## State Update on Promotion
