@@ -23,6 +23,7 @@ You are executing a single vertical slice of `.forge/changes/{{SLUG}}/`. Work **
   - If `invariant` (refactor): no Red step. Confirm the full suite is green **before** editing, make one structural move, confirm it is green **after**. Do NOT modify or delete existing test assertions (mechanical import/rename updates are fine and must be listed in your report); adding new tests for an extracted module is allowed.
   - If `escape-hatch`: Follow the alternative verification justified in `design.md`.
 - **Laziness Protocol**: Make the minimal diff required. Do NOT refactor unrelated code, touch files outside scope, or add unrequested abstractions.
+- **Codebase Standards**: Read `{{CODEBASE_STANDARDS_PATH}}`. On every line you add or modify, respect all `MUST` and `AVOID` rules (review blocks on them) and prefer the `SHOULD` rules. Never fix pre-existing violations outside your diff.
 - **Git**: Do NOT run `git commit` or `git push` inside this subagent (the coordinator commits after verifying evidence).
 
 ## 4. Verification Commands (`Prove It Works`)

@@ -29,6 +29,9 @@
 - `/forge-pr` — Generates a scannable PR description from `proposal.md`, slices, and `evidence.md`, linking the change's issue with `Closes #N`.
 - `/forge-retro` — Post-change retrospective: mines retries, review loops and reclassifications, then proposes `AGENTS.md` rules and Forge skill diffs, applied only on approval.
 
+### Codebase Standards
+`skills/forge/references/codebase-standards.md` holds 18 stack-agnostic rules (`STD-01..18`) for agent-friendly code: placement decided in `design.md`, briefed to every slice worker, and checked by Reviewer B on the diff only (`MUST`/`AVOID` block, `SHOULD` advise).
+
 ## Installation
 
 ```bash

@@ -10,6 +10,11 @@
 ## Files Expected to Change
 - `path/to/file`: role of change
 
+### Code Placement *(Forge `codebase-standards.md`)*
+- **Feature folder** (`STD-01`): `path/to/feature/`. If the change spans several technical folders, justify why in one line.
+- **Bulky static data** (`STD-03`): dedicated file(s) for fixtures, large JSON, dictionaries, snapshots, or long prompts, or "None".
+- **Contract source of truth** (`STD-09`): the schema each shared type derives from (Zod, Pydantic, OpenAPI, Protobuf, SQL migration), or "None".
+
 ## Test Seams & Verification Strategy
 - **Unit / Integration Seams**: How each `REQ-*` will be tested in isolation (mock only external boundaries: network, clock, third-party APIs).
 - **TDD Escape Hatch** *(leave "None" unless strictly needed)*:
