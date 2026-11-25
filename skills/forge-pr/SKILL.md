@@ -3,7 +3,8 @@ name: forge-pr
 disable-model-invocation: true
 description: >-
   Generate a crisp, under-1-minute scannable Pull Request title and description
-  from the Forge change artifacts (proposal, slices, evidence) and git diff.
+  from the Forge change artifacts (proposal, slices, evidence) or the
+  .forge/blueprint/ tree, and git diff.
   Explicitly invoked by /forge or /forge-pr only.
 ---
 
@@ -12,6 +13,7 @@ description: >-
 Produce a concise, high-signal Pull Request summary designed for human review in under 60 seconds.
 
 ## Preconditions & Change Resolution
+0. **Blueprint variant**: on a `blueprint/<slug>` branch (called by `forge-blueprint` at close), skip item 2 below (there is no change folder) and read `.forge/blueprint/` instead.
 1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`, `github.issues`).
 2. Check if `.forge/changes/<slug>/` is still active (unarchived):
    - If 1 active change exists, warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
@@ -26,6 +28,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 2. **Generate PR Title & Body**:
    Keep it scannable:
    - **Title**: Follow the repository's existing PR/commit title convention (inspect `git log --oneline -20 <base_branch>` and recent merged PRs). Fall back to conventional commit style (`feat(<scope>): ...`, `fix(<scope>): ...`, `refactor(<scope>): ...`, `docs(<scope>): spike ...` for `discovery`) only when the repo has no clear convention.
+   - For `blueprint`, the title is `docs(blueprint): <slug> polygon and domain specs` (unless the repo has its own convention) and the body replaces slices and evidence with: the nature summary (2-3 lines), the Mermaid polygon, the domain table (status + spec link), the `REQ-*` count per domain, `deferred` domains, and the Consistency Check result.
    - For `discovery`, summarize from `report.md` (answer, recommendation, ADR/starter spec added) instead of slices; for `refactor`, list the invariants proved instead of `REQ-*`.
    - **Summary (Why & What)**: 2–4 bullet points max.
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).

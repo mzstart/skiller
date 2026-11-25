@@ -30,11 +30,13 @@ Turn a fuzzy request into explicit decisions **before** any spec or code is writ
 | `discovery` | 3 | The exact question, decision criteria, timebox. |
 | `migration` | 5 | What must stay 100% identical vs intentionally change; cutover and rollback. |
 | `feature` | 10 | Full tree: scope, edge cases, non-goals, acceptance criteria. |
+| `blueprint-nature` | 7 | Project nature: vision, users & roles, core value, constraints, MVP boundary, non-goals, candidate domains. |
+| `blueprint-domain` | 5 | One domain: responsibilities, boundaries with neighbors, key flows, edge cases & rules, non-goals. |
 | standalone (`/forge-grill`) | 10 | Same as `feature`. |
 
 ## Output — Decision Log
 
-At the end, print the log in chat. When running inside a Forge change, the caller (`forge-spec` or the `discovery` playbook) copies it into `proposal.md` under `## Decisions`.
+At the end, print the log in chat. When running inside a Forge change, the caller (`forge-spec` or the `discovery` playbook) copies it into `proposal.md` under `## Decisions`. For `blueprint-*` caps, `forge-blueprint` copies it into `.forge/blueprint/` instead (`## Nature` of `blueprint.md`, or `## Decisions` of the domain spec).
 
 ```markdown
 ## Decisions

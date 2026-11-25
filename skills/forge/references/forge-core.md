@@ -37,7 +37,7 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 
 ## 7. Git Guardrails
 - Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, `migration`, `refactor`, or `discovery` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)
-- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, `refactor/<slug>`, `spike/<slug>`) right after Gate 1 approval after checking the working tree is clean (or stay on the existing change branch if promoted or refining Gate 2).
+- Create one dedicated branch per change (`feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, `refactor/<slug>`, `spike/<slug>`, `blueprint/<slug>`) right after Gate 1 approval after checking the working tree is clean (or stay on the existing change branch if promoted or refining Gate 2).
 - Create **one commit per validated slice** during `forge-build`, staging only scoped files + change artifacts.
 - **Archive before PR**: Run `forge-archive` (using `git mv`) on the change branch *before* `forge-pr`, so living spec updates and archival travel in the same PR as the code.
 - Never `git push`, `git reset --hard`, or rewrite history without explicit user request.
@@ -45,6 +45,7 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 ## 8. Helper Skills
 - **Exploration** (`trace` / `why`) always goes through `../forge-explore/SKILL.md` (read-only, cited findings).
 - **Clarification interviews** always go through `../forge-grill/SKILL.md` and respect its per-playbook question cap.
+- **Project map**: `.forge/blueprint/` is created and amended only through `../forge-blueprint/SKILL.md` (greenfield polygon of domains with one target spec each).
 - **Retrospective**: after `forge-pr`, offer `/forge-retro` in one line when the change showed friction (a slice needed retries, more than one review pass, a reclassification, or a Gate 2 rejection). Never run it unasked.
 
 ## 9. Multi-Tool Subagent Fallback
