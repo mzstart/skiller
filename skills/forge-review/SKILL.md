@@ -36,21 +36,24 @@ Execute **2 independent read-only review lenses** (in parallel subagents if avai
   - **`refactor` variant**: replace the `REQ-*` matrix with an **invariant matrix** (invariant from `proposal.md` -> test from `design.md` -> green `evidence.md` entry), confirm public contracts listed in `design.md` are unchanged in the diff, and flag any modified test assertion beyond mechanical import/rename updates.
 
 - **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
-  - Read `AGENTS.md`, `GLOSSARY.md`, `design.md` (if present), and `git diff <base_branch>...HEAD`.
+  - Read `AGENTS.md`, `GLOSSARY.md`, `design.md` (if present), [../forge/references/codebase-standards.md](../forge/references/codebase-standards.md), and `git diff <base_branch>...HEAD`.
   - For `refactor`: confirm the target structure from `design.md` was reached and no behavior edits are mixed into structural commits.
   - Check: adherence to `design.md` contracts, `GLOSSARY.md` naming, minimal diff (no dead code, unrelated edits, or speculative abstractions), error handling, types, and security/edge cases.
+  - Apply every `STD-*` rule whose **Applied at** includes `review` to the lines added or modified in the diff only (moved-unchanged code and pre-existing code are out of scope). Cite each finding as `STD-NN` with `file:line`, and classify it by the rule's level: `MUST`/`AVOID` -> **blocker**, `SHOULD` -> **advisory**.
 
 ### 2. Full Verification Run (`Prove It Works`)
 The coordinator runs the repository's configured suite from `.forge/config.yaml` (`test`, `lint`, `typecheck`, `build`) directly and appends results to `.forge/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
 
 ### 3. Bounded Fix Loop & Gate 2 Transition
+Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blockers: they are listed in the review summary and never trigger or consume a fix iteration.
+
 - **If blockers exist**:
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
      - If `review_iteration >= limits.max_review_iterations` (default `2`):
        - **STOP and escalate to the user** with the remaining findings and traceability gaps.
   2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If both reviewers pass AND full verification is green**:
-  - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary.
+  - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary (including any `STD-*` advisories).
   - Check `state.yaml.auto`:
     - If `auto: true`: update `state.yaml` (`phase: archive`, `updated_at`), and read and execute [../forge-archive/SKILL.md](../forge-archive/SKILL.md).
     - Otherwise (`auto: false`): update `state.yaml` (`phase: gate2`, `gates.gate2_approved: false`, `updated_at`) and **STOP at Gate 2** for human approval.
