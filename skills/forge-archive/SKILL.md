@@ -36,6 +36,10 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
        - Apply `ADDED` (append new `REQ-*`), `MODIFIED` (replace matching `REQ-*` in place), and `REMOVED` (delete or mark deprecated per spec) sections accurately.
    - For `bugfix` without delta specs: skip spec merge if no contract changed.
    - For `refactor` and `discovery`: no delta specs, skip spec merge.
+   - **Blueprint propagation** (when `state.yaml.domain` names a domain of `.forge/blueprint/`; skip for `none` / `null`):
+     - In `.forge/blueprint/domains/<domain>/spec.md`, for each `REQ-*` of the change's `ADDED` / `MODIFIED` sections, set `**Status**: implemented` and `**Implemented by**: <slug>` (mirror any renumbering done by the collision check above, and note it in the domain spec).
+     - Recompute the domain status in the `## Domains` table of `.forge/blueprint/blueprint.md`: `built` when every `REQ-*` of the domain spec is `implemented`, otherwise `in-progress`.
+     - Run the **Consistency Check** of `../forge-blueprint/SKILL.md` and fix any gap before committing.
 
 3. **Prompt / Apply Long-Term Domain Updates**:
    - Check if new domain concepts were introduced -> suggest or add rows to `GLOSSARY.md` (`Domain Term -> Code Identifier`).
@@ -47,7 +51,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
      `git mv .forge/changes/<slug> .forge/archive/YYYY-MM-DD-<slug>`
 
 5. **Commit on Change Branch**:
-   - Stage `.forge/specs/`, `.forge/archive/YYYY-MM-DD-<slug>/`, and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
+   - Stage `.forge/specs/`, `.forge/archive/YYYY-MM-DD-<slug>/`, `.forge/blueprint/` (when the blueprint propagation changed it), and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
      `chore(forge): archive <slug> and sync living specs`
    - Check `git stash list` for `forge-pre-migration-<slug>`; if present, remind the user that the pre-migration stash still exists (`git stash drop` or inspect if no longer needed).
    - Inform the user that the branch is ready for `/forge-pr` (or read and execute [../forge-pr/SKILL.md](../forge-pr/SKILL.md) if running under `/forge`).

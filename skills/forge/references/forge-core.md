@@ -48,6 +48,13 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 - **Project map**: `.forge/blueprint/` is created and amended only through `../forge-blueprint/SKILL.md` (greenfield polygon of domains with one target spec each).
 - **Retrospective**: after `forge-pr`, offer `/forge-retro` in one line when the change showed friction (a slice needed retries, more than one review pass, a reclassification, or a Gate 2 rejection). Never run it unasked.
 
-## 9. Multi-Tool Subagent Fallback
+## 9. Blueprint Rule
+When `.forge/blueprint/` exists, it is the root of all work: `blueprint > domain > spec > tasks`.
+- Every `feature` change attaches to a domain in `state.yaml.domain`: an existing domain, a new vertex (`../forge-blueprint/SKILL.md --add-domain`), or explicitly `none` (handled in `../forge-spec/SKILL.md` Step 1b). Other playbooks fill `domain` only when obvious, never with a blocking question.
+- **Same `REQ-*` IDs end to end**: domain spec -> delta spec -> slices (`Covers:`) -> living spec. A new requirement is added to the domain spec first.
+- Statuses move only at fixed points: `forge-blueprint` (`todo` -> `specced` / `deferred`), `forge-spec` Gate 1 (domain -> `in-progress`), `forge-archive` (`REQ-*` -> `implemented`, domain -> `built` when all are).
+- Blueprint edits are committed only on a non-base branch (`blueprint/<slug>`, `blueprint/add-<name>`, or the change branch) after a passing Consistency Check.
+
+## 10. Multi-Tool Subagent Fallback
 - When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run each build slice in a fresh subagent with the Slice Brief and run the dual review in 2 parallel **read-only** subagents.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.

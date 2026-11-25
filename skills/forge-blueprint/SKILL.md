@@ -70,6 +70,18 @@ When no domain is `todo` (all `specced` or `deferred`):
 3. Run [../forge-pr/SKILL.md](../forge-pr/SKILL.md) (blueprint variant).
 4. Hand off in one line: the next step is `/forge feature <first specced domain's first requirement>`; it will attach to that domain and reuse its `REQ-*` IDs.
 
+## Mode: `--add-domain <name>` (amendment)
+Add one vertex to an existing blueprint — standalone (`/forge-blueprint --add-domain <name>`) or called by `forge-spec` when a `feature` belongs to a domain the polygon does not have yet.
+1. `.forge/blueprint/blueprint.md` must exist; otherwise propose create mode and stop.
+2. **Max 10 vertices**: if the polygon already has 10 domains, refuse the addition and propose either folding `<name>` into the closest existing domain (amend that domain's spec instead) or merging two existing domains first. Stop until the user chooses.
+3. Normalize `<name>` to a unique kebab-case identifier; its dependencies decide its place in `order` (after every domain it depends on).
+4. Run the mini-grill (cap `blueprint-domain`, 5 questions) and write `domains/<name>/spec.md` exactly as in Step 4, numbering from `REQ-<NAME>-001`.
+5. Update `## Polygon` (vertex, `core` edge, dependency arrows, polygon chain) and `## Domains` (new row), and `state.yaml.order`.
+6. **🛑 Approval** of the spec and the updated polygon. On approval, set the row `specced` with its spec link and run the **Consistency Check**.
+7. **Commit**:
+   - **Standalone**: on the current branch with `docs(blueprint): add domain <name>`; if the current branch is `base_branch`, first check the tree is clean and create `blueprint/add-<name>` (never commit on `base_branch`), then offer `forge-pr` (blueprint variant).
+   - **Called by `forge-spec`**: do not commit; the change's Gate 1 spec commit stages `.forge/blueprint/` with the change folder.
+
 ## Consistency Check
 Before every blueprint commit, verify and fix (never commit an inconsistent tree):
 - Every table row has a Mermaid vertex and vice versa; 1-10 domains.
