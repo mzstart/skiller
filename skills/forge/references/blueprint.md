@@ -11,8 +11,8 @@ Execute [../../forge-blueprint/SKILL.md](../../forge-blueprint/SKILL.md) (create
 - `--auto` is ignored: both gates need a human (the polygon and each domain spec are product decisions).
 
 ## Phases
-1. **Nature grill** (`../forge-grill/SKILL.md`, cap `blueprint-nature` = 7) -> `## Nature` decision log in `.forge/blueprint/blueprint.md`.
+1. **Nature grill** (`../forge-grill/SKILL.md`, cap `blueprint-nature`: a draft of the nature, then max 2 rounds / 5 questions) -> `## Nature` decision log in `.forge/blueprint/blueprint.md`.
 2. **Polygon**: 1-10 domains, dependency order, Mermaid (`core` node + vertices + dependency arrows) and status table.
 3. **🛑 Gate 1 — Polygon approval**: edit vertices until approved -> clean-tree check -> branch `blueprint/<slug>` -> commit `docs(blueprint): polygon <slug>`.
-4. **Domain loop**, one vertex after the other: mini-grill (cap `blueprint-domain` = 5) -> `domains/<domain>/spec.md` (`REQ-<DOMAIN>-NNN`, `Status: planned`) -> **🛑 domain approval** -> `specced` -> commit `docs(blueprint): spec <domain>` (or `deferred`).
+4. **Domain loop**, in batches of 2-3 domains: draft each `domains/<domain>/spec.md` (`REQ-<DOMAIN>-NNN`, `Status: planned`) -> compact summary + one grill round (cap `blueprint-domain`: max 3 questions per batch) -> **🛑 batch approval** -> `specced` -> one commit `docs(blueprint): spec <d1>, <d2>[, <d3>]` (`later <domain>` -> `deferred`).
 5. **Close**: Consistency Check -> `phase: done` -> `../../forge-pr/SKILL.md` (blueprint variant) -> hand off to `/forge feature ...` on the first specced domain.
