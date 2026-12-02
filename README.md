@@ -21,7 +21,7 @@
 - `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`). Pass `--local` for Local Mode (`local: true`).
 - `/forge-blueprint` — Greenfield project map: nature grill, polygon of 1-10 domains (Mermaid + table), sequential domain specs (`REQ-<DOMAIN>-NNN`), resume, and `--add-domain` amendments (max 10 vertices).
 - `/forge-explore` — Read-only `trace` (callers, contracts, coverage) and `why` (Git archaeology) with cited findings.
-- `/forge-grill` — One-question-at-a-time decision-tree interview with recommendations, capped per playbook, producing a decision log.
+- `/forge-grill` — Draft-first interview: a complete draft with sourced assumptions, then at most 3 grouped load-bearing questions per round (native multiple-choice UI when available), capped in rounds per playbook, producing a decision log.
 - `/forge-spec` — Exploration (via `forge-explore`), capped grill (via `forge-grill`), and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`. At Gate 1, opens (or updates) a GitHub issue for the change when `github.issues` is enabled.
 - `/forge-build` — Sequential vertical-slice executor (fresh subagent per slice or sequential fallback), TDD + Laziness Protocol, `evidence.md`, and 1 commit per slice.
 - `/forge-review` — Parallel dual-axis review (*Spec Compliance* vs *Code Standards*), bounded fix loop, plus `--drift` mode.
