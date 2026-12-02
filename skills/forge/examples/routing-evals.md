@@ -1,6 +1,6 @@
 # Forge Router Classification Evals
 
-Use these 21 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume).
+Use these 22 reference prompts to verify that `/forge` routes requests consistently to the right playbook (and respects overrides / resume / `--local`).
 
 | # | User Prompt | Expected Playbook | Notes |
 | :--- | :--- | :--- | :--- |
@@ -25,3 +25,4 @@ Use these 21 reference prompts to verify that `/forge` routes requests consisten
 | 19 | `/forge New project: a booking platform for music studios, we don't know all the features yet` (empty repo, no `.forge/blueprint/`) | `blueprint` | Greenfield, features not all known: map domains before the first `feature`. |
 | 20 | `/forge blueprint Internal tool for royalty statements` | `blueprint` (explicit override) | Respect the override; resumes instead if `.forge/blueprint/state.yaml` has `phase != done`. |
 | 21 | `/forge Add cancellation fees to studio bookings` (`.forge/blueprint/` exists, `booking` domain specced) | `feature` | Blueprint already done: the change attaches to the `booking` domain, not a new blueprint. |
+| 22 | `/forge --local Export CSV crashes with KeyError when artist_name is null` (no `.forge/config.yaml` yet) | `forge-init --local` -> `bugfix` (`local`) | Forwards `--local` to `forge-init` (`local: true`, `.git/info/exclude`), then routes the task in local mode. |

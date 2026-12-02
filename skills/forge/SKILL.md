@@ -17,9 +17,11 @@ Always follow the core rules in [forge-core.md](./references/forge-core.md).
 
 ## Step 1: Check Project Setup
 
-1. Check if `.forge/config.yaml` exists at the repository root.
-   - If missing and the user wants to use Forge in this project, read and execute [../forge-init/SKILL.md](../forge-init/SKILL.md) first (or ask the user to confirm initialization).
-2. Read `.forge/config.yaml` and `AGENTS.md` (and `GLOSSARY.md` if present).
+1. Check if `--local` was passed anywhere in the invocation flags (strip it from `<task>` after parsing).
+2. Check if `.forge/config.yaml` exists at the repository root.
+   - If missing and the user wants to use Forge in this project, read and execute [../forge-init/SKILL.md](../forge-init/SKILL.md) first (passing `--local` if `--local` was supplied, or asking the user to confirm initialization), then continue with the user's task.
+   - If it exists with `local: false` (or omitted) and the user passed `--local`, warn that the repository is already initialized in tracked mode (`.forge/` may already be committed) and ask whether to proceed as configured or switch to `local: true` before continuing.
+3. Read `.forge/config.yaml` and `AGENTS.md` (and `GLOSSARY.md` if present).
 
 ## Step 2: Handle Input Mode
 
@@ -42,10 +44,10 @@ Parse the user's invocation:
          - On rejection / refinement request (other playbooks): if scope/requirements change -> set `phase: spec`, `gates.gate1_approved: false`, and load `../forge-spec/SKILL.md`; if implementation tweaks only -> re-open an affected slice (`[ ]`) or add a new slice in `tasks.md`, set `phase: build`, `review_iteration: 0`, and load `../forge-build/SKILL.md`.
      - `archive` -> load `../forge-archive/SKILL.md`.
   4. If **multiple** active changes exist, list them with `slug`, `playbook`, `phase`, and `updated_at`, and ask the user which one to resume.
-- **Explicit playbook override (`/forge <playbook> [--auto] <task>`)**:
+- **Explicit playbook override (`/forge <playbook> [--auto] [--local] <task>` or `/forge [--auto] [--local] <playbook> <task>`)**:
   - Supported playbooks: `feature`, `bugfix`, `quickfix`, `migration`, `refactor`, `discovery`, `blueprint`.
   - Honor the user's explicit playbook choice. Record `auto_mode = true` if `--auto` was passed and pass it forward to `../forge-spec/SKILL.md` (or to the `discovery` playbook, which writes it into `state.yaml` itself).
-- **Natural task description (`/forge [--auto] <task>`)**:
+- **Natural task description (`/forge [--auto] [--local] <task>`)**:
   - Classify into exactly one of the 7 playbooks using the rules below. Record `auto_mode = true` if `--auto` was passed.
 
 ## Step 3: Classify & Announce
@@ -60,7 +62,7 @@ Parse the user's invocation:
 | `blueprint` | Greenfield project (no meaningful application code, no `.forge/blueprint/` yet) whose features are not all known: map its domains and write one target spec per domain before the first `feature`. |
 | `feature` | New capability, behavior change, multi-slice work, API/schema/UI addition, or ambiguous scope needing specification. |
 
-**Mandatory**: Announce the chosen playbook and mode (`interactive` or `--auto`) clearly to the user in 1-2 lines before proceeding, allowing them to override (e.g., `/forge bugfix ...`).
+**Mandatory**: Announce the chosen playbook and mode (`interactive` or `--auto`, plus `local` when `local: true` in `.forge/config.yaml`) clearly to the user in 1-2 lines before proceeding, allowing them to override (e.g., `/forge bugfix ...`).
 
 ## Step 4: Load the Selected Playbook On Demand
 

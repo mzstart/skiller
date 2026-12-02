@@ -80,7 +80,7 @@ Same targets under `%USERPROFILE%`, using directory junctions (no admin rights o
 
 To use Forge in a shared repository without committing its files:
 
-1. Run `/forge-init --local` (or set `local: true` in `.forge/config.yaml` during init):
+1. Run `/forge --local <task>` directly (initializes in local mode then runs the task) or `/forge-init --local` first (sets `local: true` in `.forge/config.yaml`):
    - Appends every **untracked** Forge path (`/.forge/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) to `"$(git rev-parse --git-common-dir)/info/exclude"` (never versioned; shared by all worktrees of the repo).
    - Leaves already-tracked `AGENTS.md` / `CLAUDE.md` untouched and defaults `github.issues` to `false`.
 2. Run Forge as usual — with `local: true`, every skill automatically keeps Forge files out of Git:
