@@ -14,12 +14,12 @@
 4. `migration`: Legacy-to-modern or breaking major dependency upgrades (Audit & Parity contract → Characterization/Golden tests → Incremental Strangler slices → Cleanup → Dual Review → Archive).
 5. `refactor`: Behavior-preserving restructuring (Trace & Invariants → Characterization tests for coverage gaps → Atomic structural slices, green before and after, assertions frozen → Invariant review → Archive).
 6. `discovery`: Spike / study with zero production edits (Frame → Investigate with cited evidence, prototypes in the change folder only → `report.md` + optional ADR draft and brownfield starter spec → recommended next playbook).
-7. `blueprint`: Greenfield project map before the first feature (Nature grill → polygon of 1-10 domains as Mermaid + status table → Gate 1 → one target spec per domain, one after the other, each approved and committed on `blueprint/<slug>` → PR). The permanent `.forge/blueprint/` tree (`blueprint > domain > spec > tasks`) then anchors every `feature`: same `REQ-*` IDs end to end, domains turn `built` at archive.
+7. `blueprint`: Greenfield project map before the first feature (Nature grill → polygon of 1-10 domains as Mermaid + status table → Gate 1 → one target spec per domain, written in batches of 2-3 domains, each batch approved and committed on `blueprint/<slug>` → PR). The permanent `.forge/blueprint/` tree (`blueprint > domain > spec > tasks`) then anchors every `feature`: same `REQ-*` IDs end to end, domains turn `built` at archive.
 
 ### 11 Skills
 - `/forge` — Smart router, session resume (`state.yaml`), playbook loader, and reclassification handler.
 - `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`). Pass `--local` for Local Mode (`local: true`).
-- `/forge-blueprint` — Greenfield project map: nature grill, polygon of 1-10 domains (Mermaid + table), sequential domain specs (`REQ-<DOMAIN>-NNN`), resume, and `--add-domain` amendments (max 10 vertices).
+- `/forge-blueprint` — Greenfield project map: nature grill, polygon of 1-10 domains (Mermaid + table), domain specs in batches of 2-3 (`REQ-<DOMAIN>-NNN`), resume, and `--add-domain` amendments (max 10 vertices).
 - `/forge-explore` — Read-only `trace` (callers, contracts, coverage) and `why` (Git archaeology) with cited findings.
 - `/forge-grill` — Draft-first interview: a complete draft with sourced assumptions, then at most 3 grouped load-bearing questions per round (native multiple-choice UI when available), capped in rounds per playbook, producing a decision log.
 - `/forge-spec` — Exploration (via `forge-explore`), capped grill (via `forge-grill`), and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`. At Gate 1, opens (or updates) a GitHub issue for the change when `github.issues` is enabled.
