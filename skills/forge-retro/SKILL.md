@@ -27,8 +27,8 @@ List only what the artifacts show, each with its source:
 - **Escape hatches**: TDD escape hatches used and whether the alternative proof was weak.
 - **Verification gaps**: config commands that were empty/broken, flaky tests, slow suites.
 
-## 3. Ask the User (max 3 questions, one at a time)
-Use the `../forge-grill/SKILL.md` rules (one question, with a recommendation). Typical: "What slowed you down most?", "Was any gate useless or missing?", confirm the root cause of the top signal.
+## 3. Ask the User (one round, max 3 questions)
+Use the `../forge-grill/SKILL.md` rules: one round — a short draft of the signals found, then at most 3 grouped questions, each with a recommendation. Typical: "What slowed you down most?", "Was any gate useless or missing?", confirm the root cause of the top signal.
 
 ## 4. Propose Improvements
 Write `retro.md` in the archived change folder (prose in `user_language`):

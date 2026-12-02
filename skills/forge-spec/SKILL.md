@@ -28,7 +28,7 @@ Create or refine `.forge/changes/<slug>/` and lock down intent before any produc
 
 ### 1b. Blueprint Domain Attachment (only when `.forge/blueprint/blueprint.md` exists)
 The blueprint is the root of all work (`blueprint > domain > spec > tasks`, see the **Blueprint Rule** in `../forge/references/forge-core.md`).
-- **`feature`**: before the grill, ask one question (it counts toward the grill cap) — *which domain does this change belong to?* — recommending the most probable domain from the `## Domains` table. Options:
+- **`feature`**: ask *which domain does this change belong to?* as the first open question of the grill's first round (it counts toward the grill cap), recommending the most probable domain from the `## Domains` table. Options:
   - **An existing domain** -> `state.yaml.domain: <domain>`. If its status is `todo` or `deferred`, first run the domain loop of [../forge-blueprint/SKILL.md](../forge-blueprint/SKILL.md) for that domain only (mini-grill + spec + approval), without its commit.
   - **A new vertex** -> run [../forge-blueprint/SKILL.md](../forge-blueprint/SKILL.md) `--add-domain <name>` (called mode: no commit), then `state.yaml.domain: <name>`.
   - **No specific domain** (cross-cutting change) -> `domain: none`; the change follows the usual `feature` flow and never edits `.forge/blueprint/`.
@@ -36,7 +36,7 @@ The blueprint is the root of all work (`blueprint > domain > spec > tasks`, see 
 - When `state.yaml.domain` names a domain, read `.forge/blueprint/domains/<domain>/spec.md`: its decisions are settled (never re-ask them in the grill) and its `planned` requirements are the candidates for this change.
 
 ### 2. Capped Clarification Interview (Grill)
-Run [../forge-grill/SKILL.md](../forge-grill/SKILL.md) with the current playbook (it owns the one-question-at-a-time rule and the per-playbook caps: `bugfix` 0-2, `refactor` 3, `migration` 5, `feature` 10). Copy its decision log into `proposal.md` under `## Decisions`.
+Run [../forge-grill/SKILL.md](../forge-grill/SKILL.md) with the current playbook (it owns the draft-first format — a draft, then at most 3 load-bearing questions per round — and the per-playbook caps in rounds / total questions: `bugfix` 1/2, `refactor` 1/3, `migration` 2/5, `feature` 2/6). Copy its decision log into `proposal.md` under `## Decisions`.
 
 ### 3. Generate `.forge/changes/<slug>/`
 Choose a concise kebab-case `<slug>` **without** playbook prefixes (`fix-` / `migrate-` / `refactor-`), so branches are cleanly `feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, or `refactor/<slug>`.
