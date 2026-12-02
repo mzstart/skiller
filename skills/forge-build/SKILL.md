@@ -52,7 +52,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
 4. **Commit Validated Slice**:
    - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`; for `characterize` log the green run and the vacuity check; for `invariant` the `PRE` green run takes its place) and the **coordinator-observed** Green verification output to `.forge/changes/<slug>/evidence.md` (if not already logged in Step 3).
    - Mark `- [x] **SLICE-XX**` in `tasks.md` and update `state.yaml` (`updated_at`).
-   - Stage **explicitly** only the slice's scoped files plus `.forge/changes/<slug>/{tasks.md,evidence.md,state.yaml}` (never `git add -A`) and create **1 Git commit** using the slice's commit message.
+   - Stage **explicitly** only the slice's scoped files plus `.forge/changes/<slug>/{tasks.md,evidence.md,state.yaml}` (never `git add -A`) — or, when `local: true` in `.forge/config.yaml`, **only** the slice's scoped code and test files (never stage `.forge/`) — and create **1 Git commit** using the slice's commit message.
 
 ## Completion
 When all slices in `tasks.md` are `[x]`:

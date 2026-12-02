@@ -52,6 +52,8 @@ Rules for proposals:
 - Never put project names, paths, or internal details in skill text: the skills repository may be public.
 
 ## 5. Apply on Approval Only
-- **Project rules**: show the exact `AGENTS.md` diff. On approval, apply it. Commit `retro.md` + `AGENTS.md` (`docs(forge): retro <slug>`) on the change branch if it is not merged yet; otherwise ask whether to commit on a short `docs/retro-<slug>` branch or leave uncommitted.
+- **Project rules**: show the exact `AGENTS.md` diff. On approval, apply it.
+  - When `local: true` in `.forge/config.yaml`: if `AGENTS.md` is excluded/untracked, update it locally without committing `retro.md` or `AGENTS.md`; if `AGENTS.md` is Git-tracked by the shared repo, warn and ask before modifying it.
+  - Otherwise (`local: false`): commit `retro.md` + `AGENTS.md` (`docs(forge): retro <slug>`) on the change branch if it is not merged yet; otherwise ask whether to commit on a short `docs/retro-<slug>` branch or leave uncommitted.
 - **Workflow improvements**: locate the Forge skills source by resolving this skill's real path (`readlink -f` on the skill directory, then its repository root). Show each proposed edit as a unified diff. Apply only the ones the user approves, **never commit or push** in the skills repository unless asked. If the source is not writable or not found, leave the proposals in `retro.md` only.
 - Tick the applied items in `retro.md`.

@@ -41,6 +41,12 @@ When `forge-build`, `forge-review`, or `forge-archive` is invoked without an exp
 - Create **one commit per validated slice** during `forge-build`, staging only scoped files + change artifacts.
 - **Archive before PR**: Run `forge-archive` (using `git mv`) on the change branch *before* `forge-pr`, so living spec updates and archival travel in the same PR as the code.
 - Never `git push`, `git reset --hard`, or rewrite history without explicit user request.
+- **Local Mode (`local: true` in `.forge/config.yaml`; omitted counts as `false`)**: Keep all Forge files out of Git (excluded via `$(git rev-parse --git-common-dir)/info/exclude`):
+  - **Never** stage, `git add -f`, or commit `.forge/` or any untracked `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`.
+  - **Gate 1**: skip the spec/frame/blueprint commit (update files on disk only). If already on an existing dedicated non-`base_branch` branch, you may stay on it instead of creating a new `<type>/<slug>` branch.
+  - **Build & Review**: stage and commit **only** the slice's/fix's code and test files (omit `.forge/changes/<slug>/*`).
+  - **Archive**: use plain `mv` instead of `git mv`, and skip the `chore(forge)` commit.
+  - **Docs-only workflows (`discovery`, `blueprint`) & `forge-retro`**: write and archive Forge files locally without creating branches, commits, or docs-only PRs (unless the user explicitly approves editing a Git-tracked file).
 
 ## 8. Helper Skills
 - **Exploration** (`trace` / `why`) always goes through `../forge-explore/SKILL.md` (read-only, cited findings).

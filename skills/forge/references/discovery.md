@@ -19,7 +19,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
      - `proposal.md` (Question, Context, Decision criteria, Options to evaluate, Timebox, Out-of-scope)
      - `evidence.md` (initialized header)
    - Present the framing; wait for approval (a quick "ok" is enough).
-   - On approval, run the **GitHub Issue Sync** of `../forge-spec/SKILL.md` Step 4 (title prefix `docs(<domain>): spike ...`, task list = options to evaluate), clean-tree check, create branch `spike/<slug>`, set `gates.gate1_approved: true`, `phase: investigate`, and commit `.forge/changes/<slug>/` (`docs(forge): frame spike <slug>`).
+   - On approval, run the **GitHub Issue Sync** of `../forge-spec/SKILL.md` Step 4 (title prefix `docs(<domain>): spike ...`, task list = options to evaluate), set `gates.gate1_approved: true`, `phase: investigate`. Unless `local: true` in `.forge/config.yaml`, run a clean-tree check, create branch `spike/<slug>`, and commit `.forge/changes/<slug>/` (`docs(forge): frame spike <slug>`).
 3. **Investigate**:
    - Use `../forge-explore/SKILL.md` for code tracing and Git archaeology.
    - Run prototypes/benchmarks only inside `prototype/`. Every command whose result supports a conclusion is logged in `evidence.md` (scope `SPIKE`), exactly like *Prove It Works*: no claim without an observed output or a cited source (file:line, doc URL, commit).
@@ -33,6 +33,6 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
 5. **🛑 Gate 2 — Report Review** *(skipped if `auto: true`)*:
    - Summarize the answer, recommendation, and optional outputs. On approval set `gates.gate2_approved: true`, `phase: archive`.
 6. **Archive (`../forge-archive/SKILL.md`, discovery variant) -> optional `../forge-pr/SKILL.md`**:
-   - `forge-archive` skips the slice/review preconditions and delta-spec merge for `discovery` (see its Preconditions), archives the folder via `git mv`, and commits any approved ADR/starter spec with it.
-   - Offer `forge-pr` (a docs-only PR) so the report, ADR, and starter spec land on `base_branch`.
+   - `forge-archive` skips the slice/review preconditions and delta-spec merge for `discovery` (see its Preconditions), archives the folder via `git mv` (`mv` when `local: true`), and commits any approved ADR/starter spec with it (unless `local: true`).
+   - Unless `local: true` (and no tracked files changed), offer `forge-pr` (a docs-only PR) so the report, ADR, and starter spec land on `base_branch`.
    - **Handoff**: if the user accepts the recommendation, start the next change with `/forge <playbook> ...` and reference the archived report path in its `proposal.md` (`## Context: .forge/archive/YYYY-MM-DD-<slug>/report.md`).

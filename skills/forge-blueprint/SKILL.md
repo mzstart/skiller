@@ -14,7 +14,7 @@ description: >-
 
 Give a greenfield project its **root map** before any feature is specified: the project's *nature* in the center, its **domains** as the vertices of a polygon, and a **target spec** at the end of each vertex. Once a blueprint exists, every `feature` change hangs under one of its domains (`blueprint > domain > spec > tasks`).
 
-Follow [../forge/references/forge-core.md](../forge/references/forge-core.md). Dialogue and spec prose in `user_language`; structural keywords (`REQ-*`, `SHALL`/`MUST`, `Given`/`When`/`Then`), domain identifiers, branches and commits in English.
+Follow [../forge/references/forge-core.md](../forge/references/forge-core.md). Dialogue and spec prose in `user_language`; structural keywords (`REQ-*`, `SHALL`/`MUST`, `Given`/`When`/`Then`), domain identifiers, branches and commits in English. When `local: true` in `.forge/config.yaml`, keep `.forge/blueprint/` purely local: still run every **Consistency Check**, but skip branch creation (`blueprint/<slug>` / `blueprint/add-<name>`), blueprint commits, and `forge-pr`.
 
 ## Modes
 - **create** (default, `/forge blueprint <pitch>` or `/forge-blueprint <pitch>`): build a new blueprint.

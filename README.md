@@ -18,7 +18,7 @@
 
 ### 11 Skills
 - `/forge` — Smart router, session resume (`state.yaml`), playbook loader, and reclassification handler.
-- `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`).
+- `/forge-init` — Greenfield & brownfield project bootstrap (`.forge/`, `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`). Pass `--local` for Local Mode (`local: true`).
 - `/forge-blueprint` — Greenfield project map: nature grill, polygon of 1-10 domains (Mermaid + table), sequential domain specs (`REQ-<DOMAIN>-NNN`), resume, and `--add-domain` amendments (max 10 vertices).
 - `/forge-explore` — Read-only `trace` (callers, contracts, coverage) and `why` (Git archaeology) with cited findings.
 - `/forge-grill` — One-question-at-a-time decision-tree interview with recommendations, capped per playbook, producing a decision log.
@@ -78,15 +78,14 @@ Same targets under `%USERPROFILE%`, using directory junctions (no admin rights o
 
 ## Local Mode (try Forge without committing it)
 
-To test Forge in a shared repository without committing its files:
+To use Forge in a shared repository without committing its files:
 
-1. Exclude them locally (never versioned; shared by all worktrees of the repo):
-   ```bash
-   printf '/.forge/\n/AGENTS.md\n/CLAUDE.md\n/GLOSSARY.md\n/docs/adr/\n' >> "$(git rev-parse --git-common-dir)/info/exclude"
-   ```
-   Leave out `AGENTS.md` / `CLAUDE.md` if the repository already tracks them.
-2. Run Forge as usual, with these deviations:
-   - Gate 1: skip the `docs(forge): spec <slug>` commit. You may stay on an existing dedicated branch instead of creating `fix/<slug>`.
-   - Build: commit only the slice's code and test files.
-   - Archive: `mv` instead of `git mv`, and no `chore(forge)` commit.
-3. To stop: remove those lines from `info/exclude` and delete the files.
+1. Run `/forge-init --local` (or set `local: true` in `.forge/config.yaml` during init):
+   - Appends every **untracked** Forge path (`/.forge/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) to `"$(git rev-parse --git-common-dir)/info/exclude"` (never versioned; shared by all worktrees of the repo).
+   - Leaves already-tracked `AGENTS.md` / `CLAUDE.md` untouched and defaults `github.issues` to `false`.
+2. Run Forge as usual — with `local: true`, every skill automatically keeps Forge files out of Git:
+   - **Gate 1**: skips the `docs(forge): spec <slug>` commit (and lets you stay on an existing dedicated non-`base_branch` branch).
+   - **Build & Review**: stages and commits only code and test files (never `.forge/`).
+   - **Archive**: uses `mv` instead of `git mv`, and skips the `chore(forge)` commit.
+   - **Discovery / Blueprint / Retro**: keeps artifacts local without creating Forge-only commits or PRs.
+3. To stop: remove the Forge lines from `$(git rev-parse --git-common-dir)/info/exclude` and delete the local Forge files.

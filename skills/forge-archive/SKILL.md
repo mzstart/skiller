@@ -18,7 +18,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 3. Verify (except `discovery`, see its variant below) all slices in `tasks.md` are `[x]`, `evidence.md` has passing review/verification entries, and `(state.yaml.gates.gate2_approved == true || state.yaml.auto == true)`.
    - If neither `gate2_approved` nor `auto` is `true`, **STOP** and request Gate 2 approval first.
    - **`discovery` variant**: there are no slices or review passes. Instead verify `report.md` exists with a filled `## Recommendation`, and `git diff --name-only <base_branch>...HEAD` touches only `.forge/changes/<slug>/`, plus `docs/adr/` and `.forge/specs/` files the user approved in the report phase. Skip Step 2's delta merge (an approved starter spec is already written in `.forge/specs/`).
-4. Verify current branch is the change branch (not `base_branch`).
+4. Verify current branch is the change branch (not `base_branch`) — except for `discovery` when `local: true` in `.forge/config.yaml`, which runs without a branch.
 
 ## Steps
 
@@ -45,13 +45,15 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
    - Check if new domain concepts were introduced -> suggest or add rows to `GLOSSARY.md` (`Domain Term -> Code Identifier`).
    - Check if significant architectural trade-offs were made in `design.md` -> suggest or create `docs/adr/ADR-NNN-<slug>.md` (if not already created).
 
-4. **Archive Change Folder (`git mv`)**:
+4. **Archive Change Folder (`git mv`, or `mv` when `local: true`)**:
    - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>` (keep `issue` unchanged so `/forge-pr` can link it). **Do NOT force `gates.gate2_approved: true` if `auto: true` and a human did not explicitly approve Gate 2** — keep `gates.gate2_approved` accurate for the audit trail.
-   - Move the change folder with Git history preserved:
-     `git mv .forge/changes/<slug> .forge/archive/YYYY-MM-DD-<slug>`
+   - Move the change folder:
+     - Default (`local: false`): preserve Git history with `git mv .forge/changes/<slug> .forge/archive/YYYY-MM-DD-<slug>`.
+     - Local mode (`local: true`): move locally with `mv .forge/changes/<slug> .forge/archive/YYYY-MM-DD-<slug>`.
 
-5. **Commit on Change Branch**:
-   - Stage `.forge/specs/`, `.forge/archive/YYYY-MM-DD-<slug>/`, `.forge/blueprint/` (when the blueprint propagation changed it), and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
+5. **Commit on Change Branch** *(skipped when `local: true`)*:
+   - When `local: false`: stage `.forge/specs/`, `.forge/archive/YYYY-MM-DD-<slug>/`, `.forge/blueprint/` (when the blueprint propagation changed it), and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
      `chore(forge): archive <slug> and sync living specs`
+   - When `local: true`: do **not** commit Forge artifacts (living specs, archive, and untracked `GLOSSARY.md`/`docs/adr/` remain local only).
    - Check `git stash list` for `forge-pre-migration-<slug>`; if present, remind the user that the pre-migration stash still exists (`git stash drop` or inspect if no longer needed).
-   - Inform the user that the branch is ready for `/forge-pr` (or read and execute [../forge-pr/SKILL.md](../forge-pr/SKILL.md) if running under `/forge`).
+   - Inform the user that the branch is ready for `/forge-pr` (or read and execute [../forge-pr/SKILL.md](../forge-pr/SKILL.md) if running under `/forge`, skipping `/forge-pr` for `discovery` when `local: true` and no tracked files changed).

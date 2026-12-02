@@ -16,7 +16,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
 0. **Blueprint variant**: on a `blueprint/<slug>` branch (called by `forge-blueprint` at close), skip item 2 below (there is no change folder) and read `.forge/blueprint/` instead.
 1. Read `.forge/config.yaml` (`base_branch`, `github.enabled`, `github.repo`, `github.issues`).
 2. Check if `.forge/changes/<slug>/` is still active (unarchived):
-   - If 1 active change exists, warn the user and recommend running `/forge-archive` **first** on this branch so living specs ship in the same PR.
+   - If 1 active change exists, warn the user and recommend running `/forge-archive` **first** (so living specs ship in the same PR when `local: false`, or stay synced locally when `local: true`).
    - If >1 active changes exist, ask which `<slug>` to target.
    - If 0 active changes exist, locate the matching archived folder in `.forge/archive/*-<slug>/` for the current branch (or fall back to `git diff <base_branch>...HEAD`).
 

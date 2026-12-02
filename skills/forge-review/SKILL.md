@@ -51,7 +51,7 @@ Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blo
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
      - If `review_iteration >= limits.max_review_iterations` (default `2`):
        - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
+  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`; when `local: true` in `.forge/config.yaml`, stage **only** the fixed code/test files and omit `.forge/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary (including any `STD-*` advisories).
   - Check `state.yaml.auto`:

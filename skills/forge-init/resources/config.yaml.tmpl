@@ -3,6 +3,9 @@ version: 1
 project: "{{PROJECT_NAME}}"
 base_branch: "{{BASE_BRANCH}}"
 
+# Local mode: keep Forge files out of Git (excluded via .git/info/exclude, never staged or committed)
+local: {{LOCAL_MODE}}
+
 # Dialogue & spec language (code & symbols always remain in English)
 user_language: "{{USER_LANGUAGE}}"
 
