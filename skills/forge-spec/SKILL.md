@@ -29,7 +29,7 @@ Create or refine `.forge/changes/<slug>/` and lock down intent before any produc
 ### 1b. Blueprint Domain Attachment (only when `.forge/blueprint/blueprint.md` exists)
 The blueprint is the root of all work (`blueprint > domain > spec > tasks`, see the **Blueprint Rule** in `../forge/references/forge-core.md`).
 - **`feature`**: ask *which domain does this change belong to?* as the first open question of the grill's first round (it counts toward the grill cap), recommending the most probable domain from the `## Domains` table. Options:
-  - **An existing domain** -> `state.yaml.domain: <domain>`. If its status is `todo` or `deferred`, first run the domain loop of [../forge-blueprint/SKILL.md](../forge-blueprint/SKILL.md) for that domain only (mini-grill + spec + approval), without its commit.
+  - **An existing domain** -> `state.yaml.domain: <domain>`. If its status is `todo` or `deferred`, first run the domain loop of [../forge-blueprint/SKILL.md](../forge-blueprint/SKILL.md) for that domain only (a batch of one domain: draft spec + one grill round + approval), without its commit.
   - **A new vertex** -> run [../forge-blueprint/SKILL.md](../forge-blueprint/SKILL.md) `--add-domain <name>` (called mode: no commit), then `state.yaml.domain: <name>`.
   - **No specific domain** (cross-cutting change) -> `domain: none`; the change follows the usual `feature` flow and never edits `.forge/blueprint/`.
 - **Other playbooks**: set `state.yaml.domain` only when the domain is obvious from the touched area; never ask a blocking question (leave `null` otherwise).
