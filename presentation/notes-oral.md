@@ -173,13 +173,13 @@
 
 > « Premier garde-fou, et celui qui évite 80% des bugs : on verrouille l'intention **avant** d'écrire la moindre ligne.
 > 1. `/forge-explore` est 100% lecture seule (`trace` des appelants/contrats + `why` via `git blame`), en citant `fichier:ligne`.
-> 2. `/forge-grill` t'interviewe **une seule question à la fois** — regardez l'exemple à droite : 2 à 4 options, une recommandation appuyée sur le code qu'il vient d'explorer (`export.py:42`). Tu peux juste répondre *"ok"* ou *"applique tes recos"*, et c'est plafonné par playbook.
+> 2. `/forge-grill` te présente d'abord **un brouillon complet**, chaque point sourcé (ta demande, le code, ou une hypothèse), puis pose **au plus 3 questions groupées** dans un seul message — regardez l'exemple à droite : 2 à 4 options, une recommandation appuyée sur le code qu'il vient d'explorer (`export.py:42`). Tu corriges le brouillon ou tu réponds juste *"ok"*, et c'est plafonné en tours par playbook.
 > 3. Les delta specs utilisent une règle bilingue maligne : mots-clés en anglais (`ADDED`, `REQ-*`, `SHALL`, `Given/When/Then`) pour rester propres et parsables, prose en français.
 > 4. Dès que tu dis go à **Gate 1**, l'issue GitHub est créée (si activé), la branche est ouverte et la spec est commitée. »
 
 **Questions probables sur cette slide :**
-1. **« 10 questions sur une feature, c'est pas un peu long ? »**
-   > 10 c'est le **plafond max**, pas un quota à remplir ! Comme `/forge-explore` a déjà lu le code, les ADRs et les specs, l'agent saute tout ce qui est déjà tranché — en pratique c'est souvent 2 à 5 questions. Et à tout moment tu peux dire « applique tes recos ».
+1. **« Ça fait encore beaucoup de questions sur une feature, non ? »**
+   > Au plus 2 tours et 6 questions, et c'est un **plafond**, pas un quota ! Tout le reste est déjà tranché dans le brouillon, visible et corrigeable : l'agent ne demande que ce qui change le périmètre ou la structure. Comme `/forge-explore` a déjà lu le code, les ADRs et les specs, c'est souvent 0 à 3 questions. Et à tout moment tu peux répondre « ok ».
 2. **« Et si je n'utilise pas GitHub (GitLab, Bitbucket, repo local) ? »**
    > Dans `.forge/config.yaml`, `github.enabled` et `github.issues` sont configurables — si c'est `false` (ou si `gh` n'est pas installé/authentifié), Forge ne bloque jamais : il logue `GITHUB-ISSUE: skipped` et continue normalement.
 3. **« Pourquoi garder les mots-clés en anglais dans les specs si on parle en français ? »**

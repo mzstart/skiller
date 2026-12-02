@@ -197,15 +197,15 @@ body.notes-open #help { opacity: 0; }
 <section class="slide light">
   <div class="head">
     <p class="eyebrow">Garde-fou n° 1 · le grill</p>
-    <h2>Il pose des questions, une seule à la fois</h2>
+    <h2>Il propose un brouillon, puis pose l’essentiel</h2>
   </div>
   <div class="split">
     <div class="col">
-      <p class="lede" style="font-size:36px;">Chaque question arrive avec <b>2 à 4 options</b> et <b>une recommandation argumentée</b>, appuyée sur le code qu’il a lu.</p>
-      <p class="soft">Le nombre de questions est plafonné : <b>0</b> pour un quickfix, <b>5 max</b> pour une migration. Au-delà, il applique ses choix par défaut et te les liste pour validation.</p>
+      <p class="lede" style="font-size:36px;">Un <b>brouillon sourcé</b> d’abord, puis <b>3 questions max</b> par tour, chacune avec 2 à 4 options et <b>une recommandation argumentée</b>.</p>
+      <p class="soft">Le nombre de tours est plafonné : <b>0</b> pour un quickfix, <b>2 max</b> pour une feature. Au-delà, il applique ses choix par défaut et te les liste pour validation.</p>
     </div>
     <div class="card rise" style="--i:1; gap:20px;">
-      <p class="tag">Question 2 / 5</p>
+      <p class="tag">Tour 1 · question 2 / 3</p>
       <h3 style="font-size:34px;">Que faire des anciens exports en CSV ?</h3>
       <p class="txt">A · Les garder en lecture seule <b class="hl">← recommandé</b></p>
       <p class="txt">B · Les convertir au nouveau format</p>
@@ -213,7 +213,7 @@ body.notes-open #help { opacity: 0; }
       <p class="txt" style="font-size:24px;">Pourquoi A : 3 scripts les lisent encore (<span class="mono">export.py:42</span>).</p>
     </div>
   </div>
-  <aside class="notes">Premier garde-fou : au lieu de deviner, il demande. Mais pas un questionnaire de 20 questions d’un coup : une seule à la fois, avec sa recommandation et la raison, souvent avec la ligne de code qui justifie. Tu peux juste répondre « ok » si la reco te va. Et c’est plafonné : sur un petit fix, zéro question. L’exemple à droite est inventé pour illustrer.</aside>
+  <aside class="notes">Premier garde-fou : au lieu de deviner, il demande. Mais pas un questionnaire de 20 questions, ni un interrogatoire question après question : il écrit d’abord un brouillon où chaque point dit d’où il vient, puis il ne pose que 3 questions max, groupées, chacune avec sa recommandation et souvent la ligne de code qui justifie. Tu corriges le brouillon, ou tu réponds juste « ok ». Et c’est plafonné : sur un petit fix, zéro question. L’exemple à droite est inventé pour illustrer.</aside>
 </section>
 
 <!-- 8 · Tranches & TDD -->
