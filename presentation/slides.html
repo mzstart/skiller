@@ -1055,7 +1055,7 @@
             </div>
             <div class="hero-flow-item">
               <span class="hero-flow-badge tag violet">GRILL</span>
-              <span>1 question à la fois, reco argumentée</span>
+              <span>brouillon d'abord, ≤ 3 questions groupées</span>
             </div>
             <div class="hero-flow-item">
               <span class="hero-flow-badge tag ember">GATE 1</span>
@@ -1348,7 +1348,7 @@
           <div class="card red-accent rise" style="--i:2;">
             <div class="card-head">
               <h3><code>bugfix</code></h3>
-              <span class="tag red">0–2 questions</span>
+              <span class="tag red">≤ 2 questions</span>
             </div>
             <p><strong>Reproduire avant de coder</strong> → trace cause racine → test rouge minimal → fix minimal + preuve → review rapide.</p>
           </div>
@@ -1356,7 +1356,7 @@
           <div class="card ember-accent rise" style="--i:3;">
             <div class="card-head">
               <h3><code>feature</code></h3>
-              <span class="tag ember">≤ 10 questions</span>
+              <span class="tag ember">≤ 6 questions</span>
             </div>
             <p>Pipeline complet : Explore → Grill → Spec/Design/Slices → Gate 1 → TDD par slice → Dual Review → Gate 2 → Archive → PR.</p>
           </div>
@@ -1410,7 +1410,7 @@
             <div class="pipe-step rise" style="--i:2;">
               <span class="pipe-num">02 · /forge-grill</span>
               <span class="pipe-title">Questionner</span>
-              <span class="pipe-desc">1 question à la fois, reco sourcée, log des décisions.</span>
+              <span class="pipe-desc">Brouillon sourcé, ≤ 3 questions groupées par tour, log des décisions.</span>
             </div>
             <div class="pipe-step rise" style="--i:3;">
               <span class="pipe-num">03 · /forge-spec</span>
@@ -1467,7 +1467,7 @@
 
     <!-- ==================== SLIDE 8 (ENRICHED WITH GRILL MOCK) ==================== -->
     <section class="slide" data-title="Avant de coder : Explore, Grill & Specs"
-      data-notes="<strong>Transition :</strong> Zoomons sur ce qui se passe AVANT la première ligne de code — c'est là qu'on évite 80% des dérapages.<br><br><strong>Montrer la carte du Grill en haut à droite :</strong> Au lieu de balancer un mur de 15 questions ou de deviner dans son coin, /forge-grill pose UNE question à la fois avec sa reco appuyée sur le code qu'il vient d'explorer (ex: export.py:42). Tu peux juste répondre « ok » ou « applique tes recos ». Et en dessous, les specs bilingues : mots-clés en anglais, prose en français.">
+      data-notes="<strong>Transition :</strong> Zoomons sur ce qui se passe AVANT la première ligne de code — c'est là qu'on évite 80% des dérapages.<br><br><strong>Montrer la carte du Grill en haut à droite :</strong> Au lieu de balancer un mur de 15 questions ou de deviner dans son coin, /forge-grill écrit d'abord un brouillon complet (chaque point sourcé : ta demande, le code, ou une hypothèse), puis ne pose que les questions qui changent vraiment la suite : 3 max, groupées dans un seul message, chacune avec sa reco appuyée sur le code (ex: export.py:42). Tu corriges le brouillon ou tu réponds juste « ok ». Et en dessous, les specs bilingues : mots-clés en anglais, prose en français.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Garde-fou n° 1 · Phase amont</span>
         <h2 class="rise" style="--i:1;">Verrouiller l'intention <span class="grad-ember">avant</span> la moindre ligne de code</h2>
@@ -1486,9 +1486,9 @@
             <div class="card violet-accent rise" style="--i:2;">
               <h3>🔥 <code>/forge-grill</code> (interview anti-blabla)</h3>
               <ul class="clean">
-                <li><strong>1 seule question par message</strong>, avec 2–4 options + reco sourcée.</li>
+                <li><strong>Brouillon d'abord</strong>, puis ≤ 3 questions groupées par tour, 2–4 options + reco sourcée.</li>
                 <li>Interdiction de demander ce qui est déjà dans le code.</li>
-                <li>Plafonné par playbook (0 à 10) + joker <em>« applique tes recos »</em>.</li>
+                <li>Plafonné par playbook (0 à 6 questions, 2 tours max) + joker <em>« ok »</em>.</li>
               </ul>
             </div>
 
@@ -1501,7 +1501,7 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="grill-mock rise" style="--i:2;">
               <div class="card-head">
-                <span class="tag violet">Exemple /forge-grill · Question 2 / 5</span>
+                <span class="tag violet">Exemple /forge-grill · Tour 1 · question 2 / 3</span>
                 <span style="font-family:var(--font-mono); font-size:11px; color:var(--dim);">illustratif</span>
               </div>
               <h3 style="font-size:clamp(14.5px, 1.35vw, 17px);">Que faire des anciens exports en CSV ?</h3>
