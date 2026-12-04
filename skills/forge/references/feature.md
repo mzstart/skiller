@@ -6,7 +6,7 @@ Use for new capabilities, multi-slice work, API/schema/UI additions, or ambiguou
 
 1. **Explore & Grill (`../forge-spec/SKILL.md`)**:
    - Perform read-only exploration (`trace` affected modules, `GLOSSARY.md`, existing `.forge/specs/`, relevant `docs/adr/`).
-   - Run the **draft-first grill** (`../forge-grill/SKILL.md`: a complete draft, then at most 3 grouped load-bearing questions per round, each with a recommended answer, max 2 rounds) until scope, edge cases, and non-goals are clear.
+   - Run the **draft-first grill** (`../forge-grill/SKILL.md`, cap `feature` — single source of truth for caps, blind-spot lenses, and adaptive depth) until scope, edge cases, and non-goals are clear.
 2. **Propose & Slice (`../forge-spec/SKILL.md`)**:
    - Create `.forge/changes/<slug>/`:
      - `state.yaml` (`playbook: feature`, `phase: gate1`)
