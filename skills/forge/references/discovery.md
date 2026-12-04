@@ -11,7 +11,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
 ## Phases
 
 1. **Frame (`../forge-grill/SKILL.md`)**:
-   - Grill (cap **3 questions**): the exact question to answer, decision criteria (what would make option A win), constraints, and timebox.
+   - Grill with cap `discovery`: the exact question to answer, decision criteria (what would make option A win), constraints, and timebox.
    - Choose a kebab-case `<slug>` (folder `.forge/changes/<slug>/`, branch `spike/<slug>`).
 2. **🛑 Gate 1 — Framing Approval**:
    - Create `.forge/changes/<slug>/` with:

@@ -10,7 +10,7 @@ Not a refactor (reclassify instead, see `reclassification.md`):
 
 1. **Trace & Invariants (`../forge-spec/SKILL.md`)**:
    - Map the target area read-only with `../forge-explore/SKILL.md`: callers, public contracts (exports, endpoints, events, DB access), side effects, and existing test coverage of the code to restructure.
-   - Grill via `../forge-grill/SKILL.md` (cap **3 questions**): target structure, invariants that must hold, and what is explicitly out of scope.
+   - Grill via `../forge-grill/SKILL.md` (cap `refactor`): target structure, invariants that must hold, and what is explicitly out of scope.
 2. **Design & Atomic Steps (`../forge-spec/SKILL.md`)**:
    - Choose a clean kebab-case `<slug>` (no `refactor-` prefix; folder `.forge/changes/<slug>/`, branch `refactor/<slug>`):
      - `state.yaml` (`playbook: refactor`, `phase: gate1`)

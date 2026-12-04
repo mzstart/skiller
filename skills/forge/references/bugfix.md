@@ -6,7 +6,7 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
 
 1. **Reproduce & Trace (`../forge-spec/SKILL.md` light)**:
    - Inspect failing behavior, logs, and Git history (`git log -S` / `git blame` / `why`) read-only.
-   - **Cap Grill**: Ask **0 to 2 questions max**, only if expected behavior or reproduction steps are ambiguous.
+   - **Cap Grill**: Run `../forge-grill/SKILL.md` with cap `bugfix`, only if expected behavior, edge cases, or reproduction steps are ambiguous.
    - Reproduce the failure first (command, test, or exact repro script).
 2. **Diagnostic & Mini-Spec (`../forge-spec/SKILL.md` light)**:
    - Choose a clean kebab-case `<slug>` (without `fix-` prefix, so the folder is `.forge/changes/<slug>/` and branch is `fix/<slug>`):
