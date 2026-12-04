@@ -30,12 +30,12 @@ Turn a fuzzy request into explicit, high-signal decisions **before** any spec or
      - *Bad*: "Should we handle errors?" -> *Good*: "On upstream 5s timeout: **A. Retry once then fail fast — simple, user retries** · B. Queue async — resilient, adds job state."
      - *Bad*: "Which domain for refunds?" (only `billing` fits) -> *Good*: list `Domain: billing *(assumption)*` in the draft; spend 0 slots.
      - *Bad*: "What about edge cases?" -> *Good*: `[multi]` "Which v1 edge cases block save? A. Concurrent edit — prevents overwrite · B. Empty payload — strict schema · C. Offline draft — adds local sync."
-5. **One round = one message**: the draft (or, from round 2, only what changed) plus grouped questions within the playbook's per-round limit (**4-5 in native structured UI**, **3-4 in plain-text fallback**), ordered so earlier answers prune later ones.
+5. **One round = one message**: the draft (or, from round 2, only what changed) plus grouped questions within the playbook's per-round limit (**up to 4-5 in native structured UI**, **up to 3-4 in plain-text fallback**), ordered so earlier answers prune later ones.
 6. **Structured UI when available.** If the host offers a structured multiple-choice tool (`AskUserQuestion`, `ask_question`), show the draft in the message, then ask the round's questions in **one** call: recommended option first with the marker in `user_language` (e.g. `(Recommandé)`), `multi-select` when additive, each question self-contained (the dialog may hide the draft). Otherwise, list numbered `1.`..`4.` with lettered options `A`/`B`/`C` (marking `[multi]` when multiple picks apply) and invite replies like `1B, 2A+C, 3: <free text>`.
 7. **Quick answers.** Accept `ok` / "go with your recommendations" (apply every default and stop), partial answers (unanswered questions take their recommendation), and direct corrections of the draft.
 8. **Respect caps + adaptive depth (+1 opt-in bonus round).** Stop early when no high-risk tension remains or on `ok`. At the nominal cap:
    - If **no high-risk assumptions remain**, apply defaults, list remaining `Assumptions`, and stop.
-   - If **fragile / high-risk assumptions remain**, name them explicitly in 1-2 lines and let the user choose: accept them as `Assumptions` (`ok`) **or** unlock **at most 1 opt-in bonus round** (max 4 targeted questions, strictly limited to those named blind spots; never open another round). A revision request at a gate is not a grill round.
+   - If **fragile / high-risk assumptions remain** and the playbook allows `(+1)`, name them explicitly in 1-2 lines and let the user choose: accept them as `Assumptions` (`ok`) **or** unlock **at most 1 opt-in bonus round** (max 4 targeted questions, strictly limited to those named blind spots; never open another round). A revision request at a gate is not a grill round.
 9. Dialogue in `user_language` (from `.forge/config.yaml`, else the user's language).
 
 ## Caps & Blind-Spot Lenses per Playbook
@@ -62,8 +62,8 @@ Turn a fuzzy request into explicit, high-signal decisions **before** any spec or
 - Failure mode: … *(assumption — high risk)*
 
 **Open questions**
-1. <trade-off question>? — **A. <choice — gain/cost> (Recommandé: <grounded reason>)** · B. <choice — gain/cost> · C. <choice — gain/cost>
-2. [multi] <additive selection>? — **A. <case — impact> (Recommandé)** · B. <case — impact> · C. <case — impact>
+1. <trade-off question>? — **A. <choice — gain/cost> (recommended: <grounded reason>)** · B. <choice — gain/cost> · C. <choice — gain/cost>
+2. [multi] <additive selection>? — **A. <case — impact> (recommended)** · B. <case — impact> · C. <case — impact>
 
 -> Reply `ok`, `1B, 2A+C`, or correct the draft directly.
 ```
