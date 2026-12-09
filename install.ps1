@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Installs Forge skills on Windows by linking each skills\forge* folder into the agent skill directories.
+  Installs Skiller skills on Windows by linking each skills\skiller* folder into the agent skill directories.
 
 .DESCRIPTION
   Uses directory junctions, which need neither admin rights nor Developer Mode.
@@ -11,7 +11,7 @@
   Also link skills into ~\.gemini\skills (Gemini CLI).
 
 .PARAMETER Uninstall
-  Remove forge* links from the target directories (never touches real folders).
+  Remove skiller* links from the target directories (never touches real folders).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -49,7 +49,7 @@ function Remove-Link([string]$Path) {
   [IO.Directory]::Delete($Path, $false)
 }
 
-$Skills = Get-ChildItem -LiteralPath $SkillsDir -Directory -Filter 'forge*'
+$Skills = Get-ChildItem -LiteralPath $SkillsDir -Directory -Filter 'skiller*'
 
 foreach ($target in $Targets) {
   if ($Uninstall) {

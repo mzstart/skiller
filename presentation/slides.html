@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forge Skills — Présentation</title>
+  <title>Skiller — Présentation</title>
   <style>
     :root {
       --bg: #070a12;
@@ -1029,13 +1029,13 @@
   <main class="deck" id="deck">
 
     <!-- ==================== SLIDE 1 ==================== -->
-    <section class="slide active" data-title="Forge Skills — Intro"
-      data-notes="<strong>Accroche :</strong> Salut tout le monde ! Je voulais vous montrer un projet perso que j'utilise tous les jours avec mes agents de code (Claude Code, Antigravity, Gemini CLI).<br><br><strong>Pitch en 1 phrase :</strong> Forge Skills, c'est un workflow en pur Markdown + Git qui apprend à un agent IA à bosser comme un vrai dev : il réfléchit avant, code par petites tranches testées, et prouve que ça marche avant d'ouvrir une PR. Ça dure ~15 min + une démo live si ça vous chauffe.">
+    <section class="slide active" data-title="Skiller — Intro"
+      data-notes="<strong>Accroche :</strong> Salut tout le monde ! Je voulais vous montrer un projet perso que j'utilise tous les jours avec mes agents de code (Claude Code, Antigravity, Gemini CLI).<br><br><strong>Pitch en 1 phrase :</strong> Skiller, c'est un workflow en pur Markdown + Git qui apprend à un agent IA à bosser comme un vrai dev : il réfléchit avant, code par petites tranches testées, et prouve que ça marche avant d'ouvrir une PR. Ça dure ~15 min + une démo live si ça vous chauffe.">
       <div class="slide-inner">
         <div class="hero-layout">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Workflow Agentique Piloté par les Specs</span>
-            <h1 class="rise" style="--i:1;">Forge <span class="grad-ember">Skills</span></h1>
+            <h1 class="rise" style="--i:1;">Skiller <span class="grad-ember">Skills</span></h1>
             <p class="subtitle rise" style="--i:2;">
               Comment apprendre à un agent IA à bosser comme un <strong>vrai dev</strong> : il réfléchit avant, code en tranches testées, et prouve après.
             </p>
@@ -1048,7 +1048,7 @@
           </div>
 
           <div class="hero-emblem rise" style="--i:2;">
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--amber); margin-bottom:2px;">$ /forge "ajoute le mode hors-ligne"</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--amber); margin-bottom:2px;">$ /skiller "ajoute le mode hors-ligne"</div>
             <div class="hero-flow-item">
               <span class="hero-flow-badge tag sky">EXPLORE</span>
               <span>trace callers &amp; git blame (read-only)</span>
@@ -1076,7 +1076,7 @@
 
     <!-- ==================== SLIDE 2 ==================== -->
     <section class="slide" data-title="Le problème du vibe-coding"
-      data-notes="<strong>Transition :</strong> Avant de parler de Forge, parlons de pourquoi je l'ai construit. Sur un script de 50 lignes, un agent IA c'est bluffant. Sur un vrai projet, on se prend tous les mêmes 4 murs.<br><br><strong>Interaction rapide :</strong> Demandez autour de la table qui a déjà vécu le n°2 — l'agent qui te répond « tous les tests passent ! » alors qu'il les a à peine lancés ou qu'il a changé l'assertion pour faire taire le test.">
+      data-notes="<strong>Transition :</strong> Avant de parler de Skiller, parlons de pourquoi je l'ai construit. Sur un script de 50 lignes, un agent IA c'est bluffant. Sur un vrai projet, on se prend tous les mêmes 4 murs.<br><br><strong>Interaction rapide :</strong> Demandez autour de la table qui a déjà vécu le n°2 — l'agent qui te répond « tous les tests passent ! » alors qu'il les a à peine lancés ou qu'il a changé l'assertion pour faire taire le test.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Le constat</span>
         <h2 class="rise" style="--i:1;">Pourquoi coder avec un agent IA <span class="grad-ember">dérappe</span> vite</h2>
@@ -1120,7 +1120,7 @@
 
     <!-- ==================== SLIDE 3 (NEW MANIFESTO) ==================== -->
     <section class="slide" data-title="L'intuition — Le cadre plutôt que la magie"
-      data-notes="<strong>Moment de respiration :</strong> C'est vraiment le cœur du projet. Les modèles sont déjà très bons. Ce qui manque, c'est ce qu'on impose à n'importe quel dev humain dans une équipe : comprendre avant de coder, écrire ce qu'on va faire, tester, se faire relire.<br><br><strong>Chiffres clés :</strong> Forge, c'est ce cadre-là, pensé pour un agent — 10 skills en Markdown, 6 playbooks selon le poids de la tâche, et 0 serveur à héberger.">
+      data-notes="<strong>Moment de respiration :</strong> C'est vraiment le cœur du projet. Les modèles sont déjà très bons. Ce qui manque, c'est ce qu'on impose à n'importe quel dev humain dans une équipe : comprendre avant de coder, écrire ce qu'on va faire, tester, se faire relire.<br><br><strong>Chiffres clés :</strong> Skiller, c'est ce cadre-là, pensé pour un agent — 10 skills en Markdown, 6 playbooks selon le poids de la tâche, et 0 serveur à héberger.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>L'intuition</span>
 
@@ -1156,10 +1156,10 @@
 
     <!-- ==================== SLIDE 4 (NEW: LES 3 REFERENCES) ==================== -->
     <section class="slide" data-title="Les 3 inspirations : pstack, OpenSpec & Matt Pocock"
-      data-notes="<strong>Transition :</strong> Avant de vous montrer comment Forge fonctionne dans le détail, voici les 3 références dont je me suis inspiré — au cas où vous ne les connaissiez pas toutes.<br><br><strong>En 30 secondes :</strong><br>• <strong>pstack</strong> (créé par poteto) : une approche hyper pragmatique d'agents de code avec des playbooks spécialisés et une règle anti-bluff.<br>• <strong>OpenSpec</strong> : le spec-driven development 100% dans le repo Git, sans outil externe, avec des specs vivantes qui évoluent par deltas.<br>• <strong>Matt Pocock</strong> : des pratiques d'ingénierie IA très orientées qualité produit — clarifier avant de coder, tranches verticales, TDD strict et PRs propres.<br><br>Voyons sur la slide d'après exactement ce que j'ai pris de chacun.">
+      data-notes="<strong>Transition :</strong> Avant de vous montrer comment Skiller fonctionne dans le détail, voici les 3 références dont je me suis inspiré — au cas où vous ne les connaissiez pas toutes.<br><br><strong>En 30 secondes :</strong><br>• <strong>pstack</strong> (créé par poteto) : une approche hyper pragmatique d'agents de code avec des playbooks spécialisés et une règle anti-bluff.<br>• <strong>OpenSpec</strong> : le spec-driven development 100% dans le repo Git, sans outil externe, avec des specs vivantes qui évoluent par deltas.<br>• <strong>Matt Pocock</strong> : des pratiques d'ingénierie IA très orientées qualité produit — clarifier avant de coder, tranches verticales, TDD strict et PRs propres.<br><br>Voyons sur la slide d'après exactement ce que j'ai pris de chacun.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Les 3 références</span>
-        <h2 class="rise" style="--i:1;">Avant Forge : <span class="grad-ember">pstack</span>, <span style="color:var(--sky);">OpenSpec</span> &amp; <span style="color:var(--violet);">Matt Pocock</span></h2>
+        <h2 class="rise" style="--i:1;">Avant Skiller : <span class="grad-ember">pstack</span>, <span style="color:var(--sky);">OpenSpec</span> &amp; <span style="color:var(--violet);">Matt Pocock</span></h2>
         <p class="lead rise" style="--i:2;">Trois courants majeurs de l'<em>agentic engineering</em> — chacun résout un pan différent du problème :</p>
 
         <div class="grid-3">
@@ -1211,12 +1211,12 @@
     </section>
 
     <!-- ==================== SLIDE 5 (CE QU'ON A PRIS DE CHAQUE) ==================== -->
-    <section class="slide" data-title="Ce que Forge prend de chacun"
-      data-notes="<strong>Transition :</strong> Voilà exactement ce que j'ai pioché dans chaque approche pour assembler Forge — rien de superflu.<br><br><strong>Détail :</strong> De pstack : le routeur unique, les playbooks par tâche, le Laziness Protocol, Prove It Works et l'exploration trace/why. D'OpenSpec : les specs vivantes .forge/specs/, les dossiers changes/<slug>/, la traçabilité REQ-* + Given/When/Then, state.yaml et l'archivage. De Matt Pocock : le Grill + Gate 1, les vertical slices, le TDD strict, la double review parallèle, GLOSSARY.md, les ADRs et la PR lisible en 60s. Plus notre 10e skill maison : /forge-retro.">
+    <section class="slide" data-title="Ce que Skiller prend de chacun"
+      data-notes="<strong>Transition :</strong> Voilà exactement ce que j'ai pioché dans chaque approche pour assembler Skiller — rien de superflu.<br><br><strong>Détail :</strong> De pstack : le routeur unique, les playbooks par tâche, le Laziness Protocol, Prove It Works et l'exploration trace/why. D'OpenSpec : les specs vivantes .skiller/specs/, les dossiers changes/<slug>/, la traçabilité REQ-* + Given/When/Then, state.yaml et l'archivage. De Matt Pocock : le Grill + Gate 1, les vertical slices, le TDD strict, la double review parallèle, GLOSSARY.md, les ADRs et la PR lisible en 60s. Plus notre 10e skill maison : /skiller-retro.">
       <div class="slide-inner">
-        <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Assemblage de Forge</span>
-        <h2 class="rise" style="--i:1;">Ce qu'on a <span class="grad-ember">pris de chacun</span> pour construire Forge</h2>
-        <p class="lead rise" style="--i:2;">Chaque brique de Forge a une origine précise — zéro règle gratuite :</p>
+        <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Assemblage de Skiller</span>
+        <h2 class="rise" style="--i:1;">Ce qu'on a <span class="grad-ember">pris de chacun</span> pour construire Skiller</h2>
+        <p class="lead rise" style="--i:2;">Chaque brique de Skiller a une origine précise — zéro règle gratuite :</p>
 
         <div class="grid-3">
           <div class="card ember-accent rise" style="--i:2;">
@@ -1225,7 +1225,7 @@
               <span class="tag ember">Exécution</span>
             </div>
             <ul class="clean">
-              <li>Routeur unique <code>/forge</code> + playbooks par tâche</li>
+              <li>Routeur unique <code>/skiller</code> + playbooks par tâche</li>
               <li><strong>Laziness Protocol</strong> (diff minimal strict)</li>
               <li><strong>Prove It Works</strong> (preuves réelles obligatoires)</li>
               <li>Exploration <code>trace</code> / <code>why</code> (lecture seule)</li>
@@ -1239,8 +1239,8 @@
               <span class="tag sky">Mémoire &amp; Specs</span>
             </div>
             <ul class="clean">
-              <li>Specs vivantes dans <code>.forge/specs/</code></li>
-              <li>Dossiers isolés <code>.forge/changes/&lt;slug&gt;/</code></li>
+              <li>Specs vivantes dans <code>.skiller/specs/</code></li>
+              <li>Dossiers isolés <code>.skiller/changes/&lt;slug&gt;/</code></li>
               <li>Delta specs <code>REQ-*</code> + <code>Given/When/Then</code></li>
               <li>Reprise de session via <code>state.yaml</code></li>
               <li>Cycle de vie <code>sync</code> → <code>archive</code></li>
@@ -1264,14 +1264,14 @@
 
         <div class="callout rise" style="--i:5;">
           <span class="callout-icon">🧠</span>
-          <span><strong>+ L'ajout maison <code>/forge-retro</code> :</strong> après un changement qui a coincé, Forge mine les faits dans <code>evidence.md</code> et propose d'améliorer soit <code>AGENTS.md</code> (projet), soit les skills Forge eux-mêmes — <strong>uniquement avec ton accord</strong>.</span>
+          <span><strong>+ L'ajout maison <code>/skiller-retro</code> :</strong> après un changement qui a coincé, Skiller mine les faits dans <code>evidence.md</code> et propose d'améliorer soit <code>AGENTS.md</code> (projet), soit les skills Skiller eux-mêmes — <strong>uniquement avec ton accord</strong>.</span>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLIDE 5 ==================== -->
     <section class="slide" data-title="Architecture Repo-First & Installation"
-      data-notes="<strong>Transition :</strong> Concrètement, à quoi ça ressemble dans un repo ? Tout vit en texte clair, versionné avec le code.<br><br><strong>Astuce killer pour les potes :</strong> Le Mode Local ! Tu mets .forge/ dans .git/info/exclude : tu profites de tout Forge sur le repo de ta boîte sans rien imposer ni committer à tes collègues. Et sur un projet existant (brownfield), /forge-init ne génère jamais de fausses specs pour tout le legacy — elles poussent incrémentalement.">
+      data-notes="<strong>Transition :</strong> Concrètement, à quoi ça ressemble dans un repo ? Tout vit en texte clair, versionné avec le code.<br><br><strong>Astuce killer pour les potes :</strong> Le Mode Local ! Tu mets .skiller/ dans .git/info/exclude : tu profites de tout Skiller sur le repo de ta boîte sans rien imposer ni committer à tes collègues. Et sur un projet existant (brownfield), /skiller-init ne génère jamais de fausses specs pour tout le legacy — elles poussent incrémentalement.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Sous le capot</span>
         <h2 class="rise" style="--i:1;">Tout vit dans le repo, <span class="grad-ember">multi-outils</span>, en texte clair</h2>
@@ -1280,14 +1280,14 @@
           <div class="terminal rise" style="--i:2;">
             <div class="terminal-bar">
               <div class="terminal-dots"><span></span><span></span><span></span></div>
-              <span>Structure créée par /forge-init</span>
+              <span>Structure créée par /skiller-init</span>
             </div>
             <pre><span class="c-sky">&lt;mon-projet&gt;/</span>
-├── <span class="c-ember">AGENTS.md</span>              <span class="c-dim"># Règles projet + pointeur Forge</span>
+├── <span class="c-ember">AGENTS.md</span>              <span class="c-dim"># Règles projet + pointeur Skiller</span>
 ├── <span class="c-ember">CLAUDE.md</span>              <span class="c-dim"># Bridge "@AGENTS.md" pour Claude Code</span>
 ├── <span class="c-amber">GLOSSARY.md</span>            <span class="c-dim"># Termes métier → identifiants code</span>
 ├── docs/adr/              <span class="c-dim"># Architecture Decision Records</span>
-└── <span class="c-green">.forge/</span>
+└── <span class="c-green">.skiller/</span>
     ├── config.yaml        <span class="c-dim"># base_branch, langue, cmds test/lint/build</span>
     ├── specs/             <span class="c-dim"># Specs vivantes (source de vérité)</span>
     ├── changes/&lt;slug&gt;/    <span class="c-dim"># Travail en cours isolé</span>
@@ -1317,12 +1317,12 @@
                 <h3>Mode Local (furtif en équipe)</h3>
                 <span class="tag ember">Astuce</span>
               </div>
-              <p>Ajoute <code>.forge/</code> dans <code>.git/info/exclude</code> : tu profites de tout le workflow chez toi, tes collègues ne voient que du code propre.</p>
+              <p>Ajoute <code>.skiller/</code> dans <code>.git/info/exclude</code> : tu profites de tout le workflow chez toi, tes collègues ne voient que du code propre.</p>
             </div>
 
             <div class="card green-accent rise" style="--i:5;">
               <h3>Règle Brownfield + Init vérifié</h3>
-              <p><code>/forge-init</code> ne spécule <strong>jamais</strong> les specs du legacy (elles poussent au fil des tickets) et vérifie que tes commandes de test tournent vraiment (anti-pass vide).</p>
+              <p><code>/skiller-init</code> ne spécule <strong>jamais</strong> les specs du legacy (elles poussent au fil des tickets) et vérifie que tes commandes de test tournent vraiment (anti-pass vide).</p>
             </div>
           </div>
         </div>
@@ -1330,11 +1330,11 @@
     </section>
 
     <!-- ==================== SLIDE 6 ==================== -->
-    <section class="slide" data-title="Le routeur /forge & les 6 Playbooks"
-      data-notes="<strong>Transition :</strong> Pas besoin de retenir 10 commandes : tu tapes juste /forge + ta demande en langage naturel — ou /forge tout seul pour reprendre pile où tu t'étais arrêté grâce à state.yaml.<br><br><strong>À souligner :</strong> Un petit fix ne mérite pas la même cérémonie qu'une grosse feature ! Et si le routeur s'est trompé (ton quickfix touche finalement 5 fichiers ou change une API), Forge stoppe et promeut automatiquement sans perdre ton diff.">
+    <section class="slide" data-title="Le routeur /skiller & les 6 Playbooks"
+      data-notes="<strong>Transition :</strong> Pas besoin de retenir 10 commandes : tu tapes juste /skiller + ta demande en langage naturel — ou /skiller tout seul pour reprendre pile où tu t'étais arrêté grâce à state.yaml.<br><br><strong>À souligner :</strong> Un petit fix ne mérite pas la même cérémonie qu'une grosse feature ! Et si le routeur s'est trompé (ton quickfix touche finalement 5 fichiers ou change une API), Skiller stoppe et promeut automatiquement sans perdre ton diff.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Un seul point d'entrée</span>
-        <h2 class="rise" style="--i:1;">Tu tapes <code>/forge</code>, il choisit le <span class="grad-ember">bon playbook</span></h2>
+        <h2 class="rise" style="--i:1;">Tu tapes <code>/skiller</code>, il choisit le <span class="grad-ember">bon playbook</span></h2>
 
         <div class="grid-3">
           <div class="card green-accent rise" style="--i:1;">
@@ -1388,7 +1388,7 @@
 
         <div class="callout sky rise" style="--i:7;">
           <span class="callout-icon">🔀</span>
-          <span><strong>Reclassification dynamique :</strong> si un <code>quickfix</code> déborde ou qu'un <code>refactor</code> oblige à changer une assertion, Forge <strong>stoppe et promeut</strong> vers le bon playbook en gardant ton diff (<code>promoted_from</code>). Et <code>/forge</code> seul reprend via <code>state.yaml</code>.</span>
+          <span><strong>Reclassification dynamique :</strong> si un <code>quickfix</code> déborde ou qu'un <code>refactor</code> oblige à changer une assertion, Skiller <strong>stoppe et promeut</strong> vers le bon playbook en gardant ton diff (<code>promoted_from</code>). Et <code>/skiller</code> seul reprend via <code>state.yaml</code>.</span>
         </div>
       </div>
     </section>
@@ -1403,17 +1403,17 @@
         <div class="pipeline-wrap">
           <div class="pipeline-row">
             <div class="pipe-step rise" style="--i:1;">
-              <span class="pipe-num">01 · /forge-explore</span>
+              <span class="pipe-num">01 · /skiller-explore</span>
               <span class="pipe-title">Explorer (RO)</span>
               <span class="pipe-desc"><code>trace</code> appelants/contrats &amp; <code>why</code> (git blame). Zéro edit.</span>
             </div>
             <div class="pipe-step rise" style="--i:2;">
-              <span class="pipe-num">02 · /forge-grill</span>
+              <span class="pipe-num">02 · /skiller-grill</span>
               <span class="pipe-title">Questionner</span>
               <span class="pipe-desc">Brouillon sourcé, ≤ 3 questions groupées par tour, log des décisions.</span>
             </div>
             <div class="pipe-step rise" style="--i:3;">
-              <span class="pipe-num">03 · /forge-spec</span>
+              <span class="pipe-num">03 · /skiller-spec</span>
               <span class="pipe-title">Spécifier</span>
               <span class="pipe-desc"><code>proposal</code>, delta <code>REQ-*</code>, <code>design</code>, <code>SLICE-01..NN</code>.</span>
             </div>
@@ -1423,7 +1423,7 @@
               <span class="pipe-desc">Tu valides le plan → issue GitHub + branche <code>feat/&lt;slug&gt;</code>.</span>
             </div>
             <div class="pipe-step rise" style="--i:5;">
-              <span class="pipe-num">05 · /forge-build</span>
+              <span class="pipe-num">05 · /skiller-build</span>
               <span class="pipe-title">Construire</span>
               <span class="pipe-desc">Subagent frais / slice + TDD + vérif coordo + 1 commit.</span>
             </div>
@@ -1431,7 +1431,7 @@
 
           <div class="pipeline-row">
             <div class="pipe-step rise" style="--i:6;">
-              <span class="pipe-num">06 · /forge-review</span>
+              <span class="pipe-num">06 · /skiller-review</span>
               <span class="pipe-title">Relire (×2)</span>
               <span class="pipe-desc">2 reviewers RO parallèles : Spec vs Code (max 2 tours).</span>
             </div>
@@ -1441,17 +1441,17 @@
               <span class="pipe-desc">Matrice de traçabilité + <code>evidence.md</code>. Skippable via <code>--auto</code>.</span>
             </div>
             <div class="pipe-step rise" style="--i:8;">
-              <span class="pipe-num">08 · /forge-archive</span>
+              <span class="pipe-num">08 · /skiller-archive</span>
               <span class="pipe-title">Archiver</span>
-              <span class="pipe-desc">Merge base, sync <code>.forge/specs/</code>, <code>git mv</code> vers <code>archive/</code>.</span>
+              <span class="pipe-desc">Merge base, sync <code>.skiller/specs/</code>, <code>git mv</code> vers <code>archive/</code>.</span>
             </div>
             <div class="pipe-step rise" style="--i:9;">
-              <span class="pipe-num">09 · /forge-pr</span>
+              <span class="pipe-num">09 · /skiller-pr</span>
               <span class="pipe-title">Livrer la PR</span>
               <span class="pipe-desc">PR lisible en &lt; 60s + preuves réelles + <code>Closes #N</code>.</span>
             </div>
             <div class="pipe-step rise" style="--i:10; border-style:dashed;">
-              <span class="pipe-num">10 · /forge-retro</span>
+              <span class="pipe-num">10 · /skiller-retro</span>
               <span class="pipe-title">Améliorer</span>
               <span class="pipe-desc">Optionnel : mine les frictions → diffs <code>AGENTS.md</code> ou skills.</span>
             </div>
@@ -1467,7 +1467,7 @@
 
     <!-- ==================== SLIDE 8 (ENRICHED WITH GRILL MOCK) ==================== -->
     <section class="slide" data-title="Avant de coder : Explore, Grill & Specs"
-      data-notes="<strong>Transition :</strong> Zoomons sur ce qui se passe AVANT la première ligne de code — c'est là qu'on évite 80% des dérapages.<br><br><strong>Montrer la carte du Grill en haut à droite :</strong> Au lieu de balancer un mur de 15 questions ou de deviner dans son coin, /forge-grill écrit d'abord un brouillon complet (chaque point sourcé : ta demande, le code, ou une hypothèse), puis ne pose que les questions qui changent vraiment la suite : 3 max, groupées dans un seul message, chacune avec sa reco appuyée sur le code (ex: export.py:42). Tu corriges le brouillon ou tu réponds juste « ok ». Et en dessous, les specs bilingues : mots-clés en anglais, prose en français.">
+      data-notes="<strong>Transition :</strong> Zoomons sur ce qui se passe AVANT la première ligne de code — c'est là qu'on évite 80% des dérapages.<br><br><strong>Montrer la carte du Grill en haut à droite :</strong> Au lieu de balancer un mur de 15 questions ou de deviner dans son coin, /skiller-grill écrit d'abord un brouillon complet (chaque point sourcé : ta demande, le code, ou une hypothèse), puis ne pose que les questions qui changent vraiment la suite : 3 max, groupées dans un seul message, chacune avec sa reco appuyée sur le code (ex: export.py:42). Tu corriges le brouillon ou tu réponds juste « ok ». Et en dessous, les specs bilingues : mots-clés en anglais, prose en français.">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Garde-fou n° 1 · Phase amont</span>
         <h2 class="rise" style="--i:1;">Verrouiller l'intention <span class="grad-ember">avant</span> la moindre ligne de code</h2>
@@ -1475,7 +1475,7 @@
         <div class="grid-2-right">
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="card sky-accent rise" style="--i:1;">
-              <h3>🔍 <code>/forge-explore</code> (100% lecture seule)</h3>
+              <h3>🔍 <code>/skiller-explore</code> (100% lecture seule)</h3>
               <ul class="clean">
                 <li><strong><code>trace</code></strong> : points d'entrée, appelants, effets de bord, couverture de tests.</li>
                 <li><strong><code>why</code></strong> : <code>git log -S</code> et <code>git blame</code> pour l'intention historique.</li>
@@ -1484,7 +1484,7 @@
             </div>
 
             <div class="card violet-accent rise" style="--i:2;">
-              <h3>🔥 <code>/forge-grill</code> (interview anti-blabla)</h3>
+              <h3>🔥 <code>/skiller-grill</code> (interview anti-blabla)</h3>
               <ul class="clean">
                 <li><strong>Brouillon d'abord</strong>, puis ≤ 3 questions groupées par tour, 2–4 options + reco sourcée.</li>
                 <li>Interdiction de demander ce qui est déjà dans le code.</li>
@@ -1494,14 +1494,14 @@
 
             <div class="card ember-accent rise" style="--i:3;">
               <h3>🛑 Gate 1 → Issue GitHub &amp; Branche</h3>
-              <p>À l'approbation : issue GitHub créée automatiquement (si activé), check arbre Git propre, branche dédiée et commit <code>docs(forge): spec &lt;slug&gt;</code>.</p>
+              <p>À l'approbation : issue GitHub créée automatiquement (si activé), check arbre Git propre, branche dédiée et commit <code>docs(skiller): spec &lt;slug&gt;</code>.</p>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="grill-mock rise" style="--i:2;">
               <div class="card-head">
-                <span class="tag violet">Exemple /forge-grill · Tour 1 · question 2 / 3</span>
+                <span class="tag violet">Exemple /skiller-grill · Tour 1 · question 2 / 3</span>
                 <span style="font-family:var(--font-mono); font-size:11px; color:var(--dim);">illustratif</span>
               </div>
               <h3 style="font-size:clamp(14.5px, 1.35vw, 17px);">Que faire des anciens exports en CSV ?</h3>
@@ -1536,9 +1536,9 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
 
     <!-- ==================== SLIDE 9 ==================== -->
     <section class="slide" data-title="Build : Vertical Slices, Subagents & TDD"
-      data-notes="<strong>Transition :</strong> Une fois Gate 1 validé, comment Forge code ? Pas en un bloc géant de 1500 lignes, mais tranche verticale par tranche verticale.<br><br><strong>Ce qui bluffe les devs :</strong> Chaque slice tourne dans un SUBAGENT TOUT NEUF avec uniquement son Slice Brief (objectif, REQ, interfaces, Allowed Files). Zéro pollution de contexte ! Et côté TDD, 4 modes adaptés au terrain : notamment le vacuity check (on casse volontairement une valeur pour prouver que le test peut échouer) et l'assertion freeze en refactor.">
+      data-notes="<strong>Transition :</strong> Une fois Gate 1 validé, comment Skiller code ? Pas en un bloc géant de 1500 lignes, mais tranche verticale par tranche verticale.<br><br><strong>Ce qui bluffe les devs :</strong> Chaque slice tourne dans un SUBAGENT TOUT NEUF avec uniquement son Slice Brief (objectif, REQ, interfaces, Allowed Files). Zéro pollution de contexte ! Et côté TDD, 4 modes adaptés au terrain : notamment le vacuity check (on casse volontairement une valeur pour prouver que le test peut échouer) et l'assertion freeze en refactor.">
       <div class="slide-inner">
-        <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Garde-fou n° 2 · /forge-build</span>
+        <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Garde-fou n° 2 · /skiller-build</span>
         <h2 class="rise" style="--i:1;">Petites tranches, <span class="grad-ember">subagents frais</span> &amp; TDD réaliste</h2>
 
         <div class="grid-2">
@@ -1655,31 +1655,31 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
           <div class="card sky-accent rise" style="--i:1;">
             <div class="card-head">
               <h3>⚖️ Deux relecteurs, deux questions</h3>
-              <span class="tag sky">/forge-review</span>
+              <span class="tag sky">/skiller-review</span>
             </div>
             <ul class="clean">
               <li><strong>Reviewer A — « A-t-on fait ce qui était demandé ? »</strong> : matrice <code>REQ-*</code> → test → <code>evidence.md</code> (ou invariants pour <code>refactor</code>).</li>
               <li><strong>Reviewer B — « Est-ce que c'est bien fait ? »</strong> : respect de <code>design.md</code>, <code>GLOSSARY.md</code>, code mort, zèle, edge cases.</li>
-              <li><strong>En parallèle, lecture seule</strong> + mode <code>--drift</code> pour détecter toute dérive entre <code>.forge/specs/</code> et le code réel.</li>
+              <li><strong>En parallèle, lecture seule</strong> + mode <code>--drift</code> pour détecter toute dérive entre <code>.skiller/specs/</code> et le code réel.</li>
             </ul>
           </div>
 
           <div class="card green-accent rise" style="--i:2;">
             <div class="card-head">
               <h3>📦 Archive AVANT la PR</h3>
-              <span class="tag green">/forge-archive</span>
+              <span class="tag green">/skiller-archive</span>
             </div>
             <ul class="clean">
               <li><code>git merge &lt;base_branch&gt;</code> (jamais rebase silencieux) + stop sur conflit + vérif <code>POST-SYNC</code>.</li>
               <li>Détection de collisions d'IDs <code>REQ-*</code> entre branches concurrentes.</li>
-              <li>Fusion des delta specs dans <code>.forge/specs/</code> + <code>git mv</code> vers <code>.forge/archive/</code> → <strong>code + doc à jour dans la même PR !</strong></li>
+              <li>Fusion des delta specs dans <code>.skiller/specs/</code> + <code>git mv</code> vers <code>.skiller/archive/</code> → <strong>code + doc à jour dans la même PR !</strong></li>
             </ul>
           </div>
 
           <div class="card ember-accent rise" style="--i:3;">
             <div class="card-head">
               <h3>🚀 Pull Request lisible en 60 secondes</h3>
-              <span class="tag ember">/forge-pr</span>
+              <span class="tag ember">/skiller-pr</span>
             </div>
             <p>Titre aligné sur la convention du repo, 2–4 bullets Why/What, slices &amp; <code>REQ-*</code>, commandes réelles de <code>evidence.md</code>, où regarder d'abord, et <code>Closes #N</code>.</p>
           </div>
@@ -1687,9 +1687,9 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
           <div class="card violet-accent rise" style="--i:4;">
             <div class="card-head">
               <h3>🧠 Rétrospective pilotée par les faits</h3>
-              <span class="tag violet">/forge-retro</span>
+              <span class="tag violet">/skiller-retro</span>
             </div>
-            <p>Mine les frictions réelles (retries, tours de review, promos) et sépare les diffs proposés : <strong>règles projet</strong> (<code>AGENTS.md</code>) vs <strong>améliorations universelles</strong> des skills Forge.</p>
+            <p>Mine les frictions réelles (retries, tours de review, promos) et sépare les diffs proposés : <strong>règles projet</strong> (<code>AGENTS.md</code>) vs <strong>améliorations universelles</strong> des skills Skiller.</p>
           </div>
         </div>
       </div>
@@ -1697,7 +1697,7 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
 
     <!-- ==================== SLIDE 12 (ENRICHED WITH REAL RETRO STORY + WORLDMAP) ==================== -->
     <section class="slide" data-title="Retour d'expérience & Dogfooding"
-      data-notes="<strong>Transition :</strong> Est-ce que ça tourne en vrai ? Oui — et j'ai même un exemple réel de Forge qui s'est amélioré lui-même !<br><br><strong>L'anecdote vraie (à raconter) :</strong> Sur mon projet compagnon forge-worldmap, lors d'une review, Reviewer A a rejeté une slice parce que l'agent avait écrit &lt;yaml assertion&gt; au lieu de la vraie commande dans evidence.md. Ensuite j'ai lancé /forge-retro : il a analysé cet échec, et m'a proposé 2 diffs directement dans le repo forge-skills (commit 5731818) pour interdire définitivement les placeholders !<br><br><strong>Transition démo :</strong> Et forge-worldmap, c'est aussi une carte du monde 3D interactive (12 scénarios, 8 vaisseaux-agents) qui visualise Forge en action. Note honnête si on la lance : elle modélise les 4 playbooks V1 (refactor &amp; discovery sont dans forge-skills mais pas encore sur la carte 3D).">
+      data-notes="<strong>Transition :</strong> Est-ce que ça tourne en vrai ? Oui — et j'ai même un exemple réel de Skiller qui s'est amélioré lui-même !<br><br><strong>L'anecdote vraie (à raconter) :</strong> Sur mon projet compagnon skiller-worldmap, lors d'une review, Reviewer A a rejeté une slice parce que l'agent avait écrit &lt;yaml assertion&gt; au lieu de la vraie commande dans evidence.md. Ensuite j'ai lancé /skiller-retro : il a analysé cet échec, et m'a proposé 2 diffs directement dans le repo skiller (commit 5731818) pour interdire définitivement les placeholders !<br><br><strong>Transition démo :</strong> Et skiller-worldmap, c'est aussi une carte du monde 3D interactive (12 scénarios, 8 vaisseaux-agents) qui visualise Skiller en action. Note honnête si on la lance : elle modélise les 4 playbooks V1 (refactor &amp; discovery sont dans skiller mais pas encore sur la carte 3D).">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>Sur le terrain</span>
         <h2 class="rise" style="--i:1;">Durci par la pratique &amp; <span class="grad-ember">dogfooding</span> réel</h2>
@@ -1713,7 +1713,7 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
           </div>
           <div class="stat rise" style="--i:3;">
             <div class="stat-val" style="color:var(--green);">12</div>
-            <div class="stat-label">Scénarios Forge simulés en 3D</div>
+            <div class="stat-label">Scénarios Skiller simulés en 3D</div>
           </div>
           <div class="stat rise" style="--i:4;">
             <div class="stat-val" style="color:var(--violet);">8</div>
@@ -1724,25 +1724,25 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
         <div class="grid-2">
           <div class="card violet-accent rise" style="--i:3;">
             <div class="card-head">
-              <h3>Cas vécu : <code>/forge-retro</code> patche Forge</h3>
+              <h3>Cas vécu : <code>/skiller-retro</code> patche Skiller</h3>
               <span class="tag violet">Boucle réelle</span>
             </div>
             <ul class="clean">
-              <li><strong>Fait observé</strong> sur <code>forge-worldmap</code> : Reviewer A rejette <code>SLICE-01</code> car l'agent avait abrégé une commande en <code>&lt;yaml assertion&gt;</code> dans <code>evidence.md</code>.</li>
-              <li><strong>Action <code>/forge-retro</code></strong> : mine <code>REVIEW-1 → REVIEW-2</code> et propose 2 diffs dans <code>forge-core.md</code> + <code>forge-build/SKILL.md</code>.</li>
-              <li><strong>Résultat</strong> : commit <code>5731818</code> dans <code>forge-skills</code> → commandes verbatim désormais obligatoires partout.</li>
+              <li><strong>Fait observé</strong> sur <code>skiller-worldmap</code> : Reviewer A rejette <code>SLICE-01</code> car l'agent avait abrégé une commande en <code>&lt;yaml assertion&gt;</code> dans <code>evidence.md</code>.</li>
+              <li><strong>Action <code>/skiller-retro</code></strong> : mine <code>REVIEW-1 → REVIEW-2</code> et propose 2 diffs dans <code>skiller-core.md</code> + <code>skiller-build/SKILL.md</code>.</li>
+              <li><strong>Résultat</strong> : commit <code>5731818</code> dans <code>skiller</code> → commandes verbatim désormais obligatoires partout.</li>
             </ul>
           </div>
 
           <div class="card highlight rise" style="--i:4;">
             <div class="card-head">
-              <h3>Démo live : <code>forge-worldmap</code> 🌍</h3>
+              <h3>Démo live : <code>skiller-worldmap</code> 🌍</h3>
               <span class="tag ember">Three.js · React</span>
             </div>
-            <p>Holomap planétaire 3D construite <strong>avec Forge</strong> pour explorer visuellement les étapes, les Gates interactives, les escalations 3/3, les promotions et les artefacts <code>.forge/</code> en direct.</p>
+            <p>Holomap planétaire 3D construite <strong>avec Skiller</strong> pour explorer visuellement les étapes, les Gates interactives, les escalations 3/3, les promotions et les artefacts <code>.skiller/</code> en direct.</p>
             <div class="terminal" style="margin-top:4px;">
               <pre style="padding:9px 13px;"><span class="c-dim"># 5 archives complètes avec state.yaml, evidence &amp; retro :</span>
-<span class="c-green">✓</span> forge-worldmap · planetary-holomap-3d
+<span class="c-green">✓</span> skiller-worldmap · planetary-holomap-3d
 <span class="c-green">✓</span> scenario-clarity-actor-identity · spatial-holo-hud
 <span class="c-green">✓</span> retro-link-archived-issues <span class="c-amber">(+ retro.md → 5731818)</span></pre>
             </div>
@@ -1753,10 +1753,10 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
 
     <!-- ==================== SLIDE 13 ==================== -->
     <section class="slide" data-title="Essayer en 30 secondes & Q&A"
-      data-notes="<strong>Conclusion :</strong> Pour résumer : moins de magie, plus de méthode — l'IA code, et toi tu gardes la main. Si vous voulez tester sur un projet perso ou discrètement au taf avec le mode local, ça prend 30 secondes.<br><br><strong>Ouverture Q&A :</strong> Des questions ? Et si ça vous dit, je vous lance la Worldmap 3D en live ou on ouvre un vrai dossier .forge/archive/ !">
+      data-notes="<strong>Conclusion :</strong> Pour résumer : moins de magie, plus de méthode — l'IA code, et toi tu gardes la main. Si vous voulez tester sur un projet perso ou discrètement au taf avec le mode local, ça prend 30 secondes.<br><br><strong>Ouverture Q&A :</strong> Des questions ? Et si ça vous dit, je vous lance la Worldmap 3D en live ou on ouvre un vrai dossier .skiller/archive/ !">
       <div class="slide-inner">
         <span class="eyebrow rise" style="--i:0;"><span class="dot"></span>À vous de jouer</span>
-        <h2 class="rise" style="--i:1;">Tester Forge chez vous en <span class="grad-ember">30 secondes</span></h2>
+        <h2 class="rise" style="--i:1;">Tester Skiller chez vous en <span class="grad-ember">30 secondes</span></h2>
 
         <div class="grid-2-wide">
           <div class="terminal rise" style="--i:2;">
@@ -1765,18 +1765,18 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
               <span>Quickstart</span>
             </div>
             <pre><span class="c-dim"># 1. Installer les symlinks (Claude Code, Antigravity, Gemini CLI)</span>
-<span class="c-ember">$</span> git clone &lt;repo&gt; forge-skills &amp;&amp; cd forge-skills
+<span class="c-ember">$</span> git clone &lt;repo&gt; skiller &amp;&amp; cd skiller
 <span class="c-ember">$</span> ./install.sh
 
 <span class="c-dim"># 2. Dans n'importe quel projet existant ou neuf</span>
-<span class="c-sky">/forge-init</span>
+<span class="c-sky">/skiller-init</span>
 
 <span class="c-dim"># 3. Lancer une tâche (le routeur choisit le bon playbook)</span>
-<span class="c-green">/forge</span> "ajoute le filtre par date sur l'export CSV"
-<span class="c-green">/forge --auto</span> "corrige le crash quand le header est vide"
+<span class="c-green">/skiller</span> "ajoute le filtre par date sur l'export CSV"
+<span class="c-green">/skiller --auto</span> "corrige le crash quand le header est vide"
 
 <span class="c-dim"># 4. Reprendre le lendemain sans rien ré-expliquer</span>
-<span class="c-amber">/forge</span></pre>
+<span class="c-amber">/skiller</span></pre>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
@@ -1785,14 +1785,14 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
               <ul class="clean">
                 <li><strong>Intention verrouillée avant de coder</strong> (Explore + Grill + Gate 1).</li>
                 <li><strong>Preuves réelles obligatoires</strong> (TDD adapté + <code>evidence.md</code> vérifié).</li>
-                <li><strong>Specs vivantes &amp; apprentissage continu</strong> (Archive dans la PR + <code>--drift</code> + <code>/forge-retro</code>).</li>
+                <li><strong>Specs vivantes &amp; apprentissage continu</strong> (Archive dans la PR + <code>--drift</code> + <code>/skiller-retro</code>).</li>
               </ul>
             </div>
 
             <div class="card rise" style="--i:4; text-align:center; padding:22px;">
               <h2 style="font-size:clamp(21px, 2.4vw, 30px);">Questions &amp; Démo live ? 🔥</h2>
               <p style="margin-top:6px; color:#cbd5e1;"><strong>Moins de magie, plus de méthode</strong> : l'IA code, et toi tu gardes la main.</p>
-              <p style="margin-top:4px; font-size:13px;">On lance la <strong>Worldmap 3D</strong> ou on inspecte une vraie archive <code>.forge/</code> ?</p>
+              <p style="margin-top:4px; font-size:13px;">On lance la <strong>Worldmap 3D</strong> ou on inspecte une vraie archive <code>.skiller/</code> ?</p>
             </div>
           </div>
         </div>
@@ -1826,7 +1826,7 @@ Le client <span class="c-amber">SHALL</span> persister les mutations en attente.
   <footer class="hud">
     <div class="hud-brand">
       <span style="color:var(--ember);">🔥</span>
-      <span>FORGE SKILLS</span>
+      <span>SKILLER</span>
       <span style="color:var(--dim); font-weight:400;">· ←/→ naviguer · S/N notes · G plan · F plein écran</span>
     </div>
     <div class="hud-controls">

@@ -24,7 +24,7 @@ for arg in "$@"; do
     -h|--help)
       echo "Usage: $0 [--gemini-cli] [--uninstall]"
       echo "  --gemini-cli  Also symlink skills into ~/.gemini/skills"
-      echo "  --uninstall   Remove forge* symlinks from target directories"
+      echo "  --uninstall   Remove skiller* symlinks from target directories"
       exit 0
       ;;
     *)
@@ -41,7 +41,7 @@ fi
 for target in "${TARGETS[@]}"; do
   if [[ "$UNINSTALL" == true ]]; then
     if [[ -d "$target" ]]; then
-      for skill_path in "${SKILLS_DIR}"/forge*; do
+      for skill_path in "${SKILLS_DIR}"/skiller*; do
         skill_name="$(basename "$skill_path")"
         dest="${target}/${skill_name}"
         if [[ -L "$dest" ]]; then
@@ -54,7 +54,7 @@ for target in "${TARGETS[@]}"; do
   fi
 
   mkdir -p "$target"
-  for skill_path in "${SKILLS_DIR}"/forge*; do
+  for skill_path in "${SKILLS_DIR}"/skiller*; do
     [[ -d "$skill_path" ]] || continue
     skill_name="$(basename "$skill_path")"
     dest="${target}/${skill_name}"
