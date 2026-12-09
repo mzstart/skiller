@@ -12,10 +12,10 @@ description: >-
 
 Implement `.skiller/changes/<slug>/tasks.md` slice by slice under strict verification and bounded retry rules.
 
-## Preconditions (Hard Checks)
+## Preconditions
 1. **Resolve active change** using `../skiller/references/skiller-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
 2. Read `.skiller/changes/<slug>/state.yaml`.
-3. Verify `gates.gate1_approved == true`. If false, **STOP** and instruct the user to approve Gate 1 via `../skiller-spec/SKILL.md` (or `/skiller-spec`).
+3. Verify `gates.gate1_approved == true`. If false, stop here: building without an approved Gate 1 means building an unapproved spec. Instruct the user to approve Gate 1 via `../skiller-spec/SKILL.md` (or `/skiller-spec`).
 4. Verify current Git branch matches `state.yaml` (`branch`) and is **not** `base_branch` from `.skiller/config.yaml`.
 
 ## Execution Loop (Sequential Vertical Slices)
@@ -28,8 +28,8 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
    - Check `state.yaml`:
      - If `current_slice != <SLICE-XX>`: set `phase: build`, `current_slice: <SLICE-XX>`, `slice_attempts: 0`, `updated_at`.
      - If resuming the **same** `current_slice`: **preserve** existing `slice_attempts` (only reset to `0` if the user explicitly asked to retry after an escalation).
-   - If `slice_attempts >= limits.max_slice_attempts` (default `3`), **STOP** and ask the user how to proceed before retrying.
-   - Construct the slice brief using [slice-brief.md.tmpl](./resources/slice-brief.md.tmpl) containing **only** what the fresh worker needs (slice goal, covered `REQ-*` + `Given/When/Then` scenarios, `design.md` interfaces, `Allowed Files`, `config.yaml` commands, TDD mode / escape hatch, Laziness Protocol, and `{{CODEBASE_STANDARDS_PATH}}` set to the absolute path of [../skiller/references/codebase-standards.md](../skiller/references/codebase-standards.md) resolved from this skill's directory). If the worker cannot read files outside the project workspace, the coordinator pastes the `MUST`/`AVOID` rules whose **Applied at** includes `review` from that file into the brief instead (at runtime only, never into skill files).
+   - If `slice_attempts >= limits.max_slice_attempts` (default `3`), ask the user how to proceed before retrying: repeated failures usually mean the slice or the spec is wrong, not the code.
+   - Construct the slice brief using [slice-brief.md.tmpl](./resources/slice-brief.md.tmpl) containing just what the fresh worker needs (extra context dilutes its focus) (slice goal, covered `REQ-*` + `Given/When/Then` scenarios, `design.md` interfaces, `Allowed Files`, `config.yaml` commands, TDD mode / escape hatch, Laziness Protocol, and `{{CODEBASE_STANDARDS_PATH}}` set to the absolute path of [../skiller/references/codebase-standards.md](../skiller/references/codebase-standards.md) resolved from this skill's directory). If the worker cannot read files outside the project workspace, the coordinator pastes the `MUST`/`AVOID` rules whose **Applied at** includes `review` from that file into the brief instead (at runtime only, never into skill files).
 
 2. **Execute Slice (Fresh Subagent or Degraded Sequential Fallback)**:
    - **If subagents are available**: invoke a fresh coding subagent with the Slice Brief.
@@ -46,13 +46,13 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
    - **On `FAIL`**:
      - Increment `slice_attempts` in `state.yaml` and update `updated_at`.
      - If `slice_attempts >= limits.max_slice_attempts` (default `3`):
-       - **STOP immediately**. Summarize what failed across the attempts with exact observed error output (now audited in `evidence.md`), and ask the user how to proceed.
+       - Stop and hand over to the user, since another blind retry would burn budget without new information. Summarize what failed across the attempts with exact observed error output (now audited in `evidence.md`), and ask the user how to proceed.
      - If `slice_attempts < max`: diagnose root cause from the observed failure output and retry via Step 2 with a fresh slice subagent (or sequential fallback) passing the exact failure context in the brief (do not repeat the exact same failing edit).
 
 4. **Commit Validated Slice**:
    - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`; for `characterize` log the green run and the vacuity check; for `invariant` the `PRE` green run takes its place) and the **coordinator-observed** Green verification output to `.skiller/changes/<slug>/evidence.md` (if not already logged in Step 3).
    - Mark `- [x] **SLICE-XX**` in `tasks.md` and update `state.yaml` (`updated_at`).
-   - Stage **explicitly** only the slice's scoped files plus `.skiller/changes/<slug>/{tasks.md,evidence.md,state.yaml}` (never `git add -A`) — or, when `local: true` in `.skiller/config.yaml`, **only** the slice's scoped code and test files (never stage `.skiller/`) — and create **1 Git commit** using the slice's commit message.
+   - Stage files by name, never with `git add -A` (it would sweep unrelated work into the commit): the slice's scoped files plus `.skiller/changes/<slug>/{tasks.md,evidence.md,state.yaml}` — or, when `local: true` in `.skiller/config.yaml`, just the slice's scoped code and test files, since `.skiller/` stays out of Git in local mode. Create 1 Git commit using the slice's commit message.
 
 ## Completion
 When all slices in `tasks.md` are `[x]`:

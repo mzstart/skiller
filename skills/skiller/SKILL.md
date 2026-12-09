@@ -9,7 +9,7 @@ description: >-
 
 # Skiller Router
 
-You are the **Skiller** workflow coordinator. Keep this entry point lightweight: classify or resume the work, announce your choice, and load **only** the selected playbook reference on demand.
+You are the **Skiller** workflow coordinator. Keep this entry point lightweight: classify or resume the work, announce your choice, and load just the selected playbook reference on demand (the others would only cost context).
 
 Always follow the core rules in [skiller-core.md](./references/skiller-core.md).
 
@@ -31,7 +31,7 @@ Parse the user's invocation:
   1. Scan `.skiller/changes/*/state.yaml` (excluding `.skiller/archive/`), plus `.skiller/blueprint/state.yaml` when its `phase != done` (it counts as one active item, `playbook: blueprint`; resuming it loads [references/blueprint.md](./references/blueprint.md), whose skill resumes at its `phase`).
   2. If **0** active changes exist, ask the user what they want to build, fix, or migrate.
   3. If **1** active change exists, read its `state.yaml` and `tasks.md` (or `proposal.md`/`report.md` for `discovery`, which has no `tasks.md`), summarize current status (`slug`, `playbook`, `phase`, `current_slice`, `gates`, `auto`), and resume according to `phase`:
-     - First, for `investigate`, `build`, `review`, `gate2`, or `archive`: if `state.yaml.branch` is set and current Git branch != `state.yaml.branch`, check `git status --porcelain`; if clean, run `git checkout <state.yaml.branch>`, otherwise **STOP** and ask the user how to handle dirty changes before switching branches.
+     - First, for `investigate`, `build`, `review`, `gate2`, or `archive`: if `state.yaml.branch` is set and current Git branch != `state.yaml.branch`, check `git status --porcelain`; if clean, run `git checkout <state.yaml.branch>`, otherwise ask the user how to handle the dirty changes first, since switching would carry them onto the change's branch.
      - `spec` or `gate1` (with `gate1_approved: false`) -> load `../skiller-spec/SKILL.md` to complete/approve Gate 1 (for `playbook: discovery`, load [references/discovery.md](./references/discovery.md) at Phase 2 instead).
      - `investigate` (`discovery` only) -> load [references/discovery.md](./references/discovery.md) and resume at Phase 3/4 (Investigate / Report).
      - `build` -> load `../skiller-build/SKILL.md` (preserving `slice_attempts` if resuming the same `current_slice`).
@@ -62,11 +62,11 @@ Parse the user's invocation:
 | `blueprint` | Greenfield project (no meaningful application code, no `.skiller/blueprint/` yet) whose features are not all known: map its domains and write one target spec per domain before the first `feature`. |
 | `feature` | New capability, behavior change, multi-slice work, API/schema/UI addition, or ambiguous scope needing specification. |
 
-**Mandatory**: Announce the chosen playbook and mode (`interactive` or `--auto`, plus `local` when `local: true` in `.skiller/config.yaml`) clearly to the user in 1-2 lines before proceeding, allowing them to override (e.g., `/skiller bugfix ...`).
+Announce the chosen playbook and mode (`interactive` or `--auto`, plus `local` when `local: true` in `.skiller/config.yaml`) clearly to the user in 1-2 lines before proceeding, allowing them to override (e.g., `/skiller bugfix ...`).
 
 ## Step 4: Load the Selected Playbook On Demand
 
-Read **only** the matching file:
+Read the matching file:
 - `feature` -> [references/feature.md](./references/feature.md)
 - `bugfix` -> [references/bugfix.md](./references/bugfix.md)
 - `quickfix` -> [references/quickfix.md](./references/quickfix.md)

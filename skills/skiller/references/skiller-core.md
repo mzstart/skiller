@@ -22,14 +22,14 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.skiller/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
 - If a command in `.skiller/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
-- Record **every** verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), **verbatim runnable command** (never summarize or use placeholders like `<...>`), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry.
+- Record each verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), verbatim runnable command (no summary or `<...>` placeholder, so anyone can re-run it), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
 - Default for every behavioral slice and bugfix: **Red -> Green -> Refactor** (write/run failing test first and capture the failing Red test output, implement minimal code to pass, refactor cleanly).
 - **Characterize Mode (`SLICE-01` of `refactor` and `migration`)**: characterization tests lock existing behavior, so they must be **green on the current code** — no Red step. To prove they are not vacuous, temporarily alter one expected value per new test file, observe the failure, revert, and log both runs in `evidence.md`.
 - **Invariant Mode (`refactor` structural slices)**: no new behavior means no Red step. Instead **Green -> Refactor -> Green**: the coordinator runs the full suite before and after the slice, both must pass, and existing test assertions stay frozen (only mechanical import/rename updates, each listed in `evidence.md`).
-- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD **only if** explicitly justified in `design.md` *and* backed in `evidence.md` by the **verbatim command and observed output for every alternative proof** required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
+- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD when it is justified in `design.md` and backed in `evidence.md` by the verbatim command and observed output for every alternative proof required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
 - **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, STOP, update `state.yaml`, summarize what was tried and the exact error, and escalate to the user.
@@ -42,9 +42,9 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 - **Archive before PR**: Run `skiller-archive` (using `git mv`) on the change branch *before* `skiller-pr`, so living spec updates and archival travel in the same PR as the code.
 - Never `git push`, `git reset --hard`, or rewrite history without explicit user request.
 - **Local Mode (`local: true` in `.skiller/config.yaml`; omitted counts as `false`)**: Keep all Skiller files out of Git (excluded via `$(git rev-parse --git-common-dir)/info/exclude`):
-  - **Never** stage, `git add -f`, or commit `.skiller/` or any untracked `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`.
+  - Keep `.skiller/` and any untracked `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/` out of every stage, `git add -f`, and commit: local mode exists so these files never reach the shared repo.
   - **Gate 1**: skip the spec/frame/blueprint commit (update files on disk only). If already on an existing dedicated non-`base_branch` branch, you may stay on it instead of creating a new `<type>/<slug>` branch.
-  - **Build & Review**: stage and commit **only** the slice's/fix's code and test files (omit `.skiller/changes/<slug>/*`).
+  - **Build & Review**: stage and commit the slice's/fix's code and test files, without `.skiller/changes/<slug>/*`.
   - **Archive**: use plain `mv` instead of `git mv`, and skip the `chore(skiller)` commit.
   - **Docs-only workflows (`discovery`, `blueprint`) & `skiller-retro`**: write and archive Skiller files locally without creating branches, commits, or docs-only PRs (unless the user explicitly approves editing a Git-tracked file).
 

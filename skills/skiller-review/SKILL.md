@@ -27,7 +27,7 @@ If `review_iteration >= limits.max_review_iterations` on entry because the user 
 Increment `review_iteration` at the start of each pass so the first pass is `REVIEW-1` (`review_iteration: 1`), the second is `REVIEW-2`, etc.
 
 ### 1. Run Read-Only Dual-Axis Review
-Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). **Reviewers MUST NOT edit any files** — only the coordinator applies fixes in Step 3 to avoid concurrent edit conflicts.
+Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). Reviewers report and leave files unedited; the coordinator applies fixes in Step 3, which avoids concurrent edit conflicts.
 
 - **Reviewer A — Spec & Traceability Compliance (Read-Only)**:
   - Read `.skiller/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>...HEAD`.
@@ -50,8 +50,8 @@ Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blo
 - **If blockers exist**:
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
      - If `review_iteration >= limits.max_review_iterations` (default `2`):
-       - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`; when `local: true` in `.skiller/config.yaml`, stage **only** the fixed code/test files and omit `.skiller/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
+       - Escalate to the user with the remaining findings and traceability gaps: a third pass of the same fixes rarely converges.
+  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages the fixed files by name plus `state.yaml` and `evidence.md` (no `git add -A`, which would sweep in unrelated work; when `local: true` in `.skiller/config.yaml`, stage just the fixed code/test files and omit `.skiller/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary (including any `STD-*` advisories).
   - Check `state.yaml.auto`:

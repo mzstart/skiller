@@ -16,7 +16,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 1. **Resolve active change** using `../skiller/references/skiller-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
 2. Read `.skiller/changes/<slug>/state.yaml`, `tasks.md` (absent for `discovery`: read `report.md` instead), and `evidence.md`.
 3. Verify (except `discovery`, see its variant below) all slices in `tasks.md` are `[x]`, `evidence.md` has passing review/verification entries, and `(state.yaml.gates.gate2_approved == true || state.yaml.auto == true)`.
-   - If neither `gate2_approved` nor `auto` is `true`, **STOP** and request Gate 2 approval first.
+   - If neither `gate2_approved` nor `auto` is `true`, **STOP at Gate 2** and request approval first.
    - **`discovery` variant**: there are no slices or review passes. Instead verify `report.md` exists with a filled `## Recommendation`, and `git diff --name-only <base_branch>...HEAD` touches only `.skiller/changes/<slug>/`, plus `docs/adr/` and `.skiller/specs/` files the user approved in the report phase. Skip Step 2's delta merge (an approved starter spec is already written in `.skiller/specs/`).
 4. Verify current branch is the change branch (not `base_branch`) — except for `discovery` when `local: true` in `.skiller/config.yaml`, which runs without a branch.
 
@@ -25,8 +25,8 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 1. **Sync with Latest `base_branch` Before Spec Merge**:
    - Check if `base_branch` (or `origin/<base_branch>`) has advanced since the branch was created.
    - If `base_branch` is ahead, run `git merge <base_branch>` by default (never `git rebase` unless the user explicitly asks, to avoid rewriting history).
-   - **Conflict rule**: If `git merge <base_branch>` produces **any** merge conflict, **STOP immediately** (even when `auto: true`) and ask the user to resolve the conflicts before resuming `/skiller-archive`.
-   - **Post-sync verification**: If `git merge <base_branch>` brought in new commits, re-run the full verification suite (`test`, `lint`, `typecheck`, `build` from `.skiller/config.yaml`) and append a `POST-SYNC` entry to `evidence.md` before archiving. If verification fails, **STOP** and fix/escalate before archiving.
+   - **Conflict rule**: If `git merge <base_branch>` produces a merge conflict, stop, even when `auto: true`, and ask the user to resolve it before resuming `/skiller-archive`: conflict resolution decides whose behavior wins, which is the user's call.
+   - **Post-sync verification**: If `git merge <base_branch>` brought in new commits, re-run the full verification suite (`test`, `lint`, `typecheck`, `build` from `.skiller/config.yaml`) and append a `POST-SYNC` entry to `evidence.md` before archiving. If verification fails, fix or escalate before archiving: an archived change claims a green build.
 
 2. **Sync Delta Specs into `.skiller/specs/` (with Collision Check)**:
    - For each `.skiller/changes/<slug>/specs/<domain>.md`:
@@ -46,7 +46,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
    - Check if significant architectural trade-offs were made in `design.md` -> suggest or create `docs/adr/ADR-NNN-<slug>.md` (if not already created).
 
 4. **Archive Change Folder (`git mv`, or `mv` when `local: true`)**:
-   - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>` (keep `issue` unchanged so `/skiller-pr` can link it). **Do NOT force `gates.gate2_approved: true` if `auto: true` and a human did not explicitly approve Gate 2** — keep `gates.gate2_approved` accurate for the audit trail.
+   - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>` (keep `issue` unchanged so `/skiller-pr` can link it). Leave `gates.gate2_approved` as it is when `auto: true` and no human approved Gate 2: the field is the audit trail of human approval.
    - Move the change folder:
      - Default (`local: false`): preserve Git history with `git mv .skiller/changes/<slug> .skiller/archive/YYYY-MM-DD-<slug>`.
      - Local mode (`local: true`): move locally with `mv .skiller/changes/<slug> .skiller/archive/YYYY-MM-DD-<slug>`.
