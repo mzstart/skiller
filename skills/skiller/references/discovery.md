@@ -5,7 +5,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
 ## Guardrails
 - Leave production source, tests, configs, migrations, and dependencies untouched: a discovery answers a question, and any code change belongs to a later change with its own Gate 1.
 - Throwaway prototypes and benchmark scripts live in `.skiller/changes/<slug>/prototype/` and are archived with the report; keeping them out of the app keeps the guardrail check below trivial.
-- **Timebox**: agree on a budget at Gate 1 (default: one session). When it runs out, stop and report what is known and what is still open — do not silently extend.
+- **Timebox**: agree on a budget at Gate 1 (default: one session) and write it to `state.yaml.timebox`. When it runs out, stop and report what is known and what is still open — do not silently extend.
 - If the investigation turns into "just fix it", stop, finish the report, and recommend the right playbook instead of coding.
 
 ## Phases
@@ -15,7 +15,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
    - Choose a kebab-case `<slug>` (folder `.skiller/changes/<slug>/`, branch `spike/<slug>`).
 2. **🛑 Gate 1 — Framing Approval**:
    - Create `.skiller/changes/<slug>/` with:
-     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `started_at` (now), `timebox` (a budget the user gave, else `null`), `auto: true` if `--auto` was passed to `/skiller`, else `false`)
+     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `started_at` (now), `timebox` (`null` until the budget is agreed at Gate 1), `auto: true` if `--auto` was passed to `/skiller`, else `false`)
      - `proposal.md` (Question, Context, Decision criteria, Options to evaluate, Timebox, Out-of-scope)
      - `evidence.md` (initialized header)
    - Present the framing; wait for approval (a quick "ok" is enough).
@@ -23,7 +23,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
 3. **Investigate**:
    - Use `../skiller-explore/SKILL.md` for code tracing and Git archaeology.
    - Run prototypes/benchmarks only inside `prototype/`. Every command whose result supports a conclusion is logged in `evidence.md` (scope `SPIKE`), exactly like *Prove It Works*: no claim without an observed output or a cited source (file:line, doc URL, commit).
-   - Before writing the report, verify the guardrail: `git status --porcelain` should show changes under `.skiller/changes/<slug>/` and nowhere else. Revert anything else.
+   - Before writing the report, verify the guardrail: `git status --porcelain` must show changes only under `.skiller/changes/<slug>/`. Revert anything else.
 4. **Report**:
    - Write `.skiller/changes/<slug>/report.md` ([report.md.tmpl](../../skiller-spec/resources/report.md.tmpl)), prose in `user_language`: answer in 3 lines, findings with evidence references, options compared against the decision criteria, risks/unknowns, and the **recommended next step** (`feature` / `bugfix` / `migration` / `refactor` / `quickfix` / "do nothing"), with a draft one-line `/skiller <playbook> ...` command.
    - Optional outputs, each produced once the user agrees (they land in shared docs):

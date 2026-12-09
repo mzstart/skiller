@@ -26,7 +26,7 @@ Create or refine `.skiller/changes/<slug>/` and lock down intent before any prod
 - Inspect relevant modules, existing `.skiller/specs/`, `GLOSSARY.md`, and recent Git history (`git log` / `git blame`) for the affected area.
 - For `bugfix`: reproduce the bug **first** and capture the failing command, exit code, and output snippet in context so you can write it into `evidence.md` as soon as `.skiller/changes/<slug>/` is created in Step 3.
 - For `migration`: map all callers of the legacy module and identify parity invariants.
-- For `refactor`: map public contracts and the tests covering them; run the full test suite once and keep the output as the `BASELINE` entry for `evidence.md`; if it is red, STOP before Gate 1 (see `refactor.md`).
+- For `refactor`: map public contracts and the tests covering them; run the full test suite once and keep the output as the `BASELINE` entry for `evidence.md`; if it is red, stop before Gate 1 (see `refactor.md`).
 - Leave production code untouched in this phase: until Gate 1 approves the spec, code would implement an unapproved contract.
 
 ### 1b. Blueprint Domain Attachment (only when `.skiller/blueprint/blueprint.md` exists)

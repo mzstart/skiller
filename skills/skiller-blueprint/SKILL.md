@@ -56,7 +56,7 @@ Choose a kebab-case `<slug>` for the project, create `.skiller/blueprint/state.y
 ## Step 3: 🛑 Gate 1 — Polygon Approval
 - Present the nature summary, the Mermaid polygon, and the ordered table.
 - The user may add, remove, rename, merge or reorder vertices (keep 1-10); re-render and re-present after each change. Wait for explicit approval.
-- On approval: run `git status --porcelain` (outside `.skiller/blueprint/` it must be clean, otherwise STOP and ask whether to stash, commit or discard), create and checkout `blueprint/<slug>` from `base_branch`, set `gates.polygon_approved: true`, `branch`, `phase: domains`, `current_domain: <first in order>`, run the **Consistency Check**, then commit `.skiller/blueprint/` with `docs(blueprint): polygon <slug>`.
+- On approval: run `git status --porcelain` (outside `.skiller/blueprint/` it must be clean, otherwise stop and ask whether to stash, commit or discard), create and checkout `blueprint/<slug>` from `base_branch`, set `gates.polygon_approved: true`, `branch`, `phase: domains`, `current_domain: <first in order>`, run the **Consistency Check**, then commit `.skiller/blueprint/` with `docs(blueprint): polygon <slug>`.
 
 ## Step 4: Domain Loop (batches of 2-3 domains)
 Specify the `todo` domains of `order` in batches of 2-3. **Batch** = the next `todo` domains of `order`, starting at `current_domain`: 3 by default, 2 when one of them looks large (likely more than ~6 requirements), fewer only for the remainder. `current_domain` is the first domain of the batch being specified, so the batch is always re-derivable from `order`, the statuses and `current_domain` (no extra state). For each batch:
@@ -96,4 +96,4 @@ Before every blueprint commit, verify and fix (never commit an inconsistent tree
 - `state.yaml.order` lists exactly the table's domains in table order; `current_domain` is `null` or a `todo` domain.
 
 ## Resume
-Read `state.yaml` and `blueprint.md`, summarize (`slug`, `phase`, domains done/remaining, `current_domain`), switch to `state.yaml.branch` if set (clean tree required, otherwise STOP and ask), then continue: `nature` -> Step 1 (keep logged decisions), `gate1` -> Step 3, `domains` -> Step 4 with the batch starting at `current_domain` (reuse the spec files already drafted for its `todo` domains instead of rewriting them, and re-present the batch summary), `done` -> offer `--add-domain`.
+Read `state.yaml` and `blueprint.md`, summarize (`slug`, `phase`, domains done/remaining, `current_domain`), switch to `state.yaml.branch` if set (clean tree required, otherwise stop and ask), then continue: `nature` -> Step 1 (keep logged decisions), `gate1` -> Step 3, `domains` -> Step 4 with the batch starting at `current_domain` (reuse the spec files already drafted for its `todo` domains instead of rewriting them, and re-present the batch summary), `done` -> offer `--add-domain`.

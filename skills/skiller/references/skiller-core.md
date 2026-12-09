@@ -22,14 +22,14 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.skiller/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
 - If a command in `.skiller/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
-- Record each verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), verbatim runnable command (no summary or `<...>` placeholder, so anyone can re-run it), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry.
+- Record each verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), verbatim runnable command (no summary or `<...>` placeholder, so anyone can re-run it), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry. One exception: a `REVIEW-N` entry that reuses an earlier passing run (`skiller-review` Step 2) records `HEAD` and `Reused:` with `Outcome: PASS (reused)` instead of a command, exit code, and snippet, since nothing ran.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
 - Default for every behavioral slice and bugfix: **Red -> Green -> Refactor** (write/run failing test first and capture the failing Red test output, implement minimal code to pass, refactor cleanly).
 - **Characterize Mode (`SLICE-01` of `refactor` and `migration`)**: characterization tests lock existing behavior, so they must be **green on the current code** — no Red step. To prove they are not vacuous, temporarily alter one expected value per new test file, observe the failure, revert, and log both runs in `evidence.md`.
 - **Invariant Mode (`refactor` structural slices)**: no new behavior means no Red step. Instead **Green -> Refactor -> Green**: the coordinator runs the full suite before and after the slice, both must pass, and existing test assertions stay frozen (only mechanical import/rename updates, each listed in `evidence.md`).
-- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD when it is justified in `design.md` and backed in `evidence.md` by the verbatim command and observed output for every alternative proof required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
+- **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD only when it is explicitly justified in `design.md` and backed in `evidence.md` by the verbatim command and observed output for every alternative proof required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
 - **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, update `state.yaml`, summarize what was tried and the exact error, and hand over to the user.
@@ -66,15 +66,16 @@ With `auto: true`, the user is not watching, so every question is a stall. Stop 
 - **Gate 1**: always a human stop, even in `--auto`.
 - **Merge conflict** during sync (`skiller-archive`).
 - **Limit reached**: `limits.max_slice_attempts` or `limits.max_review_iterations`.
-- **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`; stop at the next slice boundary.
+- **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`; stop at the next slice boundary. On resume, ask the user to extend `timebox`, clear it (`null`), or switch to `auto: false`, and record the choice in `state.yaml`.
 - **Irreversible or out-of-scope action**: push, PR, history rewrite, data deletion, or a file outside `Allowed Files` that the change cannot do without.
 - **Reclassification**: the work outgrew its playbook (`reclassification.md`).
+- **Safety stops a skill defines**: a red `BASELINE`, `SLICE-XX PRE`, or `POST-SYNC` run, or a dirty tree before a branch switch or creation.
 - **Blocked by the harness**: a `HARNESS-ISSUE` (Section 12) with no safe interpretation.
 
-Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md` or `proposal.md`, and keep going.
+Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md`, and keep going.
 
 ## 11. Multi-Tool Subagent Fallback
-- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, or a retry calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the dual review in 2 parallel read-only subagents: on a benchmark, the two independent lenses caught spec defects that a single combined reviewer missed.
+- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, or a retry calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the dual review in 2 parallel read-only subagents: on a benchmark ([review-evals.md](../examples/review-evals.md)), the two independent lenses caught spec defects that a single combined reviewer missed.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.
 
 ## 12. Harness Issues (`HARNESS-ISSUE`)

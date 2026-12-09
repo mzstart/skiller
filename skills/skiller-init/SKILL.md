@@ -39,7 +39,7 @@ Bootstrap `.skiller/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSS
      - **Claude Code compatibility**: if `CLAUDE.md` does not exist, create `CLAUDE.md` containing `@AGENTS.md` so Claude Code loads project & Skiller rules automatically. If `CLAUDE.md` already exists (and is not skipped above) and does not reference `AGENTS.md` or `.skiller/`, propose adding `@AGENTS.md` (or a `## Skiller Workflow` pointer).
    - **Git tracking vs Local Mode**:
      - When `local: false`: keep `.skiller/specs/.gitkeep` and `.skiller/archive/.gitkeep` if empty so Git tracks the layout.
-     - When `local: true`: do **not** create `.gitkeep` files. Append every **untracked** Skiller path (out of `/.skiller/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) that is not already listed to `"$(git rev-parse --git-common-dir)/info/exclude"` (never edit `.gitignore`, never exclude paths already tracked by Git). Verify with `git status --porcelain` that none of the new Skiller files appear as untracked.
+     - When `local: true`: do not create `.gitkeep` files. Append every **untracked** Skiller path (out of `/.skiller/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) that is not already listed to `"$(git rev-parse --git-common-dir)/info/exclude"` (never edit `.gitignore`, never exclude paths already tracked by Git). Verify with `git status --porcelain` that none of the new Skiller files appear as untracked.
 
 4. **Verify Setup**:
    - Show the created/updated files, then run **every** non-empty command in `.skiller/config.yaml` (`test`, `lint`, `typecheck`, `build`) once and show its output.

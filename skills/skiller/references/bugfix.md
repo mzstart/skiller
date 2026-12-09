@@ -14,7 +14,7 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
      - `proposal.md` (Symptom, Root Cause, Minimal Fix Strategy, Out-of-scope)
      - `design.md` *(optional for trivial bugs; required if interfaces or test seams need documentation)*
      - `tasks.md` (usually `SLICE-01`: failing regression test + minimal fix + verification)
-     - `specs/<domain>.md` when the existing living spec needs an explicit clarification or `REQ-*` fix (otherwise note "No contract change").
+     - `specs/<domain>.md` only when the existing living spec needs an explicit clarification or `REQ-*` fix (otherwise note "No contract change").
      - `evidence.md` (write the captured initial reproduction failure!)
    - **Promotion Check**: If root cause exposes a missing architectural design or requires changing public contracts across modules -> promote to `feature` or `migration` (see `reclassification.md`).
 3. **🛑 Gate 1 — Diagnostic Confirmation**:

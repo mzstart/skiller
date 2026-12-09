@@ -57,6 +57,6 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 5. **Commit on Change Branch** *(skipped when `local: true`)*:
    - When `local: false`: stage `.skiller/specs/`, `.skiller/archive/YYYY-MM-DD-<slug>/`, `.skiller/blueprint/` (when the blueprint propagation changed it), and any `GLOSSARY.md` / `docs/adr/` updates, then commit:
      `chore(skiller): archive <slug> and sync living specs`
-   - When `local: true`: do **not** commit Skiller artifacts (living specs, archive, and untracked `GLOSSARY.md`/`docs/adr/` remain local only).
+   - When `local: true`: do not commit Skiller artifacts (living specs, archive, and untracked `GLOSSARY.md`/`docs/adr/` remain local only).
    - Check `git stash list` for `skiller-pre-migration-<slug>`; if present, remind the user that the pre-migration stash still exists (`git stash drop` or inspect if no longer needed).
    - Inform the user that the branch is ready for `/skiller-pr` (or read and execute [../skiller-pr/SKILL.md](../skiller-pr/SKILL.md) if running under `/skiller`, skipping `/skiller-pr` for `discovery` when `local: true` and no tracked files changed).

@@ -10,8 +10,8 @@
 - **Command**: `<exact command>`
 - **Exit Code**: `0`
 - **Outcome**: PASS | FAIL
-- **HEAD**: `<git rev-parse --short HEAD>` (REVIEW-N and POST-SYNC entries)
-- **Reused**: `<heading of the entry reused>` (REVIEW-N only, when nothing changed since that run; then no Command is re-run)
+- **HEAD**: `<git rev-parse --short HEAD>` (REVIEW-N entries)
+- **Reused**: `<heading of the entry reused>` (REVIEW-N only, when nothing changed since that run; then omit Command, Exit Code, and Snippet, and write `Outcome: PASS (reused)`)
 - **Snippet**:
 ```text
 <concise relevant output lines>

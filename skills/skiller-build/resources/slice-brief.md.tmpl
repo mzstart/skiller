@@ -25,7 +25,7 @@ You are executing a single vertical slice of `.skiller/changes/{{SLUG}}/`. Stay 
 - **Laziness Protocol**: Make the minimal diff required. Leave unrelated code, out-of-scope files, and unrequested abstractions alone: the reviewer rejects anything the slice does not need.
 - **Codebase Standards**: Read `{{CODEBASE_STANDARDS_PATH}}`. On every line you add or modify, respect every `MUST` and `AVOID` rule whose **Applied at** includes `review` (review blocks on them) and prefer the `SHOULD` rules; `reference` rules are not your concern and never justify edits outside `Allowed Files`. Never fix pre-existing violations outside your diff.
 - **Git**: Leave `git commit` and `git push` to the coordinator, which commits after checking your evidence.
-- **Harness issues**: if an instruction in this brief or a skill is contradictory or impossible to follow, take the safest interpretation, keep going, and report it in item 5 of your return.
+- **Harness issues**: if an instruction in this brief or a skill is contradictory or impossible to follow, take the safest interpretation that keeps the file scope and verification of this brief intact (`skiller-core.md` Section 12), keep going, and report it in item 5 of your return. If no interpretation is safe, stop and report it in item 4.
 
 ## 4. Verification Commands (`Prove It Works`)
 Run and report exact commands, exit codes, and concise output snippets:
