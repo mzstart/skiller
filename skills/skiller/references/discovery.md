@@ -5,7 +5,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
 ## Guardrails
 - Leave production source, tests, configs, migrations, and dependencies untouched: a discovery answers a question, and any code change belongs to a later change with its own Gate 1.
 - Throwaway prototypes and benchmark scripts live in `.skiller/changes/<slug>/prototype/` and are archived with the report; keeping them out of the app keeps the guardrail check below trivial.
-- **Timebox**: agree on a budget at Gate 1 (default: one session) and write it to `state.yaml.timebox`. When it runs out, stop and report what is known and what is still open — do not silently extend.
+- **Timebox**: agree on a duration during the Phase 1 grill (e.g. `2h`) and write it to `state.yaml.timebox`; without one it stays `null` and the current session is the budget. When it runs out, stop and report what is known and what is still open — do not silently extend.
 - If the investigation turns into "just fix it", stop, finish the report, and recommend the right playbook instead of coding.
 
 ## Phases
@@ -15,7 +15,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
    - Choose a kebab-case `<slug>` (folder `.skiller/changes/<slug>/`, branch `spike/<slug>`).
 2. **🛑 Gate 1 — Framing Approval**:
    - Create `.skiller/changes/<slug>/` with:
-     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `started_at` (now), `timebox` (`null` until the budget is agreed at Gate 1), `auto: true` if `--auto` was passed to `/skiller`, else `false`)
+     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `started_at` (now), `timebox` (the duration agreed in the grill, else `null`), `auto: true` if `--auto` was passed to `/skiller`, else `false`)
      - `proposal.md` (Question, Context, Decision criteria, Options to evaluate, Timebox, Out-of-scope)
      - `evidence.md` (initialized header)
    - Present the framing; wait for approval (a quick "ok" is enough).

@@ -22,7 +22,7 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 ## 4. Prove It Works (Hard Verification Gate)
 - Never claim a slice, fix, or review passes without executing the real verification commands from `.skiller/config.yaml` (tests, typecheck, linter, build, or targeted runtime check).
 - If a command in `.skiller/config.yaml` is `""` or `null`, skip it cleanly (never fail on an unconfigured command).
-- Record each verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), verbatim runnable command (no summary or `<...>` placeholder, so anyone can re-run it), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry. One exception: a `REVIEW-N` entry that reuses an earlier passing run (`skiller-review` Step 2) records `HEAD` and `Reused:` with `Outcome: PASS (reused)` instead of a command, exit code, and snippet, since nothing ran.
+- Record each verification run (both `PASS` and `FAIL`) in `.skiller/changes/<slug>/evidence.md` with: timestamp, scope (`REPRO` / `BASELINE` / `SLICE-XX` / `SLICE-XX PRE` / `REVIEW-N` / `POST-SYNC` / `SPIKE`), verbatim runnable command (no summary or `<...>` placeholder, so anyone can re-run it), exit code, outcome, and concise observed output snippet covering every claim/assertion in the entry. One exception: a `REVIEW-N` entry may reuse an earlier passing run made at the same `HEAD` with a clean tree (`skiller-review` Step 2); that run counts as the execution, and the entry format is in `evidence.md.tmpl`.
 - If a command fails, do not rationalize it away: diagnose, fix, and re-run until green or until the retry bound is hit.
 
 ## 5. TDD Discipline & Escape Hatch
@@ -66,10 +66,10 @@ With `auto: true`, the user is not watching, so every question is a stall. Stop 
 - **Gate 1**: always a human stop, even in `--auto`.
 - **Merge conflict** during sync (`skiller-archive`).
 - **Limit reached**: `limits.max_slice_attempts` or `limits.max_review_iterations`.
-- **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`; stop at the next slice boundary. On resume, ask the user to extend `timebox`, clear it (`null`), or switch to `auto: false`, and record the choice in `state.yaml`.
+- **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`. If it runs out during a run, stop at the next slice boundary. If it is already exceeded when a run starts (a resume), ask the user to extend `timebox`, clear it (`null`), or switch to `auto: false`, and record the choice in `state.yaml` before continuing.
 - **Irreversible or out-of-scope action**: push, PR, history rewrite, data deletion, or a file outside `Allowed Files` that the change cannot do without.
 - **Reclassification**: the work outgrew its playbook (`reclassification.md`).
-- **Safety stops a skill defines**: a red `BASELINE`, `SLICE-XX PRE`, or `POST-SYNC` run, or a dirty tree before a branch switch or creation.
+- **Safety stops a skill defines**: a red `BASELINE` or `SLICE-XX PRE` run, a red `POST-SYNC` run the change cannot fix, or a dirty tree before a branch switch or creation.
 - **Blocked by the harness**: a `HARNESS-ISSUE` (Section 12) with no safe interpretation.
 
 Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md`, and keep going.
