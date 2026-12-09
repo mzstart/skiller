@@ -1,0 +1,17 @@
+# {{PROJECT_NAME}}
+
+{{PROJECT_SUMMARY}}
+
+## Skiller Workflow
+
+This repository uses **Skiller** (`.skiller/`) for spec-driven development:
+- **Config & Commands**: `.skiller/config.yaml`
+- **Living Specs**: `.skiller/specs/` (source of truth for implemented behavior)
+- **Active Changes**: `.skiller/changes/<slug>/` (`state.yaml`, `proposal.md`, delta `specs/`, `design.md`, `tasks.md`, `evidence.md`)
+- **Domain Glossary**: `GLOSSARY.md` (maps business domain terms to code identifiers)
+- **Architecture Decisions**: `docs/adr/`
+
+## Engineering Rules
+- Follow `GLOSSARY.md` for naming new symbols, types, and modules.
+- Never commit directly to `{{BASE_BRANCH}}` for `feature`, `bugfix`, `migration`, `refactor`, or `discovery` work; use a dedicated branch.
+- Every change must record real verification outputs in `evidence.md` (*Prove It Works*).
