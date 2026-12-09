@@ -12,7 +12,7 @@ description: >-
 Bootstrap `.skiller/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSSARY.md`, and `docs/adr/` in the current repository. Supports `/skiller-init --local` to enable **Local Mode** (`local: true` in `.skiller/config.yaml`) and keep all Skiller files out of Git.
 
 ## Brownfield Rule (Critical)
-- **Never** attempt to write full living specs for the entire existing codebase during `/skiller-init`.
+- Do not write full living specs for the whole existing codebase during `/skiller-init`: specs grow change by change, and a bulk spec written blind would be unverified.
 - Living specs in `.skiller/specs/` grow incrementally with each change (or via targeted exploration when modifying a module).
 
 ## Steps
@@ -26,7 +26,7 @@ Bootstrap `.skiller/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSS
    - Check if `--local` was passed (sets proposed `local: true`; otherwise `false`).
 
 2. **Confirm Detected Configuration**:
-   - **Mandatory stop, even when the user is in a hurry**: present detected `base_branch` (worded as "PRs will target `<branch>`"), `local` (`true` if `--local`, else `false`), `user_language`, `github` settings (including whether to sync each change to a GitHub issue — default `github.issues: false` when `local: true`, otherwise same as `github.enabled`), and verification commands (`test`, `lint`, `typecheck`, `build`) and wait for the user to explicitly confirm or adjust any missing/wrong value before scaffolding.
+   - **Confirmation stop** (kept even when the user is in a hurry, because a wrong `base_branch` or command silently breaks every later phase): present detected `base_branch` (worded as "PRs will target `<branch>`"), `local` (`true` if `--local`, else `false`), `user_language`, `github` settings (including whether to sync each change to a GitHub issue — default `github.issues: false` when `local: true`, otherwise same as `github.enabled`), and verification commands (`test`, `lint`, `typecheck`, `build`) and wait for the user to explicitly confirm or adjust any missing/wrong value before scaffolding.
 
 3. **Scaffold Skiller Structure (Non-Destructive)**:
    - Create directories: `.skiller/specs/`, `.skiller/changes/`, `.skiller/archive/`, `docs/adr/`.
@@ -34,12 +34,12 @@ Bootstrap `.skiller/`, `AGENTS.md`, `CLAUDE.md` (bridge for Claude Code), `GLOSS
    - If `GLOSSARY.md` does not exist, create it using [GLOSSARY.md.tmpl](./resources/GLOSSARY.md.tmpl).
    - Leave `docs/adr/` ready (reference [adr.md.tmpl](./resources/adr.md.tmpl) when creating ADRs).
    - **Agent Entry Files**:
-     - When `local: true`, **never modify** an `AGENTS.md` or `CLAUDE.md` that is already tracked in Git (keep the shared repo's working tree clean).
+     - When `local: true`, leave an `AGENTS.md` or `CLAUDE.md` already tracked in Git unmodified: local mode promises the shared repo a clean working tree.
      - If `AGENTS.md` does not exist, create it from [AGENTS.md.tmpl](./resources/AGENTS.md.tmpl); if it exists (and is not skipped above), **do not overwrite** — append or propose a short `## Skiller Workflow` pointer section.
      - **Claude Code compatibility**: if `CLAUDE.md` does not exist, create `CLAUDE.md` containing `@AGENTS.md` so Claude Code loads project & Skiller rules automatically. If `CLAUDE.md` already exists (and is not skipped above) and does not reference `AGENTS.md` or `.skiller/`, propose adding `@AGENTS.md` (or a `## Skiller Workflow` pointer).
    - **Git tracking vs Local Mode**:
      - When `local: false`: keep `.skiller/specs/.gitkeep` and `.skiller/archive/.gitkeep` if empty so Git tracks the layout.
-     - When `local: true`: do **not** create `.gitkeep` files. Append every **untracked** Skiller path (out of `/.skiller/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) that is not already listed to `"$(git rev-parse --git-common-dir)/info/exclude"` (never edit `.gitignore`, never exclude paths already tracked by Git). Verify with `git status --porcelain` that none of the new Skiller files appear as untracked.
+     - When `local: true`: do not create `.gitkeep` files. Append every untracked Skiller path (out of `/.skiller/`, `/AGENTS.md`, `/CLAUDE.md`, `/GLOSSARY.md`, `/docs/adr/`) that is not already listed to `"$(git rev-parse --git-common-dir)/info/exclude"` (never edit `.gitignore`, never exclude paths already tracked by Git). Verify with `git status --porcelain` that none of the new Skiller files appear as untracked.
 
 4. **Verify Setup**:
    - Show the created/updated files, then run **every** non-empty command in `.skiller/config.yaml` (`test`, `lint`, `typecheck`, `build`) once and show its output.

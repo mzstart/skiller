@@ -1,6 +1,6 @@
 # Playbook: `refactor`
 
-Use for **behavior-preserving** internal restructuring inside the same stack: extracting modules, renaming, splitting files, removing duplication, untangling dependencies, improving types. Core rule: **observable behavior MUST NOT change — invariants are locked by tests before the first structural edit, and every step stays green**.
+Use for **behavior-preserving** internal restructuring inside the same stack: extracting modules, renaming, splitting files, removing duplication, untangling dependencies, improving types. Core rule: observable behavior stays the same, because invariants are locked by tests before the first structural edit and every step stays green.
 
 Not a refactor (reclassify instead, see `reclassification.md`):
 - Any intended change of observable behavior, output, API, schema, or CLI flag -> `feature` (or `bugfix` if fixing wrong behavior).
@@ -20,14 +20,14 @@ Not a refactor (reclassify instead, see `reclassification.md`):
        - `SLICE-01`: **Characterization tests** for every invariant not already covered by an existing test (skip only if `design.md` shows full coverage with the existing test names).
        - `SLICE-02..N`: one structural move per slice (extract, move, rename, inline, delete dead code), never mixed with behavior edits.
      - **No delta `specs/`**: a refactor does not change requirements. If exploration shows a living spec must change, it is not a refactor -> reclassify.
-     - `evidence.md` — record a **BASELINE** run of the full test suite before any edit. **If the baseline is red, STOP before Gate 1**: a refactor cannot prove invariants on a failing suite. Report the failures and propose fixing them first (`bugfix`, or `quickfix` if trivial), or excluding known-broken tests explicitly with user approval (listed in `design.md`).
+     - `evidence.md` — record a **BASELINE** run of the full test suite before any edit. If the baseline is red, stop before Gate 1: a refactor cannot prove invariants on a failing suite. Report the failures and propose fixing them first (`bugfix`, or `quickfix` if trivial), or excluding known-broken tests explicitly with user approval (listed in `design.md`).
 3. **🛑 Gate 1 — Human Approval**:
    - Validate target structure, invariants, coverage plan, and step list.
    - Clean-tree check, set `gates.gate1_approved: true`, create branch `refactor/<slug>`, commit `.skiller/changes/<slug>/` (`docs(skiller): spec <slug>`).
 4. **Incremental Refactor (`../skiller-build/SKILL.md`)**:
    - `SLICE-01` uses `TDD Mode: characterize`: new tests must pass **on the current code** (they lock behavior, they do not drive it), plus the vacuity check from `skiller-core.md`.
    - Structural slices use **Green -> Refactor -> Green** (`TDD Mode: invariant`): the coordinator runs the full suite before and after each slice; both runs must be green.
-   - **Assertion freeze**: existing test assertions MUST NOT be modified or deleted during structural slices. Mechanical updates (import paths, renamed symbols) are allowed and listed in the slice's `evidence.md` entry; new tests (e.g., for an extracted module) are allowed.
+   - **Assertion freeze**: existing test assertions stay as they are during structural slices, since they are the proof that behavior did not change. Mechanical updates (import paths, renamed symbols) are allowed and listed in the slice's `evidence.md` entry; new tests (e.g., for an extracted module) are allowed.
    - Max 3 attempts per slice; 1 commit per slice (`refactor(<slug>): ...`).
 5. **Dual Review (`../skiller-review/SKILL.md`)**:
    - Reviewer A checks **invariant preservation** instead of `REQ-*` coverage: every invariant has a green test, public contracts are unchanged, and no test assertion was weakened.

@@ -37,7 +37,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
    - **Linked Issue**: if `state.yaml.issue` is set, end the body with `Closes #<issue>` (GitHub only auto-closes it when the PR targets the repo's default branch; if `base_branch` is not the default branch, tell the user the issue must be closed manually after merge).
 
 3. **Optional GitHub PR Creation**:
-   - **Never** push or run `gh pr create` automatically unless the user explicitly asks to push/open the PR.
+   - Push or run `gh pr create` only when the user asks for it: both publish the branch to others and cannot be taken back quietly.
    - Present the PR title & body ready to copy.
    - If `github.enabled == true` in `.skiller/config.yaml`, offer to run `git push -u origin <branch> && gh pr create --repo <github.repo>` if requested; if `github.enabled == false`, output the markdown summary only.
    - After `gh pr create` succeeds and `state.yaml.issue` is set, post the PR URL on the issue: `gh issue comment <issue> --repo <github.repo> --body "PR: <url>"`.

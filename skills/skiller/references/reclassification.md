@@ -20,6 +20,6 @@ The router can misclassify initial scope. Reclassify immediately when any trigge
 
 ## State Update on Promotion
 1. Update `state.yaml`: set `playbook` to the new playbook, set `promoted_from` to the previous playbook, and reset `phase: spec` if Gate 1 is now required.
-2. If the change branch already exists and has **not** been pushed to a remote (verify both `git rev-parse --abbrev-ref @{u}` fails **and** `git ls-remote --heads origin <branch>` returns empty when an `origin` remote exists), rename it to match the new playbook (`git branch -m <new_type>/<slug>`) and update `state.yaml.branch`; if already pushed, keep the existing branch name and note it.
+2. If the change branch already exists and has not been pushed to a remote (verify both `git rev-parse --abbrev-ref @{u}` fails and `git ls-remote --heads origin <branch>` returns empty when an `origin` remote exists), rename it to match the new playbook (`git branch -m <new_type>/<slug>`) and update `state.yaml.branch`; if already pushed, keep the existing branch name and note it.
 3. Log the reclassification reason in `proposal.md` under `## Reclassification History`.
 4. Announce the promotion and why it triggered clearly to the user.

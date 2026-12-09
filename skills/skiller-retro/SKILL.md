@@ -26,6 +26,7 @@ List only what the artifacts show, each with its source:
 - **Scope drift**: files touched outside `Allowed Files`, slices added after Gate 1, Gate 2 rejections.
 - **Escape hatches**: TDD escape hatches used and whether the alternative proof was weak.
 - **Verification gaps**: config commands that were empty/broken, flaky tests, slow suites.
+- **Harness issues**: `HARNESS-ISSUE` entries in `evidence.md`. Each names an instruction that failed in practice and the interpretation chosen, which makes it a ready-made workflow improvement candidate.
 
 ## 3. Ask the User (cap `retro`)
 Use `../skiller-grill/SKILL.md` with cap `retro`: a short draft of the signals found, then grouped trade-off questions with recommendations. Typical: "What slowed you down most?", "Was any gate useless or missing?", confirm the root cause of the top signal.
@@ -55,5 +56,5 @@ Rules for proposals:
 - **Project rules**: show the exact `AGENTS.md` diff. On approval, apply it.
   - When `local: true` in `.skiller/config.yaml`: if `AGENTS.md` is excluded/untracked, update it locally without committing `retro.md` or `AGENTS.md`; if `AGENTS.md` is Git-tracked by the shared repo, warn and ask before modifying it.
   - Otherwise (`local: false`): commit `retro.md` + `AGENTS.md` (`docs(skiller): retro <slug>`) on the change branch if it is not merged yet; otherwise ask whether to commit on a short `docs/retro-<slug>` branch or leave uncommitted.
-- **Workflow improvements**: locate the Skiller source by resolving this skill's real path (`readlink -f` on the skill directory, then its repository root). Show each proposed edit as a unified diff. Apply only the ones the user approves, **never commit or push** in the skills repository unless asked. If the source is not writable or not found, leave the proposals in `retro.md` only.
+- **Workflow improvements**: locate the Skiller source by resolving this skill's real path (`readlink -f` on the skill directory, then its repository root). Show each proposed edit as a unified diff. Apply the ones the user approves, and leave committing or pushing in the skills repository to the user unless they ask (it is a separate repository with its own history). If the source is not writable or not found, leave the proposals in `retro.md` only.
 - Tick the applied items in `retro.md`.

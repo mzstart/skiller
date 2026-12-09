@@ -12,6 +12,9 @@ description: >-
 
 Verify implementation quality, requirement traceability, and spec alignment.
 
+- **Goal**: find what the diff gets wrong against the spec and the codebase standards, fix it within scope, and prove the result.
+- **Done when**: no blocker remains, a `REVIEW-<n>` `PASS` entry is in `evidence.md`, and `state.yaml` has `phase: gate2` (or `archive` when `auto: true`).
+
 ## Mode Selection
 
 - **Drift Check (`/skiller-review --drift [domain]`)**: Jump to **Drift Detection Mode** below.
@@ -27,12 +30,13 @@ If `review_iteration >= limits.max_review_iterations` on entry because the user 
 Increment `review_iteration` at the start of each pass so the first pass is `REVIEW-1` (`review_iteration: 1`), the second is `REVIEW-2`, etc.
 
 ### 1. Run Read-Only Dual-Axis Review
-Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). **Reviewers MUST NOT edit any files** — only the coordinator applies fixes in Step 3 to avoid concurrent edit conflicts.
+Execute **2 independent read-only review lenses** (in parallel subagents if available; sequentially in degraded mode). Reviewers report and leave files unedited; the coordinator applies fixes in Step 3, which avoids concurrent edit conflicts.
 
 - **Reviewer A — Spec & Traceability Compliance (Read-Only)**:
   - Read `.skiller/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>...HEAD`.
   - Build a traceability matrix: every `REQ-*` and `Given/When/Then` scenario -> corresponding test(s) (or justified escape hatch) -> passing entry in `evidence.md`.
   - Flag any missing requirement, untested scenario, or unverified claim.
+  - **State transitions**: for every state, status, or phase transition the diff introduces or changes (a status set, kept, or reopened; a `phase` moved; a flag flipped), check that a `REQ-*` covers it and that it agrees with the consistency rules already written in the specs, `design.md`, and the code. A transition without a requirement, or a new requirement about a state or status that no consistency rule enforces, is a blocker: missing invariants are the defects that line-by-line review misses.
   - **`refactor` variant**: replace the `REQ-*` matrix with an **invariant matrix** (invariant from `proposal.md` -> test from `design.md` -> green `evidence.md` entry), confirm public contracts listed in `design.md` are unchanged in the diff, and flag any modified test assertion beyond mechanical import/rename updates.
 
 - **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
@@ -42,7 +46,9 @@ Execute **2 independent read-only review lenses** (in parallel subagents if avai
   - Apply every `STD-*` rule whose **Applied at** includes `review` to the lines added or modified in the diff only (moved-unchanged code and pre-existing code are out of scope). Cite each finding as `STD-NN` with `file:line`, and classify it by the rule's level: `MUST`/`AVOID` -> **blocker**, `SHOULD` -> **advisory**.
 
 ### 2. Full Verification Run (`Prove It Works`)
-The coordinator runs the repository's configured suite from `.skiller/config.yaml` (`test`, `lint`, `typecheck`, `build`) directly and appends results to `.skiller/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
+Run the suite only when something changed since the last full run:
+- **Reuse** when all of these hold: the working tree is clean outside `.skiller/`, HEAD is still the final slice's commit (`git log -1 --format=%s` matches its commit message in `tasks.md`), and the latest `evidence.md` entry for that slice is a `PASS` covering every configured command (`test`, `lint`, `typecheck`, `build` from `.skiller/config.yaml`). Append a `REVIEW-<iteration>` entry with `HEAD` (`git rev-parse --short HEAD`) and `Reused: <entry heading>` instead of re-running.
+- **Run** otherwise (a review fix commit, a dirty tree, or a slice entry that covered only part of the suite): the coordinator runs the configured suite directly and appends the results, with `HEAD`, to `.skiller/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
 
 ### 3. Bounded Fix Loop & Gate 2 Transition
 Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blockers: they are listed in the review summary and never trigger or consume a fix iteration.
@@ -50,8 +56,8 @@ Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blo
 - **If blockers exist**:
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):
      - If `review_iteration >= limits.max_review_iterations` (default `2`):
-       - **STOP and escalate to the user** with the remaining findings and traceability gaps.
-  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages **explicitly** only the fixed files plus `state.yaml` and `evidence.md` (never `git add -A`; when `local: true` in `.skiller/config.yaml`, stage **only** the fixed code/test files and omit `.skiller/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
+       - Escalate to the user with the remaining findings and traceability gaps: a third pass of the same fixes rarely converges.
+  2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages the fixed files by name plus `state.yaml` and `evidence.md` (no `git add -A`, which would sweep in unrelated work; when `local: true` in `.skiller/config.yaml`, stage just the fixed code/test files and omit `.skiller/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If both reviewers pass AND full verification is green**:
   - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary (including any `STD-*` advisories).
   - Check `state.yaml.auto`:

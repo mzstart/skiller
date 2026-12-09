@@ -1,7 +1,7 @@
 # Verification Evidence: {{TITLE}}
 
 > Change: `.skiller/changes/{{SLUG}}/`
-> All claims of completion MUST be backed by real command executions recorded below.
+> Each completion claim is backed by a real command execution recorded below.
 
 ## Entries
 
@@ -10,8 +10,16 @@
 - **Command**: `<exact command>`
 - **Exit Code**: `0`
 - **Outcome**: PASS | FAIL
+- **HEAD**: `<git rev-parse --short HEAD>` (REVIEW-N entries)
+- **Reused**: `<heading of the entry reused>` (REVIEW-N only, when nothing changed since that run; then omit Command, Exit Code, and Snippet, and write `Outcome: PASS (reused)`)
 - **Snippet**:
 ```text
 <concise relevant output lines>
 ```
+
+Harness issue (an instruction that was contradictory or impossible to follow):
+### [YYYY-MM-DD HH:MM] HARNESS-ISSUE — <skill file>
+- **Instruction**: <quoted instruction>
+- **What happened**: <observed conflict or blocker>
+- **Decision**: <interpretation chosen and why>
 -->

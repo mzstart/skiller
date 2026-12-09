@@ -23,7 +23,7 @@ Use for replacing legacy code/modules with modern implementations or executing m
    - Verify working tree is clean (aside from `.skiller/changes/<slug>/`), set `gates.gate1_approved: true`, create branch `migrate/<slug>`, and commit `.skiller/changes/<slug>/` (`docs(skiller): spec <slug>`).
 4. **Incremental Migration (`../skiller-build/SKILL.md`)**:
    - Run `SLICE-01` first to lock down characterization tests.
-   - Execute each migration slice via fresh subagent (or sequential fallback) with **coordinator-verified** parity checks + `evidence.md` + 1 commit per slice (easy rollback!).
+   - Execute each migration slice (a fresh subagent suits most of them: migrations are risky, see `skiller-build` Step 2) with **coordinator-verified** parity checks + `evidence.md` + 1 commit per slice (easy rollback!).
    - Max 3 attempts per slice.
 5. **Dual Review & Full Parity Verify (`../skiller-review/SKILL.md`)**:
    - Read-only dual review checking that every parity `REQ-*` has green characterization/parity evidence and no orphaned legacy references remain (max 2 iterations).

@@ -12,7 +12,7 @@ description: >-
 Build an accurate, evidence-backed picture of a code area **before** anyone decides what to change. Strictly read-only.
 
 ## Hard Rules
-- **Never** edit, create, or delete files, install dependencies, or run commands with side effects (no migrations, no writes to DBs, no network calls that mutate state). Running read-only test/list commands is allowed.
+- Leave the workspace untouched: no file edits, creations or deletions, no dependency installs, no commands with side effects (migrations, DB writes, mutating network calls). Callers rely on exploration being free of side effects, so they can run it at any phase. Read-only test/list commands are fine.
 - Every claim cites its source: `path:line`, a commit hash, or a command output. Mark anything inferred as **(inferred)**.
 - Stop when the question is answered; do not map the whole repository.
 
