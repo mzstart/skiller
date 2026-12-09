@@ -12,6 +12,9 @@ description: >-
 
 Verify implementation quality, requirement traceability, and spec alignment.
 
+- **Goal**: find what the diff gets wrong against the spec and the codebase standards, fix it within scope, and prove the result.
+- **Done when**: no blocker remains, a `REVIEW-<n>` `PASS` entry is in `evidence.md`, and `state.yaml` has `phase: gate2` (or `archive` when `auto: true`).
+
 ## Mode Selection
 
 - **Drift Check (`/skiller-review --drift [domain]`)**: Jump to **Drift Detection Mode** below.

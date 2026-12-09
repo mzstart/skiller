@@ -12,6 +12,9 @@ description: >-
 
 Implement `.skiller/changes/<slug>/tasks.md` slice by slice under strict verification and bounded retry rules.
 
+- **Goal**: each slice implemented inside its `Allowed Files`, with behavior proven by commands the coordinator actually observed.
+- **Done when**: every slice is `[x]` with a `PASS` entry in `evidence.md` and one commit, and `state.yaml` has `phase: review`.
+
 ## Preconditions
 1. **Resolve active change** using `../skiller/references/skiller-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
 2. Read `.skiller/changes/<slug>/state.yaml`.
@@ -28,6 +31,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
    - Check `state.yaml`:
      - If `current_slice != <SLICE-XX>`: set `phase: build`, `current_slice: <SLICE-XX>`, `slice_attempts: 0`, `updated_at`.
      - If resuming the **same** `current_slice`: **preserve** existing `slice_attempts` (only reset to `0` if the user explicitly asked to retry after an escalation).
+   - If `auto: true` and the elapsed time since `state.yaml.started_at` exceeds `timebox`, stop before starting this slice and report progress: the user set that budget to bound unattended work.
    - If `slice_attempts >= limits.max_slice_attempts` (default `3`), ask the user how to proceed before retrying: repeated failures usually mean the slice or the spec is wrong, not the code.
    - Construct the slice brief using [slice-brief.md.tmpl](./resources/slice-brief.md.tmpl) containing just what the fresh worker needs (extra context dilutes its focus) (slice goal, covered `REQ-*` + `Given/When/Then` scenarios, `design.md` interfaces, `Allowed Files`, `config.yaml` commands, TDD mode / escape hatch, Laziness Protocol, and `{{CODEBASE_STANDARDS_PATH}}` set to the absolute path of [../skiller/references/codebase-standards.md](../skiller/references/codebase-standards.md) resolved from this skill's directory). If the worker cannot read files outside the project workspace, the coordinator pastes the `MUST`/`AVOID` rules whose **Applied at** includes `review` from that file into the brief instead (at runtime only, never into skill files).
 
@@ -35,7 +39,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
    - **If subagents are available**: invoke a fresh coding subagent with the Slice Brief.
    - **If subagents are unavailable (degraded mode)**: execute the Slice Brief directly in the current session, strictly honoring its file scope and rules.
    - Require the worker to report the **Red** failing test command + error line (unless `escape-hatch` is documented in `design.md`, or the slice is `TDD Mode: characterize` — green on current code + vacuity check instead — or `TDD Mode: invariant`).
-   - **Invariant slices (`refactor`)**: before dispatching, the coordinator runs the full test suite and logs it as `SLICE-XX PRE`; it must be green, otherwise STOP (the previous slice or the baseline is broken).
+   - **Invariant slices (`refactor`)**: before dispatching, the coordinator runs the full test suite and logs it as `SLICE-XX PRE`; it must be green, otherwise stop and report: the previous slice or the baseline is broken, and refactoring on red hides the cause.
    - Check **Promotion Triggers** (`quickfix` / `bugfix` outgrowing scope -> pause and consult `../skiller/references/reclassification.md`).
 
 3. **Coordinator Scope Check, Verification & Bounded Retry (`Prove It Works`)**:

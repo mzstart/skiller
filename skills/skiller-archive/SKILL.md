@@ -12,6 +12,9 @@ description: >-
 
 Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|refactor|spike/<slug>`) before creating a PR**, so living specs and archival travel in the same PR as the code.
 
+- **Goal**: the change's delta specs merged into `.skiller/specs/` and its folder archived, on a branch in sync with `base_branch`.
+- **Done when**: living specs are updated, the folder is under `.skiller/archive/`, `state.yaml` has `phase: done`, and `/skiller-pr` can run.
+
 ## Preconditions
 1. **Resolve active change** using `../skiller/references/skiller-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
 2. Read `.skiller/changes/<slug>/state.yaml`, `tasks.md` (absent for `discovery`: read `report.md` instead), and `evidence.md`.

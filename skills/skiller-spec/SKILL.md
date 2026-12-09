@@ -12,6 +12,9 @@ description: >-
 
 Create or refine `.skiller/changes/<slug>/` and lock down intent before any production code is written (**Gate 1**).
 
+- **Goal**: a change folder the user can approve without guessing: scope, testable `REQ-*` with scenarios, design contracts, and vertical slices small enough to verify one by one.
+- **Done when**: the user approved Gate 1, `state.yaml` has `gates.gate1_approved: true` and `phase: build`, and the change branch exists.
+
 ## Inputs
 - Playbook (`feature`, `bugfix`, `migration`, or `refactor`; `discovery` only borrows Step 4's issue sync, see its playbook), `auto_mode` (`true` if `--auto` was passed to `/skiller`, else `false`), and user goal (or existing `<slug>` to refine).
 - `.skiller/config.yaml`, `AGENTS.md`, `GLOSSARY.md`, `.skiller/specs/*`, `docs/adr/*`, and `.skiller/blueprint/` (`blueprint.md` + domain specs) when it exists.
@@ -45,7 +48,7 @@ Run [../skiller-grill/SKILL.md](../skiller-grill/SKILL.md) with the current play
 Choose a concise kebab-case `<slug>` **without** playbook prefixes (`fix-` / `migrate-` / `refactor-`), so branches are cleanly `feat/<slug>`, `fix/<slug>`, `migrate/<slug>`, or `refactor/<slug>`.
 
 Write the required files from `./resources/` (keeping structural keywords `ADDED`/`MODIFIED`/`REMOVED`, `REQ-*`, `SHALL`/`MUST`, `Given`/`When`/`Then` in English and all prose in `user_language` from `.skiller/config.yaml`):
-- `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`, `domain` from Step 1b (else `null`), and **set `auto: true` if `--auto` was passed to `/skiller` (otherwise `false`)**.
+- `state.yaml` ([state.yaml.tmpl](./resources/state.yaml.tmpl)) — initialize `phase: gate1`, `gates.gate1_approved: false`, `domain` from Step 1b (else `null`), `started_at` (now), `timebox` (a budget the user gave, else `null`), and **set `auto: true` if `--auto` was passed to `/skiller` (otherwise `false`)**.
 - `proposal.md` ([proposal.md.tmpl](./resources/proposal.md.tmpl)) — Why, Scope, Out-of-scope, Risks (or Symptom & Root Cause for `bugfix`).
 - `specs/<domain>.md` ([delta-spec.md.tmpl](./resources/delta-spec.md.tmpl)) — Delta specs (`ADDED` / `MODIFIED` / `REMOVED`) with unique `REQ-<domain>-<NNN>` IDs, `SHALL`/`MUST` statements, and `Given`/`When`/`Then` scenarios. Check `.skiller/specs/<domain>.md` and active `.skiller/changes/*/specs/<domain>.md` so newly added `REQ-*` IDs start above the highest existing number. *(Optional for `bugfix` when no documented contract changes. Not used for `refactor`: requirements do not change; if one must, reclassify.)*
   - **Blueprint-attached change** (`state.yaml.domain` names a domain): write `specs/<domain>.md` and, under `ADDED`, copy the domain spec's `planned` requirements this change delivers **with their IDs unchanged** (statement + scenarios, refined if the grill sharpened them — mirror the refinement into the domain spec). A requirement the grill uncovers is **first** appended to `.skiller/blueprint/domains/<domain>/spec.md` (next free `REQ-<DOMAIN>-NNN`, `Status: planned`, `Implemented by: —`), then copied. Never mint an ID that exists only in the delta spec. For `domain: none` or no blueprint, the usual numbering above applies (also counting IDs reserved in `.skiller/blueprint/domains/<domain>/spec.md` when that file exists).

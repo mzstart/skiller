@@ -15,7 +15,7 @@ Use for spikes, technical studies, option comparisons, benchmarks, feasibility c
    - Choose a kebab-case `<slug>` (folder `.skiller/changes/<slug>/`, branch `spike/<slug>`).
 2. **🛑 Gate 1 — Framing Approval**:
    - Create `.skiller/changes/<slug>/` with:
-     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `auto: true` if `--auto` was passed to `/skiller`, else `false`)
+     - `state.yaml` ([state.yaml.tmpl](../../skiller-spec/resources/state.yaml.tmpl): `playbook: discovery`, `phase: gate1`, `started_at` (now), `timebox` (a budget the user gave, else `null`), `auto: true` if `--auto` was passed to `/skiller`, else `false`)
      - `proposal.md` (Question, Context, Decision criteria, Options to evaluate, Timebox, Out-of-scope)
      - `evidence.md` (initialized header)
    - Present the framing; wait for approval (a quick "ok" is enough).

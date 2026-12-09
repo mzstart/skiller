@@ -10,7 +10,7 @@ These rules apply across every Skiller skill and playbook.
 ## 2. Active Change Resolution (Standalone Sub-Skills)
 When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without an explicit `<slug>`:
 1. Scan `.skiller/changes/*/state.yaml` (excluding `.skiller/archive/`).
-2. If **0** active changes exist: STOP and ask the user to start one via `/skiller` or `/skiller-spec`.
+2. If **0** active changes exist: ask the user to start one via `/skiller` or `/skiller-spec`.
 3. If **1** active change exists: select it automatically.
 4. If **multiple** active changes exist: list each (`slug`, `playbook`, `phase`, `updated_at`) and ask the user which one to target.
 
@@ -32,8 +32,8 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 - **Escape Hatch**: Pure UI styling, infra/IaC, static config, or throwaway glue with no reasonable unit/integration test seam may skip TDD when it is justified in `design.md` and backed in `evidence.md` by the verbatim command and observed output for every alternative proof required in `design.md` (smoke test, build/lint output, CLI dry-run, schema/YAML check, or screenshot/DOM check).
 
 ## 6. Bounded Loops (Anti-Infinite-Loop Guardrails)
-- **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, STOP, update `state.yaml`, summarize what was tried and the exact error, and escalate to the user.
-- **Review -> Fix iterations**: Maximum `limits.max_review_iterations` (default **2**, i.e. 1 initial review pass + 1 fix-and-re-review pass; set to `3` in `.skiller/config.yaml` for 2 fix cycles). If issues persist at the limit, STOP and escalate to the user.
+- **Slice build retries**: Maximum `limits.max_slice_attempts` (default **3**) to turn a slice green. On the max failure, update `state.yaml`, summarize what was tried and the exact error, and hand over to the user.
+- **Review -> Fix iterations**: Maximum `limits.max_review_iterations` (default **2**, i.e. 1 initial review pass + 1 fix-and-re-review pass; set to `3` in `.skiller/config.yaml` for 2 fix cycles). If issues persist at the limit, escalate to the user.
 
 ## 7. Git Guardrails
 - Never commit directly to `base_branch` (`main`/`master`) during `feature`, `bugfix`, `migration`, `refactor`, or `discovery` playbooks. (For `quickfix` on `base_branch`, ask whether to commit directly or open a short branch.)
@@ -61,6 +61,18 @@ When `.skiller/blueprint/` exists, it is the root of all work: `blueprint > doma
 - Statuses move only at fixed points: `skiller-blueprint` (`todo` -> `specced` / `deferred`), `skiller-spec` Gate 1 (domain -> `in-progress`), `skiller-archive` (`REQ-*` -> `implemented`, domain -> `built` when all are).
 - Blueprint edits are committed only on a non-base branch (`blueprint/<slug>`, `blueprint/add-<name>`, or the change branch) after a passing Consistency Check.
 
-## 10. Multi-Tool Subagent Fallback
+## 10. Stops in `--auto`
+With `auto: true`, the user is not watching, so every question is a stall. Stop and ask only in these cases:
+- **Gate 1**: always a human stop, even in `--auto`.
+- **Merge conflict** during sync (`skiller-archive`).
+- **Limit reached**: `limits.max_slice_attempts` or `limits.max_review_iterations`.
+- **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`; stop at the next slice boundary.
+- **Irreversible or out-of-scope action**: push, PR, history rewrite, data deletion, or a file outside `Allowed Files` that the change cannot do without.
+- **Reclassification**: the work outgrew its playbook (`reclassification.md`).
+- **Blocked by the harness**: a skill instruction that is contradictory or impossible to follow, with no safe interpretation.
+
+Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md` or `proposal.md`, and keep going.
+
+## 11. Multi-Tool Subagent Fallback
 - When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run each build slice in a fresh subagent with the Slice Brief and run the dual review in 2 parallel **read-only** subagents.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.
