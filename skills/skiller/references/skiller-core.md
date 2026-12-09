@@ -69,10 +69,13 @@ With `auto: true`, the user is not watching, so every question is a stall. Stop 
 - **Timebox exceeded**: elapsed time since `state.yaml.started_at` passed `timebox`; stop at the next slice boundary.
 - **Irreversible or out-of-scope action**: push, PR, history rewrite, data deletion, or a file outside `Allowed Files` that the change cannot do without.
 - **Reclassification**: the work outgrew its playbook (`reclassification.md`).
-- **Blocked by the harness**: a skill instruction that is contradictory or impossible to follow, with no safe interpretation.
+- **Blocked by the harness**: a `HARNESS-ISSUE` (Section 12) with no safe interpretation.
 
 Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md` or `proposal.md`, and keep going.
 
 ## 11. Multi-Tool Subagent Fallback
 - When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, or a retry calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the dual review in 2 parallel read-only subagents: on a benchmark, the two independent lenses caught spec defects that a single combined reviewer missed.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.
+
+## 12. Harness Issues (`HARNESS-ISSUE`)
+When a skill instruction is contradictory, impossible in this environment, or works against the change's goal, do not work around it silently. Append a `HARNESS-ISSUE` entry to `evidence.md` (the instruction and its file, what happened, the interpretation chosen and why), then continue with the safest interpretation that keeps Gates, evidence, and `Allowed Files` intact. A slice worker reports it in its return and the coordinator logs it. Stop only when no safe interpretation exists (Section 10). `skiller-retro` turns these entries into workflow improvements, so the skills get fixed instead of worked around.

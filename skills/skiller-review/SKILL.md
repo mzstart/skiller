@@ -36,6 +36,7 @@ Execute **2 independent read-only review lenses** (in parallel subagents if avai
   - Read `.skiller/changes/<slug>/proposal.md`, `specs/*.md`, `tasks.md`, `evidence.md`, and `git diff <base_branch>...HEAD`.
   - Build a traceability matrix: every `REQ-*` and `Given/When/Then` scenario -> corresponding test(s) (or justified escape hatch) -> passing entry in `evidence.md`.
   - Flag any missing requirement, untested scenario, or unverified claim.
+  - **State transitions**: for every state, status, or phase transition the diff introduces or changes (a status set, kept, or reopened; a `phase` moved; a flag flipped), check that a `REQ-*` covers it and that it agrees with the consistency rules already written in the specs and skills. A transition without a requirement, or a new requirement that no rule enforces, is a blocker: missing invariants are the defects that line-by-line review misses.
   - **`refactor` variant**: replace the `REQ-*` matrix with an **invariant matrix** (invariant from `proposal.md` -> test from `design.md` -> green `evidence.md` entry), confirm public contracts listed in `design.md` are unchanged in the diff, and flag any modified test assertion beyond mechanical import/rename updates.
 
 - **Reviewer B — Code Standards & Laziness Audit (Read-Only)**:
