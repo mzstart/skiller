@@ -1,7 +1,7 @@
 # Verification Evidence: {{TITLE}}
 
 > Change: `.skiller/changes/{{SLUG}}/`
-> All claims of completion MUST be backed by real command executions recorded below.
+> Each completion claim is backed by a real command execution recorded below.
 
 ## Entries
 
@@ -10,6 +10,8 @@
 - **Command**: `<exact command>`
 - **Exit Code**: `0`
 - **Outcome**: PASS | FAIL
+- **HEAD**: `<git rev-parse --short HEAD>` (REVIEW-N and POST-SYNC entries)
+- **Reused**: `<heading of the entry reused>` (REVIEW-N only, when nothing changed since that run; then no Command is re-run)
 - **Snippet**:
 ```text
 <concise relevant output lines>

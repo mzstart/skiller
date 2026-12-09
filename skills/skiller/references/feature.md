@@ -19,7 +19,7 @@ Use for new capabilities, multi-slice work, API/schema/UI additions, or ambiguou
    - Present a concise summary of `proposal.md`, delta `REQ-*`, `design.md`, and the vertical slices.
    - Wait for explicit user approval. Once approved: set `gates.gate1_approved: true` in `state.yaml`, create branch `feat/<slug>` from `base_branch`, and commit `.skiller/changes/<slug>/` (`docs(skiller): spec <slug>`).
 4. **Build (`../skiller-build/SKILL.md`)**:
-   - Execute slices sequentially using fresh slice subagents (or sequential fallback) with `slice-brief.md.tmpl`.
+   - Execute slices sequentially, each inline or in a fresh subagent depending on context and risk, with `slice-brief.md.tmpl`.
    - Enforce Red-Green-Refactor TDD (or justified escape hatch), Laziness Protocol, and **coordinator-verified** *Prove It Works* (`evidence.md`).
    - Max 3 attempts per slice before escalating. Commit once per validated slice.
 5. **Review & Verify (`../skiller-review/SKILL.md`)**:

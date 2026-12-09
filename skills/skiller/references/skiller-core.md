@@ -74,5 +74,5 @@ With `auto: true`, the user is not watching, so every question is a stall. Stop 
 Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md` or `proposal.md`, and keep going.
 
 ## 11. Multi-Tool Subagent Fallback
-- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run each build slice in a fresh subagent with the Slice Brief and run the dual review in 2 parallel **read-only** subagents.
+- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, or a retry calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the dual review in 2 parallel read-only subagents: on a benchmark, the two independent lenses caught spec defects that a single combined reviewer missed.
 - **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.

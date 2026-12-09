@@ -45,7 +45,9 @@ Execute **2 independent read-only review lenses** (in parallel subagents if avai
   - Apply every `STD-*` rule whose **Applied at** includes `review` to the lines added or modified in the diff only (moved-unchanged code and pre-existing code are out of scope). Cite each finding as `STD-NN` with `file:line`, and classify it by the rule's level: `MUST`/`AVOID` -> **blocker**, `SHOULD` -> **advisory**.
 
 ### 2. Full Verification Run (`Prove It Works`)
-The coordinator runs the repository's configured suite from `.skiller/config.yaml` (`test`, `lint`, `typecheck`, `build`) directly and appends results to `.skiller/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
+Run the suite only when something changed since the last full run:
+- **Reuse** when all of these hold: the working tree is clean outside `.skiller/`, HEAD is still the final slice's commit (`git log -1 --format=%s` matches its commit message in `tasks.md`), and that slice's `evidence.md` entry is a `PASS` covering every configured command (`test`, `lint`, `typecheck`, `build` from `.skiller/config.yaml`). Append a `REVIEW-<iteration>` entry with `HEAD` (`git rev-parse --short HEAD`) and `Reused: <entry heading>` instead of re-running.
+- **Run** otherwise (a review fix commit, a dirty tree, or a slice entry that covered only part of the suite): the coordinator runs the configured suite directly and appends the results, with `HEAD`, to `.skiller/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
 
 ### 3. Bounded Fix Loop & Gate 2 Transition
 Advisory findings (`SHOULD` rules of `codebase-standards.md`) never count as blockers: they are listed in the review summary and never trigger or consume a fix iteration.

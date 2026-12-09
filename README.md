@@ -23,7 +23,7 @@
 - `/skiller-explore` — Read-only `trace` (callers, contracts, coverage) and `why` (Git archaeology) with cited findings.
 - `/skiller-grill` — Draft-first interview: a concise draft with sourced assumptions, stress-tested against playbook blind-spot lenses, then grouped trade-off questions (native multiple-choice UI with `multi-select` when available), per-playbook caps with an optional +1 targeted bonus round, producing a decision log.
 - `/skiller-spec` — Exploration (via `skiller-explore`), capped grill (via `skiller-grill`), and generation of `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, and vertical `tasks.md`. At Gate 1, opens (or updates) a GitHub issue for the change when `github.issues` is enabled.
-- `/skiller-build` — Sequential vertical-slice executor (fresh subagent per slice or sequential fallback), TDD + Laziness Protocol, `evidence.md`, and 1 commit per slice.
+- `/skiller-build` — Sequential vertical-slice executor (each slice inline or in a fresh subagent, chosen by context and risk), TDD + Laziness Protocol, `evidence.md`, and 1 commit per slice.
 - `/skiller-review` — Parallel dual-axis review (*Spec Compliance* vs *Code Standards*), bounded fix loop, plus `--drift` mode.
 - `/skiller-archive` — Merges delta specs into `.skiller/specs/`, moves change folder to `.skiller/archive/`, updates `GLOSSARY.md` / `docs/adr/`, commits on the change branch **before** `/skiller-pr`.
 - `/skiller-pr` — Generates a scannable PR description from `proposal.md`, slices, and `evidence.md`, linking the change's issue with `Closes #N`.
