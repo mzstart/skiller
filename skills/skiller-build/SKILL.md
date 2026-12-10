@@ -39,7 +39,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
    - **Fresh subagent** with the Slice Brief when one of these holds: the coordinator's context is already heavy (several slices done, long exploration), the slice is long or risky (many files, data, security, migration), or this is a retry (a cold context does not repeat the failed reasoning).
    - **Inline** otherwise: execute the Slice Brief in the current session, honoring its file scope and rules. A short, low-risk slice gains nothing from a cold start, which re-reads the context and costs tokens and time.
    - Announce the choice in one line. Without a subagent tool (degraded mode), always run inline.
-   - Require the worker to report the **Red** failing test command + error line (unless `escape-hatch` is documented in `design.md`, or the slice is `TDD Mode: characterize` — green on current code + vacuity check instead — or `TDD Mode: invariant`).
+   - Require the worker to report the **Red** failing test command + the failing line of each scenario's test (unless `escape-hatch` is documented in `design.md`, or the slice is `TDD Mode: characterize` — green on current code + vacuity check instead — or `TDD Mode: invariant`).
    - **Invariant slices (`refactor`)**: before dispatching, the coordinator runs the full test suite and logs it as `SLICE-XX PRE`; it must be green, otherwise stop and report: the previous slice or the baseline is broken, and refactoring on red hides the cause.
    - Check **Promotion Triggers** (`quickfix` / `bugfix` outgrowing scope -> pause and consult `../skiller/references/reclassification.md`).
 
@@ -55,7 +55,7 @@ For each unchecked slice (`SLICE-01`, `SLICE-02`, ...):
      - If `slice_attempts < max`: diagnose root cause from the observed failure output and retry via Step 2 in a fresh slice subagent (inline in degraded mode), passing the exact failure context in the brief (do not repeat the exact same failing edit).
 
 4. **Commit Validated Slice**:
-   - Append both the **Red** failing test proof (command + failing error line, unless `escape-hatch`; for `characterize` log the green run and the vacuity check; for `invariant` the `PRE` green run takes its place) and the **coordinator-observed** Green verification output to `.skiller/changes/<slug>/evidence.md` (if not already logged in Step 3).
+   - Append both the **Red** failing test proof (command + the failing line of each scenario's test, unless `escape-hatch`; for `characterize` log the green run and the vacuity check; for `invariant` the `PRE` green run takes its place) and the **coordinator-observed** Green verification output to `.skiller/changes/<slug>/evidence.md` (if not already logged in Step 3).
    - Mark `- [x] **SLICE-XX**` in `tasks.md` and update `state.yaml` (`updated_at`).
    - Stage files by name, never with `git add -A` (it would sweep unrelated work into the commit): the slice's scoped files plus `.skiller/changes/<slug>/{tasks.md,evidence.md,state.yaml}` — or, when `local: true` in `.skiller/config.yaml`, just the slice's scoped code and test files, since `.skiller/` stays out of Git in local mode. Create 1 Git commit using the slice's commit message.
 
