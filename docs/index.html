@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skiller: spec-driven engineering workflow for coding agents</title>
 <meta name="description" content="One command routes your task to the right playbook, locks intent in a spec you approve, builds in vertical slices with recorded proof, and reviews its own diff.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iU2tpbGxlciBsb2dvIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE0MTYxQiIgLz4KICA8Zz4KICAgIDxwYXRoIGQ9Ik0gMTYgOCBIIDMxLjggTCAyOC44IDE4IEggMjAgViAyNyBIIDI2LjEgTCAyMy4xIDM3IEggMTYgQyAxMi42OSAzNyAxMCAzNC4zMSAxMCAzMSBWIDE0IEMgMTAgMTAuNjkgMTIuNjkgOCAxNiA4IFoiIGZpbGw9IiNGNUYxRTgiIC8+CiAgICA8cGF0aCBkPSJNIDQ2LjYgOCBIIDU0IEwgNTEgMTggSCA0My42IFoiIGZpbGw9IiNGNUYxRTgiIC8+CiAgICA8cGF0aCBkPSJNIDQ4IDU2IEggMzIuMiBMIDM1LjIgNDYgSCA0NCBWIDM3IEggMzcuOSBMIDQwLjkgMjcgSCA0OCBDIDUxLjMxIDI3IDU0IDI5LjY5IDU0IDMzIFYgNTAgQyA1NCA1My4zMSA1MS4zMSA1NiA0OCA1NiBaIiBmaWxsPSIjRjVGMUU4IiAvPgogICAgPHBhdGggZD0iTSAxMyA0NiBIIDIwLjQgTCAxNy40IDU2IEggMTAgWiIgZmlsbD0iI0Y1RjFFOCIgLz4KICAgIDxwYXRoIGQ9Ik0gMzUgOCBIIDQzLjQgTCAyOSA1NiBIIDIwLjYgWiIgZmlsbD0iI0YwNjYyRSIgLz4KICA8L2c+Cjwvc3ZnPg==">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mzstart.github.io/skiller/">
+<meta property="og:title" content="Skiller: spec-driven engineering workflow for coding agents">
+<meta property="og:description" content="One command routes your task to the right playbook, locks intent in a spec you approve, builds in vertical slices with recorded proof, and reviews its own diff.">
+<meta property="og:image" content="https://raw.githubusercontent.com/mzstart/skiller/main/assets/skiller-full-s-slash-og-1280x640.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Skiller logo: spec-driven engineering workflow for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/mzstart/skiller/main/assets/skiller-full-s-slash-og-1280x640.png">
+<meta name="theme-color" content="#14161B">
 <style>
   :root {
     --ink: #14161B; --ink-2: #1B1E25; --ink-3: #232731; --line: #2E333E;
@@ -26,8 +38,8 @@
   .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1rem;
     padding: .7rem clamp(1rem, 4vw, 3rem); background: rgba(20,22,27,.88); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line); }
-  .brand { font-weight: 800; letter-spacing: .02em; color: var(--paper); text-decoration: none; }
-  .brand span { color: var(--ember); }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--paper); text-decoration: none; }
+  .brand svg { width: 1.5rem; height: 1.5rem; flex: none; }
   .topnav { display: flex; gap: 1.1rem; margin-left: auto; font-size: .9rem; }
   .topnav a { color: var(--muted); text-decoration: none; }
   .topnav a:hover { color: var(--paper); }
@@ -57,6 +69,7 @@
 
   /* Hero */
   .hero h1 span { color: var(--ember); }
+  .hero-mark { display: block; width: clamp(3.5rem, 9vw, 5.5rem); height: auto; margin: 0 0 1.6rem; color: var(--paper); }
   .terminal { margin-top: 2.5rem; background: #0E1014; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; max-width: 760px; }
   .terminal-bar { display: flex; gap: .4rem; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
   .terminal-bar i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); }
@@ -168,7 +181,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#s-hero">skill<span>er</span></a>
+  <a class="brand" href="#s-hero"><svg class="brand-mark" viewBox="10 8 44 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 16 8 H 31.8 L 28.8 18 H 20 V 27 H 26.1 L 23.1 37 H 16 C 12.69 37 10 34.31 10 31 V 14 C 10 10.69 12.69 8 16 8 Z"/><path fill="currentColor" d="M 46.6 8 H 54 L 51 18 H 43.6 Z"/><path fill="currentColor" d="M 48 56 H 32.2 L 35.2 46 H 44 V 37 H 37.9 L 40.9 27 H 48 C 51.31 27 54 29.69 54 33 V 50 C 54 53.31 51.31 56 48 56 Z"/><path fill="currentColor" d="M 13 46 H 20.4 L 17.4 56 H 10 Z"/><path fill="#F0662E" d="M 35 8 H 43.4 L 29 56 H 20.6 Z"/></svg>skiller</a>
   <nav class="topnav" aria-label="Sections">
     <a href="#s-pipeline">Pipeline</a>
     <a href="#s-playbooks">Playbooks</a>
@@ -183,6 +196,7 @@
 <main>
   <section class="slide hero" id="s-hero" aria-labelledby="h-hero">
     <div class="wrap">
+      <svg class="hero-mark" viewBox="10 8 44 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 16 8 H 31.8 L 28.8 18 H 20 V 27 H 26.1 L 23.1 37 H 16 C 12.69 37 10 34.31 10 31 V 14 C 10 10.69 12.69 8 16 8 Z"/><path fill="currentColor" d="M 46.6 8 H 54 L 51 18 H 43.6 Z"/><path fill="currentColor" d="M 48 56 H 32.2 L 35.2 46 H 44 V 37 H 37.9 L 40.9 27 H 48 C 51.31 27 54 29.69 54 33 V 50 C 54 53.31 51.31 56 48 56 Z"/><path fill="currentColor" d="M 13 46 H 20.4 L 17.4 56 H 10 Z"/><path fill="#F0662E" d="M 35 8 H 43.4 L 29 56 H 20.6 Z"/></svg>
       <p class="eyebrow">Agent skills · Claude Code · Antigravity · Gemini CLI</p>
       <h1 id="h-hero">Ship with agents.<br><span>Keep the intent.</span></h1>
       <p class="lead">Skiller is a spec-driven engineering workflow for coding agents. One command routes your task to the right playbook, locks intent in a spec you approve, builds in vertical slices with recorded proof, and reviews its own diff.</p>
