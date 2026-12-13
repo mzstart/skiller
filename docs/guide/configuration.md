@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/skiller-logo-dark.svg">
+  <img src="../../assets/skiller-logo-light.svg" alt="Skiller" width="160">
+</picture>
+
 # Configuration
 
 [← README](../../README.md) · [Getting started](getting-started.md) · [Concepts](concepts.md) · [Playbooks](playbooks.md) · [Skills](skills.md) · **Configuration**
