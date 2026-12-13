@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skiller-logo-dark.svg">
+  <img src="assets/skiller-logo-light.svg" alt="Skiller" width="240">
+</picture>
+
 # Skiller
 
 **Spec-driven engineering workflow for coding agents, shipped as agent skills.**

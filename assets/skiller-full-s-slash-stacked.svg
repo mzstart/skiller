@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 160" width="448" height="320" fill="none" role="img" aria-label="Skiller stacked logo">
+  <g transform="translate(74, 16) scale(1.1875)">
+    <path d="M 16 8 H 31.8 L 28.8 18 H 20 V 27 H 26.1 L 23.1 37 H 16 C 12.69 37 10 34.31 10 31 V 14 C 10 10.69 12.69 8 16 8 Z" fill="#F5F1E8" />
+    <path d="M 46.6 8 H 54 L 51 18 H 43.6 Z" fill="#F5F1E8" />
+    <path d="M 48 56 H 32.2 L 35.2 46 H 44 V 37 H 37.9 L 40.9 27 H 48 C 51.31 27 54 29.69 54 33 V 50 C 54 53.31 51.31 56 48 56 Z" fill="#F5F1E8" />
+    <path d="M 13 46 H 20.4 L 17.4 56 H 10 Z" fill="#F5F1E8" />
+    <path d="M 35 8 H 43.4 L 29 56 H 20.6 Z" fill="#F0662E" />
+  </g>
+  <text x="112" y="136" text-anchor="middle" fill="#F5F1E8" font-family="'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.03em">skiller</text>
+</svg>
