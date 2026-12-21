@@ -19,7 +19,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 1. **Resolve active change** using `../skiller/references/skiller-core.md` (Section 2: Active Change Resolution: handle 0, 1, or >1 changes).
 2. Read `.skiller/changes/<slug>/state.yaml`, `tasks.md` (absent for `discovery`: read `report.md` instead), and `evidence.md`.
 3. Verify (except `discovery`, see its variant below) all slices in `tasks.md` are `[x]`, `evidence.md` has passing review/verification entries, and `(state.yaml.gates.gate2_approved == true || state.yaml.auto == true)`.
-   - If neither `gate2_approved` nor `auto` is `true`, **STOP at Gate 2** and request approval first.
+   - If neither `gate2_approved` nor `auto` is `true`, present the review summary and the **How to Test & Data Provenance** block from [../skiller/references/skiller-core.md](../skiller/references/skiller-core.md) Section 13 (for code playbooks), **STOP at Gate 2**, and request approval first.
    - **`discovery` variant**: there are no slices or review passes. Instead verify `report.md` exists with a filled `## Recommendation`, and `git diff --name-only <base_branch>...HEAD` touches only `.skiller/changes/<slug>/`, plus `docs/adr/` and `.skiller/specs/` files the user approved in the report phase. Skip Step 2's delta merge (an approved starter spec is already written in `.skiller/specs/`).
 4. Verify current branch is the change branch (not `base_branch`) — except for `discovery` when `local: true` in `.skiller/config.yaml`, which runs without a branch.
 

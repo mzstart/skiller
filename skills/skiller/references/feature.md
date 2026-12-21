@@ -25,8 +25,8 @@ Use for new capabilities, multi-slice work, API/schema/UI additions, or ambiguou
 5. **Review & Verify (`../skiller-review/SKILL.md`)**:
    - Run read-only parallel Dual-Axis Review (Spec & Traceability Compliance vs Code Standards & Laziness) + full test/build verification.
    - Bounded fix loop by the coordinator (max 2 iterations; escalate if unresolved).
-6. **🛑 Gate 2 — Human Approval** *(skipped only if `auto: true` and Review/Verify are green)*:
-   - Present changed files, `REQ-*` coverage matrix, and `evidence.md` summary.
+6. **🛑 Gate 2 — Human Approval** *(skipped only if `auto: true` and Review/Verify are green; the test guide still appears in the `--auto` summary)*:
+   - Present changed files, `REQ-*` coverage matrix, `evidence.md` summary, and the **How to Test & Data Provenance** block ([skiller-core.md](./skiller-core.md) Section 13).
    - On approval, set `gates.gate2_approved: true` and `phase: archive` in `state.yaml`.
 7. **Archive & PR (`../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`)**:
    - Run `skiller-archive` **on `feat/<slug>` before `skiller-pr`**: check `REQ-*` collisions, merge delta specs into `.skiller/specs/`, move change folder to `.skiller/archive/`, update `GLOSSARY.md`/`docs/adr/` if needed, commit.

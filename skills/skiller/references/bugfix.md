@@ -24,5 +24,6 @@ Use for crashes, regressions, wrong behavior, or security bugs. Philosophy: **re
    - Write/run the failing regression test first (Red) -> apply minimal fix under Laziness Protocol (Green) -> coordinator re-runs regression + impacted suite (*Prove It Works*, log in `evidence.md`) -> 1 commit.
 5. **Fast Review (`../skiller-review/SKILL.md`)**:
    - Read-only review checking that regression test covers root cause, diff is minimal, and no unintended side effects exist (max 2 iterations).
-6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+6. **🛑 Gate 2 *(skipped if `auto: true`; the test guide still appears in the `--auto` summary)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+   - Present changed files, regression evidence, and the **How to Test & Data Provenance** block ([skiller-core.md](./skiller-core.md) Section 13).
    - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `<slug>/` via `git mv` (and sync delta spec if any) on `fix/<slug>` and run `skiller-pr`.

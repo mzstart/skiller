@@ -38,7 +38,7 @@ Parse the user's invocation:
      - `review` -> load `../skiller-review/SKILL.md`.
      - `gate2`:
        - If `gates.gate2_approved == true` or `auto == true` -> set `phase: archive` and load `../skiller-archive/SKILL.md`.
-       - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` (or `report.md` for `discovery`) and ask for Gate 2 approval:
+       - Otherwise (`gate2_approved == false`) -> summarize review & `evidence.md` (or `report.md` for `discovery`), include the **How to Test & Data Provenance** block from [skiller-core.md](./references/skiller-core.md) Section 13 for code playbooks (rebuilt from the diff and change artifacts), and ask for Gate 2 approval:
          - On approval: set `gates.gate2_approved: true`, `phase: archive`, and load `../skiller-archive/SKILL.md`.
          - On rejection / refinement request for `discovery`: if the question or criteria change -> set `phase: gate1`, `gates.gate1_approved: false`, and re-frame via Phase 2 of [references/discovery.md](./references/discovery.md); otherwise -> set `phase: investigate` and resume Phase 3 to complete the report.
          - On rejection / refinement request (other playbooks): if scope/requirements change -> set `phase: spec`, `gates.gate1_approved: false`, and load `../skiller-spec/SKILL.md`; if implementation tweaks only -> re-open an affected slice (`[ ]`) or add a new slice in `tasks.md`, set `phase: build`, `review_iteration: 0`, and load `../skiller-build/SKILL.md`.
