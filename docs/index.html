@@ -208,7 +208,7 @@
       </div>
       <div class="terminal" aria-label="Example session">
         <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <pre><span class="ln t-cmd">&gt; /skiller add CSV export to the reports page</span><span class="ln t-dim">  playbook: <span class="t-ember">feature</span> · mode: interactive</span><span class="ln t-dim">  grill: 2 questions · 6 assumptions sourced</span><span class="ln t-ember">  🛑 Gate 1: spec + 3 slices approved → feat/csv-export</span><span class="ln t-dim">  SLICE-01 red → green <span class="t-ok">✓</span> evidence.md · commit</span><span class="ln t-dim">  SLICE-02 red → green <span class="t-ok">✓</span>   SLICE-03 red → green <span class="t-ok">✓</span></span><span class="ln t-sky">  review A (spec) + B (standards): 0 blockers</span><span class="ln t-ember">  🛑 Gate 2 → archive → PR ready</span></pre>
+        <pre><span class="ln t-cmd">&gt; /skiller add CSV export to the reports page</span><span class="ln t-dim">  playbook: <span class="t-ember">feature</span> · mode: interactive · ui: <span class="t-sky">adopt</span></span><span class="ln t-dim">  grill: 2 questions · 6 assumptions sourced</span><span class="ln t-ember">  🛑 Gate 1: spec + 3 slices approved → feat/csv-export</span><span class="ln t-dim">  SLICE-01 red → green <span class="t-ok">✓</span> evidence.md · commit</span><span class="ln t-dim">  SLICE-02 (UI) <span class="t-ok">✓</span>   SLICE-03 red → green <span class="t-ok">✓</span></span><span class="ln t-sky">  review A (spec) + B (standards) + C (UI/WCAG): 0 blockers</span><span class="ln t-ember">  🛑 Gate 2: test steps + data provenance (real vs mock) → archive → PR</span></pre>
       </div>
     </div>
   </section>
@@ -218,11 +218,13 @@
       <p class="eyebrow">01 · The problem</p>
       <h2 id="h-problem">Agents code fast. They also drift.</h2>
       <p class="lead">Left alone, an agent guesses what you meant, claims tests pass without running them, loops on the same failing fix, and forgets everything when the session ends.</p>
-      <div class="grid">
+      <div class="grid three">
         <div class="card pair"><span class="bad">Guesses the scope</span><span class="good">Gate 1: you approve the spec first</span></div>
         <div class="card pair"><span class="bad">"Tests pass", trust me</span><span class="good">Prove It Works: every run logged</span></div>
         <div class="card pair"><span class="bad">Retries forever</span><span class="good">Bounded loops: 3 attempts, 2 reviews</span></div>
         <div class="card pair"><span class="bad">Loses context</span><span class="good">state.yaml: resume anywhere</span></div>
+        <div class="card pair"><span class="bad">Generic "AI slop" UI</span><span class="good">skiller-ui: adopts or creates your design system</span></div>
+        <div class="card pair"><span class="bad">Hidden mocks at handoff</span><span class="good">Gate 2: test steps &amp; real vs mock provenance</span></div>
       </div>
     </div>
   </section>
@@ -271,12 +273,12 @@
       <p class="eyebrow">05 · Guardrails</p>
       <h2 id="h-guardrails">Rules that hold in every playbook.</h2>
       <div class="grid three">
-        <div class="card"><div class="stat">2</div><h3>Human gates</h3><p>Gate 1 locks intent before any code, even under <code>--auto</code>. Gate 2 approves the result.</p></div>
+        <div class="card"><div class="stat">2</div><h3>Human gates</h3><p>Gate 1 locks intent before any code, even under <code>--auto</code>. Gate 2 approves the result with concise test steps and real-vs-mock data provenance.</p></div>
         <div class="card"><div class="stat">0</div><h3>Unproven claims</h3><p>No "it passes" without a real command run, logged verbatim in <code>evidence.md</code>, red runs included.</p></div>
         <div class="card"><div class="stat">3 · 2</div><h3>Bounded loops</h3><p>At most 3 attempts per slice and 2 review passes. Then Skiller hands over instead of spinning.</p></div>
         <div class="card"><div class="stat">1</div><h3>Commit per slice</h3><p>One branch per change, files staged by name, never a push or history rewrite unless you ask.</p></div>
         <div class="card"><div class="stat">−</div><h3>Laziness Protocol</h3><p>The smallest diff that meets the spec. No speculative abstractions, no unrelated refactors.</p></div>
-        <div class="card"><div class="stat">18</div><h3>Codebase standards</h3><p><code>STD-01..18</code> for agent-friendly code, checked by the reviewer on the changed lines only.</p></div>
+        <div class="card"><div class="stat">3</div><h3>Review axes</h3><p>Spec traceability (A), <code>STD-01..18</code> standards &amp; laziness (B), and conditional UI/UX &amp; WCAG AA (C) on UI diffs.</p></div>
       </div>
       <p class="muted" style="margin-top:1.5rem">Try it without committing anything: <code>/skiller --local &lt;task&gt;</code> keeps every Skiller file out of Git.</p>
     </div>
@@ -327,11 +329,11 @@ const DATA = {
     { id: "route", phase: "/skiller", title: "Route", detail: "The router classifies the request into one of 7 playbooks and announces it with the mode (interactive or --auto, plus local). You can override it: /skiller bugfix …" },
     { id: "explore", phase: "skiller-explore", title: "Explore", detail: "Read-only trace of the affected code: callers, contracts, test coverage, glossary, living specs, ADRs, Git history. Every finding cites path:line." },
     { id: "grill", phase: "skiller-grill", title: "Grill", detail: "A concise draft of what Skiller understood, each point tagged request / found in path:line / assumption, then only the high-risk trade-off questions. Answer ok to take every recommendation." },
-    { id: "spec", phase: "skiller-spec", title: "Spec", detail: "proposal.md, delta specs with REQ-* and Given/When/Then scenarios, design.md (contracts, test seams), tasks.md (vertical slices, each with its verification command)." },
+    { id: "spec", phase: "skiller-spec", title: "Spec", detail: "proposal.md, delta specs with REQ-* and Given/When/Then scenarios, design.md (contracts, test seams, plus an adopt/create UI contract & .skiller/design-system.md on UI work), and tasks.md vertical slices." },
     { id: "gate1", phase: "you", title: "Gate 1", gate: true, detail: "You approve intent before any code exists. Skiller then checks the tree is clean, creates feat/<slug> and commits the spec. Holds even in --auto." },
-    { id: "build", phase: "skiller-build", title: "Build", detail: "One vertical slice at a time: failing test, minimal code, verification re-run by the coordinator and logged in evidence.md, one commit. At most 3 attempts per slice." },
+    { id: "build", phase: "skiller-build", title: "Build", detail: "One vertical slice at a time: failing test, minimal code, UI/UX subagent & adaptive checks on UI: true slices, verification re-run by the coordinator in evidence.md, one commit. At most 3 attempts per slice." },
     { id: "review", phase: "skiller-review", title: "Review", detail: "Independent read-only reviewers: A checks every REQ-* maps to a test and passing evidence, B checks standards and laziness, and C checks UI/UX & accessibility on UI diffs. Only the coordinator fixes. At most 2 passes." },
-    { id: "gate2", phase: "you", title: "Gate 2", gate: true, detail: "You approve the result: changed files, requirement coverage, evidence summary, plus a concise How to Test & Data Provenance guide (steps and real vs mocked data). Stop skipped in --auto when review and verification are green, while the test guide still prints." },
+    { id: "gate2", phase: "you", title: "Gate 2", gate: true, detail: "You approve the result: changed files, requirement coverage, evidence summary, plus a concise How to Test & Data Provenance guide (2–5 steps and real vs MOCK/STUB/FIXTURE/HARDCODED data). In --auto, the stop is skipped when green, while the test guide still prints." },
     { id: "archive", phase: "skiller-archive", title: "Archive", detail: "Merge the base branch (never rebase), re-verify, merge delta specs into the living specs in .skiller/specs/, move the change folder to .skiller/archive/." },
     { id: "pr", phase: "skiller-pr", title: "PR", detail: "A scannable title and body from the proposal, slices and evidence — including How to Test & Data Provenance — with Closes #N when an issue exists. Pushed or opened only when you ask." }
   ],
@@ -357,8 +359,8 @@ const DATA = {
     { name: "state.yaml", role: "Where the change stands. /skiller with no argument reads it to resume.", sample: "playbook: feature\nphase: build\nbranch: feat/csv-export\ncurrent_slice: SLICE-02\nslice_attempts: 1\ngates:\n  gate1_approved: true\n  gate2_approved: false\ntimebox: 2h" },
     { name: "proposal.md", role: "Why, scope, out of scope, decisions and risks: the intent you approve at Gate 1.", sample: "## Why\nAnalysts copy report tables by hand.\n\n## Out of scope\n- XLSX export\n- Scheduled exports" },
     { name: "specs/reports.md", role: "Delta specs: requirements this change adds, modifies or removes. They merge into the living specs at archive.", sample: "### REQ-REPORTS-004: CSV export\nThe reports page SHALL export the visible rows.\n\n- Given a report filtered to 3 rows\n- When the user clicks \"Export CSV\"\n- Then a file with a header and 3 rows downloads" },
-    { name: "design.md", role: "Contracts, types, touched files and test seams, decided before the first line of code.", sample: "## Contracts\ntoCsv(rows: ReportRow[]): string\n\n## Test seams\nunit: toCsv on fixtures\ne2e: click Export, read download" },
-    { name: "tasks.md", role: "Vertical slices, each citing the REQ-* it covers and the command that proves it.", sample: "- [x] SLICE-01: toCsv + escaping\n  Covers: REQ-REPORTS-004\n  Verify: npm test -- csv\n- [ ] SLICE-02: Export button\n  Verify: npm run e2e -- export" },
+    { name: "design.md", role: "Contracts, types, touched files, test seams, and (on UI changes) the UI/UX contract linked to .skiller/design-system.md.", sample: "## Contracts\ntoCsv(rows: ReportRow[]): string\n\n## UI / UX Contract\nmode: adopt (.skiller/design-system.md)\nstates: default, loading, empty, error\n\n## Test seams\nunit: toCsv on fixtures\ne2e: click Export, read download" },
+    { name: "tasks.md", role: "Vertical slices, each citing the REQ-* it covers, UI flag when applicable, and the command that proves it.", sample: "- [x] SLICE-01: toCsv + escaping\n  Covers: REQ-REPORTS-004\n  Verify: npm test -- csv\n- [ ] SLICE-02: Export button\n  UI: true\n  Verify: npm run e2e -- export" },
     { name: "evidence.md", role: "Every verification run, pass or fail: timestamp, verbatim command, exit code, output.", sample: "### SLICE-01 GREEN\nCommand: npm test -- csv\nExit code: 0\n✓ escapes quotes and commas (4 ms)\n✓ keeps column order (2 ms)\nTests: 2 passed" }
   ],
   skills: [
@@ -367,12 +369,12 @@ const DATA = {
     { name: "skiller-blueprint", role: "Greenfield map: a polygon of 1-10 domains and one target spec per domain.", kind: "setup" },
     { name: "skiller-explore", role: "Read-only trace (callers, contracts, coverage) and why (Git archaeology).", kind: "helper" },
     { name: "skiller-grill", role: "Draft-first interview with per-playbook question caps.", kind: "helper" },
-    { name: "skiller-ui", role: "UI/UX specialist: adopts existing design codes or defines a modern system in .skiller/design-system.md.", kind: "helper" },
-    { name: "skiller-spec", role: "Writes proposal, delta specs, design and slices, then runs Gate 1.", kind: "phase" },
-    { name: "skiller-build", role: "Builds slice by slice: TDD, minimal diff, evidence, one commit per slice.", kind: "phase" },
-    { name: "skiller-review", role: "Dual-axis review with a bounded fix loop, plus a --drift check.", kind: "phase" },
+    { name: "skiller-ui", role: "UI/UX specialist: adopts existing design codes or creates a modern system in .skiller/design-system.md, plus standalone audit/extract and Reviewer C.", kind: "helper" },
+    { name: "skiller-spec", role: "Writes proposal, delta specs, design (with UI contract on UI work) and slices, then runs Gate 1.", kind: "phase" },
+    { name: "skiller-build", role: "Builds slice by slice: TDD, UI subagent on UI: true slices, minimal diff, evidence, one commit per slice.", kind: "phase" },
+    { name: "skiller-review", role: "Independent reviewers A (spec), B (standards), C (UI/WCAG on UI diffs), Gate 2 test & data provenance guide, plus --drift.", kind: "phase" },
     { name: "skiller-archive", role: "Syncs with the base branch, merges delta specs into living specs, archives.", kind: "phase" },
-    { name: "skiller-pr", role: "Scannable PR title and body from the proposal, slices and evidence.", kind: "phase" },
+    { name: "skiller-pr", role: "Scannable PR title and body from proposal, slices, evidence, and How to Test & Data Provenance.", kind: "phase" },
     { name: "skiller-retro", role: "Retrospective: proposes project rules and workflow fixes, applied on approval.", kind: "after" }
   ]
 };
