@@ -1,0 +1,55 @@
+# Design System: {{PROJECT_NAME}}
+
+- **Mode**: `{{ADOPT_OR_CREATE}}` <!-- adopt (extracted from existing codebase) | create (defined for greenfield/boilerplate) -->
+- **Detected Signals**: {{DETECTED_SIGNALS}} <!-- e.g. tailwind.config.ts, src/styles/tokens.css, src/components/ui/* -->
+- **Stack / Styling**: {{STYLING_STACK}} <!-- e.g. Tailwind CSS v4, CSS Modules, MUI, vanilla CSS -->
+- **Last Updated**: {{ISO_DATE}}
+
+## Aesthetic Direction
+- **Tone & Personality**: {{TONE}} <!-- e.g. editorial minimal, crisp developer tool, warm consumer SaaS -->
+- **Density & Rhythm**: {{DENSITY}} <!-- e.g. compact data workspace, airy marketing layout -->
+- **Visual Principles**:
+  - {{PRINCIPLE_1}}
+  - {{PRINCIPLE_2}}
+
+## Color Tokens
+<!-- In adopt mode: exact variable names / Tailwind classes / hex values from the codebase. -->
+<!-- In create mode: cohesive semantic palette meeting WCAG AA contrast (>= 4.5:1 text, >= 3:1 controls). -->
+
+| Role | Token / Class | Light | Dark (if supported) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Surface (page) | `{{BG_TOKEN}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | |
+| Surface (card/elevated) | `{{SURFACE_TOKEN}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | |
+| Text (primary) | `{{TEXT_PRIMARY}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | Contrast >= 4.5:1 |
+| Text (muted) | `{{TEXT_MUTED}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | Contrast >= 4.5:1 |
+| Border / hairline | `{{BORDER_TOKEN}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | |
+| Accent (primary action) | `{{ACCENT_TOKEN}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | Contrast >= 3:1 / 4.5:1 on label |
+| Status (success / warn / error) | `{{STATUS_TOKENS}}` | `{{LIGHT_HEX}}` | `{{DARK_HEX}}` | |
+
+## Typography
+- **Display / Headings**: `{{DISPLAY_FONT}}`
+- **Body**: `{{BODY_FONT}}`
+- **Monospace**: `{{MONO_FONT}}`
+- **Scale & Hierarchy**: {{TYPE_SCALE}} <!-- e.g. h1 2rem/1.15, h2 1.375rem/1.25, body 0.95rem/1.6, caption 0.8125rem -->
+
+## Spacing, Radius & Elevation
+- **Spacing Scale**: {{SPACING_SCALE}} <!-- e.g. 4px base (4, 8, 12, 16, 24, 32, 48, 64) -->
+- **Border Radii**: {{RADII}} <!-- e.g. sm 6px, md 10px, lg 16px, pill 9999px -->
+- **Elevation / Borders**: {{ELEVATION}} <!-- e.g. subtle 1px hairline borders, soft shadows on popovers only -->
+
+## Layout & Responsive Breakpoints
+- **Container / Grid**: {{LAYOUT_GRID}}
+- **Breakpoints**: Mobile `<= 640px` (verified at `375px`), Tablet `768px`, Desktop `>= 1024px`
+
+## Component Patterns & Required States
+- **Reusable Primitives**: {{COMPONENT_PATHS}} <!-- e.g. src/components/ui/Button.tsx, Card.tsx -->
+- **Required States**: `default`, `hover` / `focus-visible`, `loading` (skeleton/spinner), `empty` (clear next action), `error` (actionable message + retry), `disabled`.
+
+## Motion & Accessibility
+- **Transitions**: {{MOTION_RULES}} <!-- e.g. 150-200ms ease-out for interactive feedback -->
+- **Reduced Motion**: honor `@media (prefers-reduced-motion: reduce)` by disabling non-essential transitions and animations.
+- **Keyboard & Semantics**: native `button`/`a`/`input` controls, visible `:focus-visible` outlines, associated `<label>` / `aria-label` on icon-only controls.
+
+## Do / Avoid
+- **Do**: {{DO_RULE}}
+- **Avoid**: {{AVOID_RULE}}
