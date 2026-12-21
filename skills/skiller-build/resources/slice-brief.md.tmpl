@@ -16,6 +16,13 @@ You are executing a single vertical slice of `.skiller/changes/{{SLUG}}/`. Stay 
 - **Allowed Files to Modify/Create**:
 {{ALLOWED_FILES}}
 
+## UI / UX Context *(include when `UI: true` — omit for non-UI slices)*
+- **Specialist Guide**: Read `{{UI_SKILL_PATH}}` and `{{UI_CHECKLIST_PATH}}`.
+- **Design System**: Read `.skiller/design-system.md` (strictly reuse existing tokens/components in `adopt` mode; follow the modern direction in `create` mode).
+- **UI Contract** (from `design.md`):
+{{UI_CONTRACT}}
+- **Adaptive Verification**: verify all `blocker` rules in `ui-checklist.md` and configured build/lint commands; when a browser tool and local render target are available, verify desktop + mobile (~375px) rendering and report the result (or note `browser check skipped`).
+
 ## 3. Discipline Rules
 - **TDD Mode**: `{{TDD_MODE}}`
   - If `strict`: done when every scenario's test was seen failing (Red) before the code that makes it pass existed, then passes (Green) after a minimal implementation, refactored cleanly. One Red run for all scenarios is fine if every scenario's test fails in it; a test that already passes before the implementation has no Red. Mock only external boundaries.

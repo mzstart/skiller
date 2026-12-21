@@ -61,6 +61,7 @@ When work outgrows its playbook (a quickfix touching a public API, a refactor th
 | `/skiller-blueprint` | Greenfield project map: domain polygon and one spec per domain |
 | `/skiller-explore` | Read-only `trace` (callers, contracts, coverage) and `why` (Git archaeology) |
 | `/skiller-grill` | Draft-first interview with per-playbook question caps |
+| `/skiller-ui` | UI/UX specialist: adopts existing design codes or defines a modern system in `.skiller/design-system.md` |
 | `/skiller-spec` | Writes the change: `proposal.md`, delta specs, `design.md`, `tasks.md`, Gate 1 |
 | `/skiller-build` | Builds slice by slice: TDD, minimal diff, evidence, one commit per slice |
 | `/skiller-review` | Dual-axis review (spec compliance vs code standards), `--drift` check |
@@ -85,7 +86,7 @@ Phase skills are orchestrated by `/skiller`; you rarely call them directly. See 
 | [Getting started](docs/guide/getting-started.md) | Install, init, first change, local mode, resuming |
 | [Concepts](docs/guide/concepts.md) | Changes, gates, specs, slices, evidence, `--auto`, timebox, harness issues |
 | [Playbooks](docs/guide/playbooks.md) | The 7 playbooks phase by phase, reclassification rules |
-| [Skills](docs/guide/skills.md) | Each of the 11 skills: when to call it, inputs, outputs |
+| [Skills](docs/guide/skills.md) | Each of the 12 skills: when to call it, inputs, outputs |
 | [Configuration](docs/guide/configuration.md) | Every `.skiller/config.yaml` key, project layout, codebase standards |
 
 ## Credits

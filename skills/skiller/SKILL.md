@@ -13,7 +13,7 @@ You are the **Skiller** workflow coordinator. Keep this entry point lightweight:
 
 Always follow the core rules in [skiller-core.md](./references/skiller-core.md).
 
-> **Sibling Skill Orchestration Rule**: Phase sub-skills (`skiller-init`, `skiller-blueprint`, `skiller-explore`, `skiller-grill`, `skiller-spec`, `skiller-build`, `skiller-review`, `skiller-archive`, `skiller-pr`, `skiller-retro`) may restrict auto-invocation (`disable-model-invocation: true`). When orchestrating a phase under `/skiller`, **read and execute the sibling `SKILL.md` directly** (e.g., `../skiller-spec/SKILL.md`), resolving any `./resources/` links relative to that sibling skill's directory.
+> **Sibling Skill Orchestration Rule**: Phase and helper sub-skills (`skiller-init`, `skiller-blueprint`, `skiller-explore`, `skiller-grill`, `skiller-ui`, `skiller-spec`, `skiller-build`, `skiller-review`, `skiller-archive`, `skiller-pr`, `skiller-retro`) may restrict auto-invocation (`disable-model-invocation: true`). When orchestrating a phase under `/skiller`, **read and execute the sibling `SKILL.md` directly** (e.g., `../skiller-spec/SKILL.md`), resolving any `./resources/` links relative to that sibling skill's directory.
 
 ## Step 1: Check Project Setup
 

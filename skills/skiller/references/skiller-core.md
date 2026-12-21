@@ -51,6 +51,7 @@ When `skiller-build`, `skiller-review`, or `skiller-archive` is invoked without 
 ## 8. Helper Skills
 - **Exploration** (`trace` / `why`) always goes through `../skiller-explore/SKILL.md` (read-only, cited findings).
 - **Clarification interviews** always go through `../skiller-grill/SKILL.md` and respect its per-playbook question cap.
+- **UI/UX specialist**: when a change touches user interfaces (components, views, CSS/tokens), `../skiller-ui/SKILL.md` detects `adopt` vs `create`, maintains `.skiller/design-system.md`, writes the UI contract in `design.md`, guides UI slices, and supplies the conditional Reviewer C lens (skipped with zero cost on non-UI changes).
 - **Project map**: `.skiller/blueprint/` is created and amended only through `../skiller-blueprint/SKILL.md` (greenfield polygon of domains with one target spec each).
 - **Retrospective**: after `skiller-pr`, offer `/skiller-retro` in one line when the change showed friction (a slice needed retries, more than one review pass, a reclassification, or a Gate 2 rejection). Never run it unasked.
 
@@ -75,8 +76,8 @@ With `auto: true`, the user is not watching, so every question is a stall. Stop 
 Anything else (a judgment call, a minor ambiguity, a choice between two reasonable options): decide, write the choice and its reason in `evidence.md`, and keep going.
 
 ## 11. Multi-Tool Subagent Fallback
-- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, or a retry calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the dual review in 2 parallel read-only subagents: on a benchmark ([review-evals.md](../examples/review-evals.md)), the two independent lenses caught spec defects that a single combined reviewer missed.
-- **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A then Reviewer B as two distinct read-only sequential passes.
+- When the host runtime supports isolated subagents (e.g., `invoke_subagent` in Antigravity, `Agent` tool in Claude Code), run a build slice in a fresh subagent when context, risk, a retry, or `UI: true` calls for it, otherwise inline (`../skiller-build/SKILL.md` Step 2), and run the review in parallel read-only subagents (Reviewer A + Reviewer B, plus Reviewer C on UI diffs): on a benchmark ([review-evals.md](../examples/review-evals.md)), independent lenses caught spec defects that a single combined reviewer missed.
+- **Degraded sequential mode**: If the host runtime has no subagent tool, execute slices sequentially in the current session, explicitly re-reading only `state.yaml`, `design.md`, `specs/`, and the active slice before each step, and execute Reviewer A, Reviewer B, and (on UI diffs) Reviewer C as distinct read-only sequential passes.
 
 ## 12. Harness Issues (`HARNESS-ISSUE`)
 When a skill instruction is contradictory, impossible in this environment, or works against the change's goal, do not work around it silently. Append a `HARNESS-ISSUE` entry to `evidence.md` (the instruction and its file, what happened, the interpretation chosen and why), then continue with the safest interpretation that keeps Gates, evidence, and `Allowed Files` intact. A slice worker reports it in its return and the coordinator logs it. Stop only when no safe interpretation exists (Section 10). `skiller-retro` turns these entries into workflow improvements, so the skills get fixed instead of worked around.
