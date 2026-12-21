@@ -331,9 +331,9 @@ const DATA = {
     { id: "gate1", phase: "you", title: "Gate 1", gate: true, detail: "You approve intent before any code exists. Skiller then checks the tree is clean, creates feat/<slug> and commits the spec. Holds even in --auto." },
     { id: "build", phase: "skiller-build", title: "Build", detail: "One vertical slice at a time: failing test, minimal code, verification re-run by the coordinator and logged in evidence.md, one commit. At most 3 attempts per slice." },
     { id: "review", phase: "skiller-review", title: "Review", detail: "Independent read-only reviewers: A checks every REQ-* maps to a test and passing evidence, B checks standards and laziness, and C checks UI/UX & accessibility on UI diffs. Only the coordinator fixes. At most 2 passes." },
-    { id: "gate2", phase: "you", title: "Gate 2", gate: true, detail: "You approve the result: changed files, requirement coverage, evidence summary. Skipped in --auto only when review and verification are green." },
+    { id: "gate2", phase: "you", title: "Gate 2", gate: true, detail: "You approve the result: changed files, requirement coverage, evidence summary, plus a concise How to Test & Data Provenance guide (steps and real vs mocked data). Stop skipped in --auto when review and verification are green, while the test guide still prints." },
     { id: "archive", phase: "skiller-archive", title: "Archive", detail: "Merge the base branch (never rebase), re-verify, merge delta specs into the living specs in .skiller/specs/, move the change folder to .skiller/archive/." },
-    { id: "pr", phase: "skiller-pr", title: "PR", detail: "A scannable title and body from the proposal, slices and evidence, with Closes #N when an issue exists. Pushed or opened only when you ask." }
+    { id: "pr", phase: "skiller-pr", title: "PR", detail: "A scannable title and body from the proposal, slices and evidence — including How to Test & Data Provenance — with Closes #N when an issue exists. Pushed or opened only when you ask." }
   ],
   playbooks: [
     { id: "feature", when: "New capability, behavior change, API/schema/UI addition", phases: ["Grill", "Delta specs", "Vertical slices", "Dual review"] },

@@ -92,7 +92,7 @@ Executes the slices, in order.
 
 Two modes.
 
-- **Change review** (default): Reviewer A (spec and traceability matrix), Reviewer B (code standards, laziness, `STD-*` rules on the diff), and — on UI diffs only — Reviewer C (UI/UX and WCAG AA accessibility via `ui-checklist.md`), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then `phase: gate2`.
+- **Change review** (default): Reviewer A (spec and traceability matrix), Reviewer B (code standards, laziness, `STD-*` rules on the diff), and — on UI diffs only — Reviewer C (UI/UX and WCAG AA accessibility via `ui-checklist.md`), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then a **How to Test & Data Provenance** guide (entry point, steps, and real vs mocked data sources) and `phase: gate2` (printed without stopping in `--auto`).
 - **`--drift [domain]`**: compares `.skiller/specs/` with the current code and reports requirements that are **Missing**, **Diverged**, or **Undocumented** behavior.
 
 ## `/skiller-archive`
@@ -107,7 +107,7 @@ Closes a change on its branch, before the PR.
 
 ## `/skiller-pr`
 
-Writes a scannable PR title and body from `proposal.md`, the slices and `evidence.md`, linking the issue with `Closes #N` when there is one. It pushes and opens the PR only when you ask. When the change had friction, it offers a retro in one line.
+Writes a scannable PR title and body from `proposal.md`, the slices and `evidence.md` — including a concise **How to Test & Data Provenance** section (steps and real vs `MOCK`/`STUB`/`FIXTURE` sources) for code playbooks — linking the issue with `Closes #N` when there is one. It pushes and opens the PR only when you ask. When the change had friction, it offers a retro in one line.
 
 ## `/skiller-retro`
 

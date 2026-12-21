@@ -33,6 +33,7 @@ Produce a concise, high-signal Pull Request summary designed for human review in
    - **Summary (Why & What)**: 2–4 bullet points max.
    - **Requirements & Slices Covered**: Compact list (`REQ-*` / `SLICE-01..NN`).
    - **Verification (`Prove It Works`)**: Exact commands run + outcomes from `evidence.md` (no fabricated checks).
+   - **How to Test & Data Provenance** *(for code playbooks: `feature`, `bugfix`, `migration`, `refactor`)*: concise entry point, 2–5 numbered test steps with expected result, and data source transparency flagging any `MOCK`/`STUB`/`FIXTURE`/`HARDCODED` data with `path:line` (per [../skiller/references/skiller-core.md](../skiller/references/skiller-core.md) Section 13), so PR reviewers can verify the behavior without re-reading the entire diff.
    - **Review Focus / Risks**: 1–2 pointers telling the reviewer where to look first.
    - **Linked Issue**: if `state.yaml.issue` is set, end the body with `Closes #<issue>` (GitHub only auto-closes it when the PR targets the repo's default branch; if `base_branch` is not the default branch, tell the user the issue must be closed manually after merge).
 
