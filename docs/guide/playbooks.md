@@ -28,7 +28,7 @@ New capabilities, API/schema/UI additions, ambiguous requirements.
 3. **🛑 Gate 1.** Approve; Skiller creates `feat/<slug>` and commits the spec.
 4. **Build.** Slices in order, TDD, coordinator-verified evidence, at most 3 attempts each, one commit each.
 5. **Review.** Dual-axis review and full verification, at most 2 iterations.
-6. **🛑 Gate 2.** Review coverage, evidence, and the **How to Test & Data Provenance** guide (steps + real vs mocked data), then approve (stop skipped in `--auto` when everything is green, while the test guide still prints in the summary).
+6. **🛑 Gate 2.** Review coverage, evidence, and the **How to Test & Data Provenance** guide (local app auto-launched when safe and non-destructive or exact command, steps, real vs mocked data, and stop offered on decision), then approve (in `--auto` when green, the stop and auto-launch are skipped while the command and test guide still print).
 7. **Archive and PR.** Merge delta specs into living specs, archive the folder, then write the PR.
 
 ## `bugfix`
