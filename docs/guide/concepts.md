@@ -30,7 +30,7 @@ A **change** is one unit of work, from request to PR. It lives in `.skiller/chan
 Two human checkpoints bound every change:
 
 - **🛑 Gate 1** approves intent: proposal, requirements, design and slices. Nothing is coded before it. On approval Skiller checks the tree is clean, creates the change branch (`feat/`, `fix/`, `migrate/`, `refactor/`, `spike/`, `blueprint/`) and commits the spec.
-- **🛑 Gate 2** approves the result: changed files, requirement coverage, evidence summary, and — for code playbooks — a concise **How to Test & Data Provenance** guide (where/how to try the change in 2–5 steps, and whether data comes from live sources or `MOCK`/`STUB`/`FIXTURE`/`HARDCODED` files). On approval the change is archived.
+- **🛑 Gate 2** approves the result: changed files, requirement coverage, evidence summary, and — for code playbooks — a concise **How to Test & Data Provenance** guide (focusing on the local app, launching it automatically in the background when safe and non-destructive or giving the exact command otherwise, offering to stop it on Gate 2 decision, plus 2–5 steps and real vs `MOCK`/`STUB`/`FIXTURE`/`HARDCODED` sources). On approval the change is archived.
 
 Rejecting Gate 2 sends the change back to `spec` when the requirements change, or re-opens a slice when only the implementation needs work.
 
@@ -116,7 +116,7 @@ The coordinator alone applies fixes, which avoids concurrent edits.
 - a safety stop: a red `BASELINE`, `SLICE-XX PRE` or unfixable `POST-SYNC` run, or a dirty tree before a branch switch;
 - a harness issue with no safe interpretation.
 
-Any other judgment call is decided, written to `evidence.md` with its reason, and the run continues. Gate 2 is skipped when review and verification are green, while the **How to Test & Data Provenance** block still appears in the final summary without stopping. The `blueprint` playbook ignores `--auto`: both its gates are product decisions.
+Any other judgment call is decided, written to `evidence.md` with its reason, and the run continues. Gate 2 is skipped when review and verification are green, while the **How to Test & Data Provenance** block still appears in the final summary without stopping or launching a persistent background server. The `blueprint` playbook ignores `--auto`: both its gates are product decisions.
 
 ## Timebox (`timebox`)
 

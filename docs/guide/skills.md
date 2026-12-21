@@ -92,7 +92,7 @@ Executes the slices, in order.
 
 Two modes.
 
-- **Change review** (default): Reviewer A (spec and traceability matrix), Reviewer B (code standards, laziness, `STD-*` rules on the diff), and — on UI diffs only — Reviewer C (UI/UX and WCAG AA accessibility via `ui-checklist.md`), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then a **How to Test & Data Provenance** guide (entry point, steps, and real vs mocked data sources) and `phase: gate2` (printed without stopping in `--auto`).
+- **Change review** (default): Reviewer A (spec and traceability matrix), Reviewer B (code standards, laziness, `STD-*` rules on the diff), and — on UI diffs only — Reviewer C (UI/UX and WCAG AA accessibility via `ui-checklist.md`), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then a **How to Test & Data Provenance** guide (local app entry point, auto-launched when safe and non-destructive in interactive mode with an offer to stop on decision, steps, and real vs mocked data sources) and `phase: gate2` (printed with the launch command, without starting a persistent server, in `--auto`).
 - **`--drift [domain]`**: compares `.skiller/specs/` with the current code and reports requirements that are **Missing**, **Diverged**, or **Undocumented** behavior.
 
 ## `/skiller-archive`
