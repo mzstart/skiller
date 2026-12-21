@@ -21,7 +21,7 @@ You are executing a single vertical slice of `.skiller/changes/{{SLUG}}/`. Stay 
 - **Design System**: Read `.skiller/design-system.md` (strictly reuse existing tokens/components in `adopt` mode; follow the modern direction in `create` mode).
 - **UI Contract** (from `design.md`):
 {{UI_CONTRACT}}
-- **Adaptive Verification**: verify objective checks `UI-01`..`UI-07` and configured build/lint commands; when a browser tool and local render target are available, verify desktop + mobile (~375px) rendering and report the result (or note `browser check skipped`).
+- **Adaptive Verification**: verify all `blocker` rules in `ui-checklist.md` and configured build/lint commands; when a browser tool and local render target are available, verify desktop + mobile (~375px) rendering and report the result (or note `browser check skipped`).
 
 ## 3. Discipline Rules
 - **TDD Mode**: `{{TDD_MODE}}`

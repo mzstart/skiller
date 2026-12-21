@@ -62,7 +62,7 @@ UI/UX specialist for both brownfield and greenfield interfaces.
 
 - **Mode detection (`adopt` vs `create`)**: adopts existing tokens, typography, spacing and component primitives when a design exists; establishes a modern, cohesive visual direction when starting from a greenfield repo or unmodified framework boilerplate. Surfaces the detected mode so you can flip it in one word.
 - **Persistent memory**: writes and refreshes `.skiller/design-system.md` so later UI changes stay visually consistent (kept out of Git in local mode).
-- **Workflow integration** (zero cost on non-UI changes): writes `## UI / UX Contract` in `skiller-spec`, guides `UI: true` slices in `skiller-build`, and runs as conditional **Reviewer C** in `skiller-review` (`UI-01`..`UI-07` objective blockers vs `UI-08`..`UI-10` aesthetic advisories).
+- **Workflow integration** (zero cost on non-UI changes): writes `## UI / UX Contract` in `skiller-spec`, guides `UI: true` slices in `skiller-build`, and runs as conditional **Reviewer C** in `skiller-review` (objective `blocker` rules vs aesthetic `advisory` polish in `ui-checklist.md`).
 - **Standalone modes**: `/skiller-ui audit [<target>]` (read-only report), `/skiller-ui extract` (alias `init`, generates `.skiller/design-system.md`), and `/skiller-ui <task>` (direct UI design or polish with adaptive verification).
 
 ## `/skiller-spec`

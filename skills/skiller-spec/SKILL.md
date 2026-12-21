@@ -68,7 +68,7 @@ Check `../skiller/references/reclassification.md` if exploration reveals the tas
 1. Present a concise summary of:
    - Chosen playbook, `auto` mode, & `<slug>`
    - Key `REQ-*` requirements (or invariants for `refactor`) & out-of-scope boundaries
-   - `design.md` contracts & any TDD escape hatches
+   - `design.md` contracts, detected UI mode (`adopt` / `create`) when UI applies, & any TDD escape hatches
    - Vertical slices in `tasks.md`
 2. **STOP at Gate 1** and wait for explicit human approval (or refinement feedback) before touching application code.
 3. Once approved:

@@ -50,16 +50,16 @@ Create or update `.skiller/design-system.md` using [design-system.md.tmpl](./res
 - **In `build` or standalone `<task>` mode**:
   - Follow `.skiller/design-system.md` and `design.md` (`## UI / UX Contract` when present).
   - Implement all required states (`default`, `hover`/`focus-visible`, `loading`, `empty`, `error`, `disabled`) relevant to the component or screen.
-  - Check every item in [ui-checklist.md](./resources/ui-checklist.md) before finishing, fixing all objective blockers (`UI-01`..`UI-07`).
+  - Check every item in [ui-checklist.md](./resources/ui-checklist.md) before finishing, fixing all `blocker` rules.
 - **In `review` or standalone `audit` mode** (read-only):
   - Apply [ui-checklist.md](./resources/ui-checklist.md) to the diff (in `review`) or target files (in `audit`).
-  - Cite each finding as `UI-NN` with `path:line` and classify it strictly by the checklist: `UI-01`..`UI-07` -> **blocker**, `UI-08`..`UI-10` -> **advisory**. Subjective taste suggestions stay advisory so review iterations converge cleanly.
+  - Cite each finding as `UI-NN` with `path:line` and classify it by its severity in [ui-checklist.md](./resources/ui-checklist.md) (`blocker` vs `advisory`). Subjective taste suggestions stay advisory so review iterations converge cleanly.
 
 ## Step 4: Adaptive Verification (*Prove It Works*)
 
 Every UI implementation (`build` slice or standalone `<task>`) uses adaptive verification:
 1. **Always required**:
-   - Verify all objective rules (`UI-01`..`UI-07`) in [ui-checklist.md](./resources/ui-checklist.md) against the changed files.
+   - Verify all `blocker` rules in [ui-checklist.md](./resources/ui-checklist.md) against the changed files.
    - Run the configured verification commands (`lint`, `typecheck`, `build`, `test`) from `.skiller/config.yaml` (skipping any empty/`null` command).
 2. **Opportunistic browser check** (when a browser tool, Playwright, or headless Chrome AND a local server or static HTML target are available):
    - Render the affected view at desktop (~1280px) and mobile (~375px) viewports, check for console errors and horizontal overflow (`scrollWidth <= innerWidth`), and capture/inspect a screenshot or DOM check.

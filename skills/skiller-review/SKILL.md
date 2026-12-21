@@ -48,7 +48,7 @@ Execute independent read-only review lenses (in parallel subagents if available;
 - **Reviewer C — UI/UX & Accessibility (Read-Only, conditional on UI diffs)**:
   - Launch **in parallel with A and B** when `git diff --name-only <base_branch>...HEAD` touches UI files (components, views, styles/CSS/tokens, HTML/templates) or any slice in `tasks.md` has `UI: true`. Skip completely on non-UI changes.
   - Read `.skiller/design-system.md` (if present), `design.md` (`## UI / UX Contract`), [../skiller-ui/resources/ui-checklist.md](../skiller-ui/resources/ui-checklist.md), and the UI portion of `git diff <base_branch>...HEAD`.
-  - Apply `ui-checklist.md` to added or modified UI lines only. Cite each finding as `UI-NN` with `file:line`, classifying strictly by the checklist: `UI-01`..`UI-07` (design-system violations, missing required states, broken responsive layout, WCAG AA contrast/keyboard/focus/motion issues) -> **blocker**; `UI-08`..`UI-10` (subjective aesthetic or polish suggestions) -> **advisory**.
+  - Apply `ui-checklist.md` to added or modified UI lines only. Cite each finding as `UI-NN` with `file:line`, classifying each by its severity in `ui-checklist.md`: objective `blocker` rules (design-system violations, missing required states, broken responsive layout, WCAG AA contrast/keyboard/focus/motion issues) -> **blocker**; subjective `advisory` polish rules -> **advisory**.
   - Confirm `evidence.md` records adaptive UI verification (static checklist + configured build/lint, plus browser/screenshot result or an explicit `browser check skipped` note when no browser tool/server is available).
 
 ### 2. Full Verification Run (`Prove It Works`)
@@ -57,7 +57,7 @@ Run the suite only when something changed since the last full run:
 - **Run** otherwise (a review fix commit, a dirty tree, or a slice entry that covered only part of the suite): the coordinator runs the configured suite directly and appends the results, with `HEAD`, to `.skiller/changes/<slug>/evidence.md` under `REVIEW-<iteration>`.
 
 ### 3. Bounded Fix Loop & Gate 2 Transition
-Advisory findings (`SHOULD` rules of `codebase-standards.md` and `UI-08`..`UI-10` polish notes from `ui-checklist.md`) never count as blockers: they are listed in the review summary and never trigger or consume a fix iteration.
+Advisory findings (`SHOULD` rules of `codebase-standards.md` and `advisory` polish rules of `ui-checklist.md`) never count as blockers: they are listed in the review summary and never trigger or consume a fix iteration.
 
 - **If blockers exist**:
   1. Check `state.yaml.review_iteration` (already incremented at Step 0 for this pass):

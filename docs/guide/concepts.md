@@ -51,7 +51,7 @@ The reports page SHALL offer a CSV export of the visible rows.
 
 `tasks.md` cuts the work into **end-to-end slices**: each delivers a thin, working path through every layer it touches, cites the `REQ-*` it covers, and names the command that proves it. A slice is committed once, when it is green.
 
-`skiller-build` runs a slice inline, or in a fresh subagent when the context is heavy, the slice is risky, or it is a retry. A subagent's "it passes" is a claim: the coordinator re-runs the verification itself.
+`skiller-build` runs a slice inline, or in a fresh subagent when the context is heavy, the slice is risky, it is marked `UI: true`, or it is a retry. A subagent's "it passes" is a claim: the coordinator re-runs the verification itself.
 
 ## Prove It Works
 
