@@ -20,6 +20,13 @@
 - **TDD Escape Hatch** *(leave "None" unless strictly needed)*:
   - If a slice has no reasonable automated test seam (e.g. CSS layout, static config, infra), explicitly justify **why** here and specify the exact alternative proof required in `evidence.md`.
 
+## UI / UX Contract *(when the change touches UI — omit otherwise)*
+- **UI Mode**: `adopt` | `create` (detected signals + `.skiller/design-system.md`)
+- **Tokens & Reused Components**: ...
+- **Required States**: `default`, `loading`, `empty`, `error`, `disabled` (list those applicable to each screen/component)
+- **Responsive & Accessibility (WCAG AA)**: breakpoints (including mobile ~375px), keyboard/focus, labels, `prefers-reduced-motion`
+- **Adaptive Verification Plan**: `ui-checklist.md` + build/lint commands, plus browser/screenshot check if a browser tool and local render target are available
+
 ## Refactor Notes *(for `refactor` playbook only)*
 - **Before / After Structure**: ...
 - **Public Contracts Kept Identical**: ...
