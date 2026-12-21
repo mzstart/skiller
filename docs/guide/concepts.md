@@ -83,10 +83,11 @@ The smallest change that fully meets the spec. No refactoring of unrelated code,
 
 ## Dual-axis review
 
-`skiller-review` runs two independent read-only reviewers, in parallel subagents when the tool supports them:
+`skiller-review` runs independent read-only reviewers, in parallel subagents when the tool supports them:
 
 - **Reviewer A: spec and traceability.** Every `REQ-*` and scenario maps to a test and a passing evidence entry; every state transition is covered by a requirement.
 - **Reviewer B: code standards and laziness.** Design contracts, glossary naming, minimal diff, error handling, and the `STD-*` [codebase standards](configuration.md#codebase-standards) on the changed lines only.
+- **Reviewer C: UI/UX and accessibility (UI diffs only).** Triggered only when the diff touches UI files or a slice has `UI: true`. Checks `.skiller/design-system.md` (created in `adopt` or `create` mode by `/skiller-ui`), required states, responsive layout, and WCAG AA rules as objective blockers, while keeping aesthetic polish as advisory.
 
 The coordinator alone applies fixes, which avoids concurrent edits.
 

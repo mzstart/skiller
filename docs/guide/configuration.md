@@ -62,6 +62,7 @@ Fast, targetable commands make the verification loop cheap: prefer a test comman
 │   └── adr/                   # architecture decision records
 └── .skiller/
     ├── config.yaml
+    ├── design-system.md       # optional, UI projects: /skiller-ui visual contract (adopt | create)
     ├── specs/                 # living specs: source of truth for what is built
     ├── blueprint/             # optional, greenfield: /skiller blueprint
     │   ├── blueprint.md       # nature, Mermaid polygon, domain table

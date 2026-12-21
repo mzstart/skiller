@@ -270,7 +270,7 @@
 
   <section class="slide" id="s-skills" aria-labelledby="h-skills">
     <div class="wrap">
-      <p class="eyebrow">06 · Eleven skills</p>
+      <p class="eyebrow">06 · Twelve skills</p>
       <h2 id="h-skills">You type one. It orchestrates the rest.</h2>
       <div class="grid" id="skills-grid"></div>
     </div>
@@ -289,7 +289,7 @@
         <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/getting-started.md">Getting started<small>Install, first change, local mode</small></a>
         <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/concepts.md">Concepts<small>Gates, specs, evidence, --auto</small></a>
         <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/playbooks.md">Playbooks<small>All 7, phase by phase</small></a>
-        <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/skills.md">Skills<small>Each of the 11 skills</small></a>
+        <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/skills.md">Skills<small>Each of the 12 skills</small></a>
         <a href="https://github.com/mzstart/skiller/blob/main/docs/guide/configuration.md">Configuration<small>config.yaml, layout, standards</small></a>
       </div>
     </div>
@@ -316,7 +316,7 @@ const DATA = {
     { id: "spec", phase: "skiller-spec", title: "Spec", detail: "proposal.md, delta specs with REQ-* and Given/When/Then scenarios, design.md (contracts, test seams), tasks.md (vertical slices, each with its verification command)." },
     { id: "gate1", phase: "you", title: "Gate 1", gate: true, detail: "You approve intent before any code exists. Skiller then checks the tree is clean, creates feat/<slug> and commits the spec. Holds even in --auto." },
     { id: "build", phase: "skiller-build", title: "Build", detail: "One vertical slice at a time: failing test, minimal code, verification re-run by the coordinator and logged in evidence.md, one commit. At most 3 attempts per slice." },
-    { id: "review", phase: "skiller-review", title: "Review", detail: "Two independent read-only reviewers: A checks every REQ-* maps to a test and passing evidence, B checks standards and laziness on the diff. Only the coordinator fixes. At most 2 passes." },
+    { id: "review", phase: "skiller-review", title: "Review", detail: "Independent read-only reviewers: A checks every REQ-* maps to a test and passing evidence, B checks standards and laziness, and C checks UI/UX & accessibility on UI diffs. Only the coordinator fixes. At most 2 passes." },
     { id: "gate2", phase: "you", title: "Gate 2", gate: true, detail: "You approve the result: changed files, requirement coverage, evidence summary. Skipped in --auto only when review and verification are green." },
     { id: "archive", phase: "skiller-archive", title: "Archive", detail: "Merge the base branch (never rebase), re-verify, merge delta specs into the living specs in .skiller/specs/, move the change folder to .skiller/archive/." },
     { id: "pr", phase: "skiller-pr", title: "PR", detail: "A scannable title and body from the proposal, slices and evidence, with Closes #N when an issue exists. Pushed or opened only when you ask." }
@@ -353,6 +353,7 @@ const DATA = {
     { name: "skiller-blueprint", role: "Greenfield map: a polygon of 1-10 domains and one target spec per domain.", kind: "setup" },
     { name: "skiller-explore", role: "Read-only trace (callers, contracts, coverage) and why (Git archaeology).", kind: "helper" },
     { name: "skiller-grill", role: "Draft-first interview with per-playbook question caps.", kind: "helper" },
+    { name: "skiller-ui", role: "UI/UX specialist: adopts existing design codes or defines a modern system in .skiller/design-system.md.", kind: "helper" },
     { name: "skiller-spec", role: "Writes proposal, delta specs, design and slices, then runs Gate 1.", kind: "phase" },
     { name: "skiller-build", role: "Builds slice by slice: TDD, minimal diff, evidence, one commit per slice.", kind: "phase" },
     { name: "skiller-review", role: "Dual-axis review with a bounded fix loop, plus a --drift check.", kind: "phase" },

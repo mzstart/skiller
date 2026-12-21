@@ -2,7 +2,7 @@
 
 [← README](../../README.md) · [Getting started](getting-started.md) · [Concepts](concepts.md) · [Playbooks](playbooks.md) · **Skills** · [Configuration](configuration.md)
 
-Skiller ships 11 skills. You mostly type `/skiller`; it orchestrates the phase skills by reading their `SKILL.md` directly, even those that disable auto-invocation. Every skill follows the shared core rules in `skills/skiller/references/skiller-core.md`.
+Skiller ships 12 skills. You mostly type `/skiller`; it orchestrates the phase skills by reading their `SKILL.md` directly, even those that disable auto-invocation. Every skill follows the shared core rules in `skills/skiller/references/skiller-core.md`.
 
 ## `/skiller`
 
@@ -56,21 +56,30 @@ The clarification interview, draft-first.
 
 Answer `ok` to accept every recommendation. Each playbook has a cap on rounds and questions (see [Playbooks](playbooks.md)); at the cap, one opt-in bonus round may address named high-risk assumptions. The output is a decision log.
 
+## `/skiller-ui`
+
+UI/UX specialist for both brownfield and greenfield interfaces.
+
+- **Mode detection (`adopt` vs `create`)**: adopts existing tokens, typography, spacing and component primitives when a design exists; establishes a modern, cohesive visual direction when starting from a greenfield repo or unmodified framework boilerplate. Surfaces the detected mode so you can flip it in one word.
+- **Persistent memory**: writes and refreshes `.skiller/design-system.md` so later UI changes stay visually consistent (kept out of Git in local mode).
+- **Workflow integration** (zero cost on non-UI changes): writes `## UI / UX Contract` in `skiller-spec`, guides `UI: true` slices in `skiller-build`, and runs as conditional **Reviewer C** in `skiller-review` (`UI-01`..`UI-07` objective blockers vs `UI-08`..`UI-10` aesthetic advisories).
+- **Standalone modes**: `/skiller-ui audit [<target>]` (read-only report), `/skiller-ui extract` (alias `init`, generates `.skiller/design-system.md`), and `/skiller-ui <task>` (direct UI design or polish with adaptive verification).
+
 ## `/skiller-spec`
 
 Writes the change and runs Gate 1.
 
-- Explores (via `skiller-explore`), grills (via `skiller-grill`), and attaches the change to a blueprint domain when one exists.
-- Creates `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, `tasks.md`, `evidence.md` in `.skiller/changes/<slug>/`.
+- Explores (via `skiller-explore`), grills (via `skiller-grill`), attaches the change to a blueprint domain when one exists, and runs `skiller-ui` when the change touches UI.
+- Creates `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, `tasks.md`, `evidence.md` in `.skiller/changes/<slug>/` (plus `.skiller/design-system.md` for UI changes).
 - At Gate 1: clean-tree check, branch creation, spec commit (skipped in local mode), and a GitHub issue opened or updated when `github.issues` is enabled.
 
 ## `/skiller-build`
 
 Executes the slices, in order.
 
-- Each slice runs inline or in a fresh subagent with a slice brief, depending on context weight, risk, and whether it is a retry.
+- Each slice runs inline or in a fresh subagent with a slice brief, depending on context weight, risk, whether it is a retry, or whether it is marked `UI: true` (delegated to a UI/UX-specialized subagent when available).
 - TDD in the slice's mode (`strict`, `characterize`, `invariant`, or a justified `escape-hatch`), Laziness Protocol, and a file-scope check against the slice's allowed files.
-- The coordinator re-runs verification itself and logs it in `evidence.md`.
+- The coordinator re-runs verification itself (including adaptive UI verification on `UI: true` slices) and logs it in `evidence.md`.
 - One commit per green slice; at most `max_slice_attempts` attempts before handing over.
 - In `--auto`, stops at a slice boundary once the timebox is exceeded.
 
@@ -78,7 +87,7 @@ Executes the slices, in order.
 
 Two modes.
 
-- **Change review** (default): Reviewer A (spec and traceability matrix) and Reviewer B (code standards, laziness, `STD-*` rules on the diff), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then `phase: gate2`.
+- **Change review** (default): Reviewer A (spec and traceability matrix), Reviewer B (code standards, laziness, `STD-*` rules on the diff), and — on UI diffs only — Reviewer C (UI/UX and WCAG AA accessibility via `ui-checklist.md`), read-only and independent; a full verification run (or reuse of a clean, identical run); a bounded fix loop where only the coordinator edits; then `phase: gate2`.
 - **`--drift [domain]`**: compares `.skiller/specs/` with the current code and reports requirements that are **Missing**, **Diverged**, or **Undocumented** behavior.
 
 ## `/skiller-archive`
