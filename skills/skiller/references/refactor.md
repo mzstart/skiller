@@ -32,5 +32,6 @@ Not a refactor (reclassify instead, see `reclassification.md`):
 5. **Dual Review (`../skiller-review/SKILL.md`)**:
    - Reviewer A checks **invariant preservation** instead of `REQ-*` coverage: every invariant has a green test, public contracts are unchanged, and no test assertion was weakened.
    - Reviewer B checks the target structure in `design.md` was reached without speculative abstraction (max 2 iterations).
-6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+6. **🛑 Gate 2 *(skipped if `auto: true`; the test guide still appears in the `--auto` summary)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+   - Present changed files, invariant coverage, and the **How to Test & Data Provenance** block ([skiller-core.md](./skiller-core.md) Section 13).
    - Archive on `refactor/<slug>` (no spec merge; record new module names in `GLOSSARY.md` if the domain vocabulary moved; suggest an ADR if the structure change is a durable decision), then run `skiller-pr`.

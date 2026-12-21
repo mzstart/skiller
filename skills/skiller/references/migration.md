@@ -27,5 +27,6 @@ Use for replacing legacy code/modules with modern implementations or executing m
    - Max 3 attempts per slice.
 5. **Dual Review & Full Parity Verify (`../skiller-review/SKILL.md`)**:
    - Read-only dual review checking that every parity `REQ-*` has green characterization/parity evidence and no orphaned legacy references remain (max 2 iterations).
-6. **🛑 Gate 2 *(skipped if `auto: true`)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+6. **🛑 Gate 2 *(skipped if `auto: true`; the test guide still appears in the `--auto` summary)* -> `../skiller-archive/SKILL.md` -> `../skiller-pr/SKILL.md`**:
+   - Present changed files, parity coverage, and the **How to Test & Data Provenance** block ([skiller-core.md](./skiller-core.md) Section 13).
    - On approval, set `gates.gate2_approved: true` and `phase: archive`, then archive `<slug>/` via `git mv` and sync delta specs on `migrate/<slug>`, then run `skiller-pr`.

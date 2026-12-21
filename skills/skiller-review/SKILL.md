@@ -65,9 +65,9 @@ Advisory findings (`SHOULD` rules of `codebase-standards.md` and `advisory` poli
        - Escalate to the user with the remaining findings and traceability gaps: a third pass of the same fixes rarely converges.
   2. Otherwise, **the coordinator** fixes the blockers sequentially (strictly within the change's scope under Laziness Protocol), stages the fixed files by name plus `state.yaml` and `evidence.md` (no `git add -A`, which would sweep in unrelated work; when `local: true` in `.skiller/config.yaml`, stage just the fixed code/test files and omit `.skiller/`), commits (`fix(<slug>): address review findings (iter N)`), and re-runs from Step 0 (which increments `review_iteration` and records the new `REVIEW-N` verification in `evidence.md`).
 - **If all active reviewers pass AND full verification is green**:
-  - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`) and concise review summary (including any `STD-*` or `UI-*` advisories).
+  - Present the **Traceability Matrix** (`REQ-*` -> test -> `evidence.md`), a concise review summary (including any `STD-*` or `UI-*` advisories), and the **How to Test & Data Provenance** block defined in [../skiller/references/skiller-core.md](../skiller/references/skiller-core.md) Section 13 (entry point, concise steps, and real vs `MOCK`/`STUB`/`FIXTURE`/`HARDCODED` data sources) so the user knows immediately how to try the change and where its data comes from.
   - Check `state.yaml.auto`:
-    - If `auto: true`: update `state.yaml` (`phase: archive`, `updated_at`), and read and execute [../skiller-archive/SKILL.md](../skiller-archive/SKILL.md).
+    - If `auto: true`: keep the summary (including **How to Test & Data Provenance**) visible without stopping for approval, update `state.yaml` (`phase: archive`, `updated_at`), and read and execute [../skiller-archive/SKILL.md](../skiller-archive/SKILL.md).
     - Otherwise (`auto: false`): update `state.yaml` (`phase: gate2`, `gates.gate2_approved: false`, `updated_at`) and **STOP at Gate 2** for human approval.
   - **Upon user approval of Gate 2**: immediately update `state.yaml` (`gates.gate2_approved: true`, `phase: archive`, `updated_at`), then read and execute [../skiller-archive/SKILL.md](../skiller-archive/SKILL.md).
   - **Upon user rejection / refinement request at Gate 2**:
