@@ -51,7 +51,7 @@ Finalize a verified change **on its dedicated change branch (`feat|fix|migrate|r
 4. **Archive Change Folder (`git mv`, or `mv` when `local: true`)**:
    - Update `state.yaml`: `phase: done`, `updated_at: <ISO-8601>` (keep `issue` unchanged so `/skiller-pr` can link it). Leave `gates.gate2_approved` as it is when `auto: true` and no human approved Gate 2: the field is the audit trail of human approval.
    - Move the change folder:
-     - Default (`local: false`): preserve Git history with `git mv .skiller/changes/<slug> .skiller/archive/YYYY-MM-DD-<slug>`.
+     - Default (`local: false`): when `playbook != discovery` and `.skiller/changes/<slug>/prototype/` exists, remove that ignored directory first so no throwaway prototype blocks `git mv` or remains orphaned in `.skiller/changes/` (`discovery` spike prototypes stay untouched). Then preserve Git history with `git mv .skiller/changes/<slug> .skiller/archive/YYYY-MM-DD-<slug>`.
      - Local mode (`local: true`): move locally with `mv .skiller/changes/<slug> .skiller/archive/YYYY-MM-DD-<slug>`.
 
 5. **Commit on Change Branch** *(skipped when `local: true`)*:

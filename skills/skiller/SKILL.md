@@ -32,7 +32,7 @@ Parse the user's invocation:
   2. If **0** active changes exist, ask the user what they want to build, fix, or migrate.
   3. If **1** active change exists, read its `state.yaml` and `tasks.md` (or `proposal.md`/`report.md` for `discovery`, which has no `tasks.md`), summarize current status (`slug`, `playbook`, `phase`, `current_slice`, `gates`, `auto`, and, when `started_at` is set, elapsed time against `timebox`, e.g. `3h elapsed / 2h timebox`, flagging an overrun), and resume according to `phase`:
      - First, for `investigate`, `build`, `review`, `gate2`, or `archive`: if `state.yaml.branch` is set and current Git branch != `state.yaml.branch`, check `git status --porcelain`; if clean, run `git checkout <state.yaml.branch>`, otherwise ask the user how to handle the dirty changes first, since switching would carry them onto the change's branch.
-     - `spec` or `gate1` (with `gate1_approved: false`) -> load `../skiller-spec/SKILL.md` to complete/approve Gate 1 (for `playbook: discovery`, load [references/discovery.md](./references/discovery.md) at Phase 2 instead).
+     - `spec` or `gate1` (with `gate1_approved: false`) -> load `../skiller-spec/SKILL.md` to complete/approve Gate 1, including re-presenting `.skiller/changes/<slug>/prototype/index.html` and reusing/offering its assisted local preview when present (for `playbook: discovery`, load [references/discovery.md](./references/discovery.md) at Phase 2 instead).
      - `investigate` (`discovery` only) -> load [references/discovery.md](./references/discovery.md) and resume at Phase 3/4 (Investigate / Report).
      - `build` -> load `../skiller-build/SKILL.md` (preserving `slice_attempts` if resuming the same `current_slice`).
      - `review` -> load `../skiller-review/SKILL.md`.

@@ -17,6 +17,7 @@ Use for new capabilities, multi-slice work, API/schema/UI additions, or ambiguou
      - `evidence.md` (initialized empty log)
 3. **🛑 Gate 1 — Human Approval**:
    - Present a concise summary of `proposal.md`, delta `REQ-*`, `design.md`, and the vertical slices.
+   - For UI/UX changes (or on explicit opt-in), `skiller-spec` also generates a self-contained interactive prototype (`.skiller/changes/<slug>/prototype/index.html`, excluded from Git) via `skiller-ui` (`prototype` mode) and reuses the assisted local launch rules from [skiller-core.md](./skiller-core.md) Section 13.
    - Wait for explicit user approval. Once approved: set `gates.gate1_approved: true` in `state.yaml`, create branch `feat/<slug>` from `base_branch`, and commit `.skiller/changes/<slug>/` (`docs(skiller): spec <slug>`).
 4. **Build (`../skiller-build/SKILL.md`)**:
    - Execute slices sequentially, each inline or in a fresh subagent depending on context and risk, with `slice-brief.md.tmpl`.
