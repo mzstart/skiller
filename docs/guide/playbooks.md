@@ -25,7 +25,7 @@ New capabilities, API/schema/UI additions, ambiguous requirements.
 
 1. **Explore and grill.** Trace the affected modules, glossary, specs and ADRs; draft-first grill until scope, edge cases and non-goals are clear.
 2. **Propose and slice.** `state.yaml`, `proposal.md`, delta `specs/` with `REQ-*` and scenarios, `design.md` (contracts, test seams), `tasks.md` (vertical slices), `evidence.md`.
-3. **🛑 Gate 1.** For UI/UX changes (or on explicit opt-in), preview the self-contained interactive prototype (`.skiller/changes/<slug>/prototype/index.html`, always excluded from Git, assisted local launch reused). Approve; Skiller creates `feat/<slug>` and commits the spec.
+3. **🛑 Gate 1.** For UI/UX changes (or on explicit opt-in), preview the self-contained interactive prototype (`.skiller/changes/<slug>/prototype/index.html`, excluded from Git per-slug, removed before `git mv` at archive when `local: false`, assisted local launch reused). Approve; Skiller creates `feat/<slug>` and commits the spec.
 4. **Build.** Slices in order, TDD, coordinator-verified evidence, at most 3 attempts each, one commit each.
 5. **Review.** Dual-axis review and full verification, at most 2 iterations.
 6. **🛑 Gate 2.** Review coverage, evidence, and the **How to Test & Data Provenance** guide (local app auto-launched when safe and non-destructive or exact command, steps, real vs mocked data, and stop offered on decision), then approve (in `--auto` when green, the stop and auto-launch are skipped while the command and test guide still print).
@@ -64,7 +64,7 @@ Replace legacy code or perform a breaking upgrade. Prove parity before switching
    - `SLICE-01` (`characterize`): golden parity tests that pass on the legacy code;
    - `SLICE-02..N-1`: incremental modern slices, parity tests green on the new code;
    - `SLICE-N`: point parity tests at the new code, cut over callers, delete dead legacy code.
-3. **🛑 Gate 1**, branch `migrate/<slug>` (for UI/UX migrations or explicit opt-in, includes the interactive Gate 1 prototype with assisted local launch, always excluded from Git).
+3. **🛑 Gate 1**, branch `migrate/<slug>` (for UI/UX migrations or explicit opt-in, includes the interactive Gate 1 prototype with assisted local launch, excluded from Git per-slug and removed before `git mv` at archive when `local: false`).
 4. **Incremental migration**, one commit per slice for easy rollback.
 5. **Dual review**: every parity requirement has green evidence, no orphaned legacy references.
 6. **🛑 Gate 2**, archive, PR.

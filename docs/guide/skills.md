@@ -75,7 +75,7 @@ UI/UX specialist for both brownfield and greenfield interfaces.
 Writes the change and runs Gate 1.
 
 - Explores (via `skiller-explore`), grills (via `skiller-grill`), attaches the change to a blueprint domain when one exists, and runs `skiller-ui` when the change touches UI.
-- Generates a testable Gate 1 prototype (`.skiller/changes/<slug>/prototype/index.html`, always excluded from Git via `info/exclude`) via `skiller-ui` `prototype` mode automatically on UI/UX `feature`/`migration` changes (opt-in elsewhere), and previews it using the assisted local launch rules from `skiller-core.md` Section 13 (even under `--auto`).
+- Generates a testable Gate 1 prototype (`.skiller/changes/<slug>/prototype/index.html`, excluded from Git per-slug via `info/exclude` so `discovery` prototypes stay trackable) via `skiller-ui` `prototype` mode automatically on UI/UX `feature`/`migration` changes (opt-in elsewhere), and previews it using the assisted local launch rules from `skiller-core.md` Section 13 (even under `--auto`).
 - Creates `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, `tasks.md`, `evidence.md` in `.skiller/changes/<slug>/` (plus `.skiller/design-system.md` for UI changes).
 - At Gate 1: clean-tree check, branch creation, spec commit (skipped in local mode), and a GitHub issue opened or updated when `github.issues` is enabled.
 
@@ -104,7 +104,7 @@ Closes a change on its branch, before the PR.
 2. Runs a `POST-SYNC` verification.
 3. Merges delta specs into `.skiller/specs/`, renumbering colliding `REQ-*` IDs; updates blueprint statuses.
 4. Suggests `GLOSSARY.md` entries and ADRs.
-5. Moves the folder to `.skiller/archive/YYYY-MM-DD-<slug>/` (`git mv`, or `mv` in local mode) and commits `chore(skiller): archive <slug> and sync living specs` (skipped in local mode).
+5. Moves the folder to `.skiller/archive/YYYY-MM-DD-<slug>/` (removing a Gate 1 prototype and its `info/exclude` line first when `local: false` and `playbook != discovery`, then using `git mv`; plain `mv` in local mode) and commits `chore(skiller): archive <slug> and sync living specs` (skipped in local mode).
 
 ## `/skiller-pr`
 
