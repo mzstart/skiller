@@ -20,6 +20,7 @@ Use for replacing legacy code/modules with modern implementations or executing m
      - `evidence.md`
 3. **🛑 Gate 1 — Human Approval**:
    - Validate parity contract, cutover strategy, and slices.
+   - For UI/UX migrations (or on explicit opt-in), `skiller-spec` also generates a self-contained interactive prototype (`.skiller/changes/<slug>/prototype/index.html`, excluded from Git) via `skiller-ui` (`prototype` mode) and reuses the assisted local launch rules from [skiller-core.md](./skiller-core.md) Section 13.
    - Verify working tree is clean (aside from `.skiller/changes/<slug>/`), set `gates.gate1_approved: true`, create branch `migrate/<slug>`, and commit `.skiller/changes/<slug>/` (`docs(skiller): spec <slug>`).
 4. **Incremental Migration (`../skiller-build/SKILL.md`)**:
    - Run `SLICE-01` first to lock down characterization tests.

@@ -20,6 +20,7 @@ Follow [../skiller/references/skiller-core.md](../skiller/references/skiller-cor
 ## Modes
 
 - **Workflow — `spec`** (called by `skiller-spec` when the change touches UI): inspect the repo, create or refresh `.skiller/design-system.md`, populate `## UI / UX Contract` in `design.md`, and flag UI slices (`UI: true`) in `tasks.md`.
+- **Workflow — `prototype`** (called by `skiller-spec` at Gate 1: automatically for UI/UX changes in `feature`/`migration`, opt-in otherwise): generate a self-contained interactive prototype at `.skiller/changes/<slug>/prototype/index.html` so the user can test UI/UX and behavior before approving Gate 1 and before any production code is edited.
 - **Workflow — `build`** (loaded into UI slice briefs by `skiller-build`): implement the slice strictly within `Allowed Files`, honoring `.skiller/design-system.md` and `design.md`, then run adaptive verification.
 - **Workflow — `review`** (Reviewer C lens in `skiller-review`, read-only): evaluate UI files in `git diff <base_branch>...HEAD` against `.skiller/design-system.md` and [ui-checklist.md](./resources/ui-checklist.md), reporting objective `blocker` findings separately from subjective `advisory` polish.
 - **Standalone — `/skiller-ui audit [<target>]`**: read-only audit of the target (or UI files in the repo). Leave every file untouched and output a structured report citing `path:line` with `blocker` vs `advisory` items.
@@ -47,6 +48,12 @@ Create or update `.skiller/design-system.md` using [design-system.md.tmpl](./res
 ## Step 3: Execute the Active Mode
 
 - **In `spec` mode**: fill `## UI / UX Contract` in `.skiller/changes/<slug>/design.md` with the detected mode (`adopt` | `create`), reused tokens/components, required view states (`default`, `loading`, `empty`, `error`, `disabled` as applicable), responsive breakpoints, WCAG AA expectations, and adaptive verification plan. Mark UI slices with `UI: true` in `tasks.md`.
+- **In `prototype` mode** (Gate 1 testable preview):
+  - Write a single self-contained file `.skiller/changes/<slug>/prototype/index.html` using inline HTML, CSS, and JS (zero external requests, zero dependency installs, and zero edits to production code).
+  - Apply the tokens, typography, spacing, surface rhythm, and component conventions from `.skiller/design-system.md` (`adopt` or `create`), or a clean neutral WCAG AA baseline when running opt-in on a non-UI change without a design system.
+  - Simulate **scripted interactive behavior** in memory from the change's `Given/When/Then` scenarios: clickable actions that mutate local state, visibly labeled `MOCK` / `FIXTURE` data, support for the required view states (`default`, `loading`, `empty`, `error`, `disabled` as applicable), and a compact **scenario / state switcher** so the user can test the happy path and edge cases directly.
+  - Keep basic accessibility and layout guardrails intact: WCAG AA contrast, keyboard navigation and visible focus, `prefers-reduced-motion`, and responsive layout from desktop down to ~375px.
+  - Treat the prototype as a throwaway, Git-excluded reference (`skiller-core.md` Section 7): never import it into production code.
 - **In `build` or standalone `<task>` mode**:
   - Follow `.skiller/design-system.md` and `design.md` (`## UI / UX Contract` when present).
   - Implement all required states (`default`, `hover`/`focus-visible`, `loading`, `empty`, `error`, `disabled`) relevant to the component or screen.

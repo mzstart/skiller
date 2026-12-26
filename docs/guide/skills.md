@@ -67,7 +67,7 @@ UI/UX specialist for both brownfield and greenfield interfaces.
 
 - **Mode detection (`adopt` vs `create`)**: adopts existing tokens, typography, spacing and component primitives when a design exists; establishes a modern, cohesive visual direction when starting from a greenfield repo or unmodified framework boilerplate. Surfaces the detected mode so you can flip it in one word.
 - **Persistent memory**: writes and refreshes `.skiller/design-system.md` so later UI changes stay visually consistent (kept out of Git in local mode).
-- **Workflow integration** (zero cost on non-UI changes): writes `## UI / UX Contract` in `skiller-spec`, guides `UI: true` slices in `skiller-build`, and runs as conditional **Reviewer C** in `skiller-review` (objective `blocker` rules vs aesthetic `advisory` polish in `ui-checklist.md`).
+- **Workflow integration** (zero cost on non-UI changes): writes `## UI / UX Contract` in `skiller-spec`, generates the Gate 1 interactive prototype in `prototype` mode (`.skiller/changes/<slug>/prototype/index.html`, self-contained HTML/CSS/JS with scripted `MOCK`/`FIXTURE` scenarios/states, always excluded from Git), guides `UI: true` slices in `skiller-build` (referencing the prototype read-only when present), and runs as conditional **Reviewer C** in `skiller-review` (objective `blocker` rules vs aesthetic `advisory` polish in `ui-checklist.md`).
 - **Standalone modes**: `/skiller-ui audit [<target>]` (read-only report), `/skiller-ui extract` (alias `init`, generates `.skiller/design-system.md`), and `/skiller-ui <task>` (direct UI design or polish with adaptive verification).
 
 ## `/skiller-spec`
@@ -75,6 +75,7 @@ UI/UX specialist for both brownfield and greenfield interfaces.
 Writes the change and runs Gate 1.
 
 - Explores (via `skiller-explore`), grills (via `skiller-grill`), attaches the change to a blueprint domain when one exists, and runs `skiller-ui` when the change touches UI.
+- Generates a testable Gate 1 prototype (`.skiller/changes/<slug>/prototype/index.html`, excluded from Git per-slug via `info/exclude` so `discovery` prototypes stay trackable) via `skiller-ui` `prototype` mode automatically on UI/UX `feature`/`migration` changes (opt-in elsewhere), and previews it using the assisted local launch rules from `skiller-core.md` Section 13 (even under `--auto`).
 - Creates `state.yaml`, `proposal.md`, delta `specs/`, `design.md`, `tasks.md`, `evidence.md` in `.skiller/changes/<slug>/` (plus `.skiller/design-system.md` for UI changes).
 - At Gate 1: clean-tree check, branch creation, spec commit (skipped in local mode), and a GitHub issue opened or updated when `github.issues` is enabled.
 
@@ -103,7 +104,7 @@ Closes a change on its branch, before the PR.
 2. Runs a `POST-SYNC` verification.
 3. Merges delta specs into `.skiller/specs/`, renumbering colliding `REQ-*` IDs; updates blueprint statuses.
 4. Suggests `GLOSSARY.md` entries and ADRs.
-5. Moves the folder to `.skiller/archive/YYYY-MM-DD-<slug>/` (`git mv`, or `mv` in local mode) and commits `chore(skiller): archive <slug> and sync living specs` (skipped in local mode).
+5. Moves the folder to `.skiller/archive/YYYY-MM-DD-<slug>/` (removing a Gate 1 prototype and its `info/exclude` line first when `local: false` and `playbook != discovery`, then using `git mv`; plain `mv` in local mode) and commits `chore(skiller): archive <slug> and sync living specs` (skipped in local mode).
 
 ## `/skiller-pr`
 
